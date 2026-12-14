@@ -1,0 +1,267 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"><title>Объём тела между поверхностями — калькулятор тройного интеграла</title>
+<meta name="description" content="Введите четыре поверхности и получите пошаговое решение задачи № 5. Калькулятор строит 3D-тело и проекцию на Oxy, находит пределы интегрирования и вычисляет объём.">
+
+<meta name="robots" content="index,follow">
+<style>
+*{box-sizing:border-box}body{margin:0;color:#182a32;background:#f6f8f9;font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}header{background:white;border-bottom:1px solid #dfe6e9}nav,main{width:93%;max-width:1160px;margin:auto}nav,.row,.tools,.brand,button,.field,.head{display:flex;align-items:center}nav{height:74px;gap:12px}.brand{margin-right:auto;gap:10px;font-size:23px;font-weight:700;letter-spacing:-.7px}button,input,select{font:inherit;color:inherit}button{background:white;cursor:pointer;border:1px solid #dae2e5;border-radius:10px;padding:10px 15px;justify-content:center;gap:8px;font-size:14px;font-weight:550}button:hover{background:#eef6f5}button svg{width:19px;height:19px;flex-shrink:0}nav button:last-child,#reset{border:none}.head{gap:16px;margin:34px 0 24px}h1,h2,h3,p{margin:0}h1{font-size:38px;letter-spacing:-1.3px}h2{font-size:21px;letter-spacing:-.5px}.badge{color:#086e65;background:#def2ed;font-weight:600;font-size:14px;border-radius:8px;padding:5px 11px}.work{display:grid;grid-template-columns:36% 1fr;gap:22px}section,aside{border-radius:18px;border:1px solid #dce4e7;background:white;box-shadow:0 3px 8px #1a384004;min-width:0}aside{padding:24px}.row{justify-content:space-between;gap:8px;flex-wrap:wrap}#reset{color:#63757c;padding:6px}label{display:block;color:#52636e;font-weight:500;font-size:14px;margin:17px 0 7px}.field{border:1px solid #d6dfe3;border-radius:10px;margin-bottom:9px;padding:0 15px;gap:13px}.field:focus-within{border-color:#008776;box-shadow:0 0 0 3px #00877611}i{display:inline-block;height:10px;width:10px;border-radius:50%;background:var(--c);flex:none}input{width:100%;min-width:0;border:none;outline:none;padding:11px 0;font:italic 22px Georgia,serif;background:transparent}#solve{width:100%;background:#007e70;color:white;font-size:16px;padding:14px;margin-top:22px;border:none}#solve:hover{background:#006b60}#graph{position:relative;overflow:hidden;display:flex;flex-direction:column;background:radial-gradient(#dbe4e7 .85px, transparent 1px) 0 0/16px 16px,white}.tools{justify-content:space-between;padding:18px 20px 0;gap:6px}.switch{display:flex;padding:4px;background:#edf1f3;border-radius:12px}.switch button{border:none;background:none;color:#596b74;padding:8px 14px}.switch .on{background:white;box-shadow:0 1px 5px #25364220;color:#007a6c;border-radius:8px}.square{padding:10px}#drawing{flex:1;position:relative;min-height:320px}#drawing svg{position:absolute;width:100%;height:100%;touch-action:none;cursor:grab}#hint{margin:0 auto 15px;color:#62757d;display:flex;align-items:center;font-size:14px;gap:7px}#hint svg{width:18px;height:18px}.big{position:fixed!important;inset:0;z-index:3;border-radius:0}#solution{margin:22px 0 60px;padding:24px 28px}.answer{color:#006d61;background:#e4f6f1;padding:8px 16px;border-radius:10px;font:italic 23px Georgia,serif}article{border-top:1px solid #e5ebee;margin-top:20px;padding:20px 0 0}h3{font-size:18px;margin-bottom:10px}p{color:#546770;margin:6px 0}.math,.eq{font:italic 21px/1.8 Georgia,serif;overflow-wrap:anywhere}.eq{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.frac{display:inline-flex;vertical-align:middle;flex-direction:column;text-align:center;line-height:1.15;font-size:.86em;margin:0 3px}.frac span:first-child{border-bottom:1px solid}.int{font:38px Georgia;display:inline-flex;align-items:center;vertical-align:middle;margin:5px 2px}.lim{display:flex;flex-direction:column;justify-content:space-between;height:48px;font:italic 15px Georgia}sup{font-size:.68em}#err{color:#aa3e24;font-size:15px}#overlay{position:fixed;inset:0;background:#11253566;z-index:5;overflow:auto;padding:8vh 3%}#panel{max-width:510px;margin:auto;padding:22px}#content button{margin-top:12px;width:100%;padding:14px;display:block}#content{overflow-wrap:anywhere}#content p{margin:14px 0}select{max-width:100%;padding:8px;border-radius:8px;background:white}footer{margin-top:20px}.muted{opacity:.42}
+@media(max-width:850px){.work{grid-template-columns:1fr}#drawing{height:54vw;flex:auto;min-height:280px}.head{margin:20px 0}h1{font-size:31px}aside,#solution{padding:18px}nav{gap:6px}nav button{padding:9px}#graph{min-height:360px}.tools{padding:12px 12px 0}}
+@media(max-width:520px){nav button span,.switch svg{display:none}.brand{font-size:20px}nav{height:60px}.switch button{padding:8px 10px}.head{gap:9px;flex-wrap:wrap}h1{font-size:27px}.badge{font-size:13px}.work{gap:14px}#solution{margin-top:14px}.math,.eq{font-size:19px}}
+@media(max-width:300px){#drawing svg{touch-action:pan-y}#drawing{height:170px}.big #drawing{min-height:0;height:auto}.big .tools .switch,.big #home{display:none!important}.big .tools{position:absolute;right:2px;z-index:1}main,nav{width:96%}nav{height:auto;flex-wrap:wrap;justify-content:center;padding:6px 0}.brand{display:none}nav button span{display:inline}nav button svg{display:none}button,nav button{font-size:13px;padding:7px 5px}.head{justify-content:center;margin:8px 0}h1{font-size:21px}.badge,#hint{display:none}aside,#solution,#panel{padding:8px}h2,h3{font-size:16px}label{font-size:13px;margin:8px 0 4px}.field{padding:0 6px;gap:6px;margin-bottom:5px}input{font-size:18px;padding:8px 0}#solve{margin-top:7px;font-size:14px;padding:10px 2px}#solve svg,#reset span{display:none}.tools{padding:4px;flex-wrap:wrap;justify-content:center}.switch{width:100%;flex-direction:column}.square{padding:6px}#drawing{min-height:155px}#graph{min-height:0}.math,.eq,p,body{font-size:16px}.answer{font-size:18px;padding:5px}article{margin-top:10px;padding-top:10px}.eq{gap:5px}.int{font-size:28px}.lim{font-size:13px;height:40px}section,aside{border-radius:10px}#overlay{padding:3px}button,.math,.answer,.eq,p,h3{max-width:100%;overflow-wrap:anywhere}}
+#jump,#edit,html:not(.ready) .work,html:not(.ready) header{display:none}
+@media(max-width:480px){.ready #jump,.ready #edit{display:block;width:100%;margin:6px auto}button{min-height:36px}#drawing svg{touch-action:pan-y}.big #drawing svg{touch-action:none}#drawing{min-height:170px}.big #drawing{min-height:0}body{-webkit-text-size-adjust:100%}.lim{max-width:60vw}.frac{max-width:95%}#panel{max-height:92vh;overflow:auto}}
+</style>
+<header><nav><div class="brand"><svg width="35" height="36" viewBox="0 0 36 36" fill="#008476"><path d="M1 22l17 9 17-9v5l-17 9L1 27z"/><path opacity=".74" d="M1 14l17 9 17-9v5l-17 9L1 19z"/><path d="M1 10L18 1l17 9-17 9z"/></svg>Интеграл</div><button id="examples" data-icon="book"><span>Примеры</span></button><button id="help" data-icon="help"><span>Справка</span></button></nav></header>
+<main><div class="head"><h1>Объём тела</h1><span class="badge">Задача № 5</span></div>
+<button id="jump">К решению</button><div class="work"><aside><div class="row"><h2>Поверхности</h2><button id="reset" data-icon="reset"><span>Сбросить</span></button></div>
+<form id="form"><div id="fields"></div><div id="err" role="alert"></div><button id="solve" data-icon="calc">Решить задачу</button></form></aside>
+<section id="graph"><div class="tools"><div class="switch"><button id="solid" class="on" data-icon="cube">3D-тело</button><button id="plane" data-icon="grid">Проекция Oxy</button></div><div class="row"><button id="home" class="square" data-icon="reset" aria-label="Вернуть ракурс"></button><button id="expand" class="square" data-icon="full" aria-label="Во весь экран"></button></div></div><div id="drawing"></div><div id="hint"></div></section></div>
+<section id="solution"><h2>Вычисление объёма тройным интегралом</h2><p>Для поверхностей y = √x, x = √y, z = 0 и z = xy проекция ограничена кривыми y = x² и y = √x при 0 ≤ x ≤ 1. Интегрируя сначала по z, затем по y и x, получаем V = 1/12.</p><p>Пример из консультации</p>
+<svg viewBox="0 0 170 170" width="100%" style="max-width:320px" role="img" aria-label="Проекция на Oxy"><path d="M22 145V9M10 140H162" fill="none" stroke="#253642"/><path d="M22 140 Q22 80 142 20 Q82 140 22 140" fill="#acf0de" stroke="#007e70" stroke-width="2"/><g font-size="13"><text x="4" y="12">y</text><text x="155" y="156">x</text><text x="4" y="154">0</text><text x="36" y="46">y = √x</text><text x="105" y="114">y = x²</text><text x="78" y="85">D</text></g></svg>
+<p>0 ≤ x ≤ 1<br>x² ≤ y ≤ √x<br>0 ≤ z ≤ xy</p>
+<p>По z получаем xy. По y берём первообразную xy²/2 и подставляем границы.</p>
+<p>V = ∫₀¹ (x² − x⁵)/2 dx</p><p>V = 1/6 − 1/12 = 1/12</p><noscript>Включите JavaScript для расчёта по своим уравнениям.</noscript></section><button id="edit">К уравнениям</button></main>
+<div id="overlay" hidden><section id="panel"><div class="row"><h2 id="title"></h2><button id="close" class="square" aria-label="Закрыть">✕</button></div><div id="content"></div></section></div>
+<script>
+const fail=s=>{throw Error(s)},one=[[1,0,0]],X=[[1,2,0]],Y=[[1,0,1]]
+function tidy(a){
+ let m={}
+ for(let [c,i,j] of a){
+ if(i>100||j>20||!isFinite(c)||Math.abs(c)>1e18)fail('Слишком большая степень или коэффициент.')
+ let k=i+','+j;if(!m[k])m[k]=[0,i,j];m[k][0]+=c
+ }
+ return Object.values(m).filter(t=>t[0]!==0).sort((a,b)=>b[1]-a[1]||b[2]-a[2])
+}
+const scale=(a,c)=>tidy(a.map(([v,i,j])=>[c*v,i,j])),sub=(a,b)=>tidy(a.concat(scale(b,-1))),mul=(a,b)=>tidy(a.flatMap(([c,i,j])=>b.map(([d,k,l])=>[c*d,i+k,j+l]))),pow=(a,n)=>{let r=one;while(n-->0)r=mul(r,a);return r},val=(a,x,y=0)=>a.reduce((s,[c,i,j])=>s+c*Math.pow(x,i/2)*Math.pow(y,j),0)
+function parse(s){
+ let p=0,peek=()=>s[p]||'',eat=c=>peek()===c&&++p
+ function atom(){
+ let a
+ if(eat('(')){a=sum();if(!eat(')'))fail('Проверьте скобки.')}
+ else if(eat('√')){let t=atom();if(t.length!==1||t[0][0]<=0||t[0][1]!==2||t[0][2])fail('Под корнем допустимо x или положительное число, умноженное на x.');a=[[Math.sqrt(t[0][0]),1,0]]}
+ else if(eat('x'))a=X
+ else if(eat('y'))a=Y
+ else {let m=s.slice(p).match(/^(?:\d+\.?\d*|\.\d+)/);if(!m)fail('Проверьте выражение около «'+s.slice(p,p+8)+'».');p+=m[0].length;a=tidy([[+m[0],0,0]])}
+ return a
+ }
+ function factor(){let a=atom();if(eat('^')){let m=s.slice(p).match(/^\d+/);if(!m||+m[0]>8)fail('Допустимы целые степени от 0 до 8.');p+=m[0].length;a=pow(a,+m[0])}return a}
+ function term(){let a=factor();while(peek()&&'*/xy(√'.includes(peek())){if(eat('/')){let b=factor();if(b.length!==1||b[0][1]+b[0][2])fail('Делить можно только на ненулевое число.');a=scale(a,1/b[0][0])}else{eat('*');a=mul(a,factor())}}return a}
+ function sum(){let a=[];do{let k=eat('-')?-1:(eat('+'),1);a=tidy(a.concat(scale(term(),k)))}while(peek()==='+'||peek()==='-');return a}
+ let r=sum();if(p!==s.length)fail('Не удалось прочитать «'+s.slice(p)+'». См. справку.');return r
+}
+function read(raw,n){
+ let s=raw.toLowerCase().replace(/\s/g,'').replace(/х/g,'x').replace(/у/g,'y').replace(/²/g,'^2').replace(/³/g,'^3').replace(/[·×]/g,'*').replace(/−/g,'-').replace(/,/g,'.').replace(/sqrt/g,'√').replace(/\^\(1\/2\)/g,'^0.5').replace(/([xy])\^0\.5/g,'√$1')
+ if(!s||s.length>90)fail('Заполните все поля. Максимум 90 символов в каждом.')
+ if(!s.includes('='))s=(n<2?'y=':'z=')+s
+ let [l,r,...extra]=s.split('=')
+ if(extra.length||!r)fail('В каждом поле должно быть одно уравнение.')
+ if((n<2?['x','y']:['z']).includes(r)&&!(n<2?['x','y']:['z']).includes(l))[l,r]=[r,l]
+ let positive=false,a
+ if(n<2&&l==='x'){
+ let q=parse(r.replace(/y/g,'x'));if(r.includes('x')||q.length!==1||![1,2,4].includes(q[0][1]))fail('Для x используйте x = √y, x = ky или x = ky² с положительной ветвью. Для прямой x = const задайте другую пару боковых кривых.')
+ let [k,i]=q[0];if(k<=0||i===4)fail('Для параболы задайте ветвь явно, например y = √x. Для x = k√y нужно k > 0.')
+ positive=i===1;a=[[Math.pow(1/k,2/i),4/i,0]]
+ }else{
+ if(l!==(n<2?'y':'z'))fail(n<2?'Задайте y через x или x = √y.':'Последние два уравнения задайте в виде z = f(x,y).')
+ a=parse(r);if(n<2&&a.some(t=>t[2]))fail('В правой части y = f(x) оставьте только x.')
+ if(n>=2&&a.some(t=>t[1]%2))fail('Для z используйте многочлен по x и y.')
+ }
+ if(a.some(t=>t[1]>16||t[2]>8))fail('Степень выше 8 не поддерживается.')
+ return {a,positive:positive||r.includes('√'),l}
+}
+function roots(a){
+ if(a.length<2)return a.length&&a[0][1]>0?[0]:[]
+ let derivative=a.filter(t=>t[1]).map(([c,i])=>[c*i,i-1,0])
+ let end=1+Math.max(...a.slice(1).map(t=>Math.abs(t[0]/a[0][0])))
+ let points=[0,...roots(derivative).filter(x=>x>0&&x<end),end],out=[]
+ let f=x=>a.reduce((s,[c,i])=>s+c*x**i,0)
+ for(let k=0;k<points.length;k++){
+ let x=points[k],y=points[k+1],fx=f(x)
+ if(Math.abs(fx)<=1e-12*a.reduce((s,[c,i])=>s+Math.abs(c)*x**i,0)){out.push(x);continue}
+ if(y===undefined||fx*f(y)>=0)continue
+ for(let j=0;j<90;j++){let m=(x+y)/2;if(f(m)*fx>0)x=m;else y=m}
+ out.push((x+y)/2)
+ }
+ return out
+}
+function calculate(raw,idx=0){
+ let data=raw.map(read),[a,b,d,u]=data.map(t=>t.a),diff=sub(a,b),pos=data.slice(0,2).some(t=>t.positive)
+ let xs=roots(diff).map(x=>x*x)
+ if(!pos)xs=roots(diff.map(([c,i])=>[c*(-1)**(i/2),i,0])).filter(x=>x>0).reverse().map(x=>-x*x).concat(xs)
+ xs=xs.filter((x,i)=>isFinite(x)&&(!i||x-xs[i-1]>1e-8))
+ if(xs.length<2)fail('Нет двух точек пересечения. Проверьте боковые поверхности — они должны ограничивать замкнутую область.')
+ if(idx>=xs.length-1)idx=0
+ let L=xs[idx],R=xs[idx+1],mid=(L+R)/2,flip=val(diff,mid)>0
+ let [lo,hi]=flip?[b,a]:[a,b],h=sub(u,d)
+ if(!h.length)fail('Верхняя и нижняя поверхности совпадают.')
+ let sign=0,max=0,min=0
+ for(let i=0;i<=120;i++){
+ let x=L+(R-L)*i/120,y=val(lo,x),dy=val(hi,x)-y
+ for(let j=0;j<=60;j++){let v=val(h,x,y+j*dy/60);max=Math.max(max,v);min=Math.min(min,v)}
+ }
+ if(-min>1e-10*Math.max(max,-min)&&max>1e-10*Math.max(max,-min))fail('Поверхности z пересекаются внутри области. Для объёма нужно разделить область на части. Этот случай пока не поддерживается.')
+ let swap=-min>max;if(swap){[d,u]=[u,d];h=sub(u,d)}
+ let F=h.map(([c,i,j])=>[c/(j+1),i,j+1])
+ let plug=t=>tidy(F.flatMap(([c,i,j])=>mul([[c,i,0]],pow(t,j))))
+ let top=plug(hi),bottom=plug(lo),g=sub(top,bottom),G=g.map(([c,i])=>[c/(i/2+1),i+2,0]),v=val(G,R)-val(G,L)
+ if(!isFinite(v)||v<=0||Math.abs(L)>1e5||Math.abs(R)>1e5)fail('Не удалось надёжно вычислить объём. Проверьте масштаб коэффициентов.')
+ return {data,a,b,d,u,h,F,top,bottom,g,G,v,lo,hi,L,R,flip,swap,xs,idx,diff,pos}
+}
+
+const $=id=>document.getElementById(id),colors=['#058f81','#7860cc','#4786cc','#e18a39']
+const icons={book:'M12 6Q7 3 2 5V20Q7 18 12 21Q17 18 22 20V5Q17 3 12 6V21',help:'M22 12a10 10 0 1 1-20 0a10 10 0 1 1 20 0M9 9a3 3 0 1 1 5 2.2Q12 12 12 14M12 17v.2',reset:'M4 10A8.4 8.4 0 1 1 5 17M4 4v6h6',cube:'M12 2l9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10',grid:'M6 3v18M2 17h20M10 13l4-6 6 3-4 5z',full:'M4 9V4h5M15 4h5v5M4 15v5h5M20 15v5h-5',calc:'M5 2h14v20H5zM8 6h8v3H8zM9 13h.5m5 0h.5M9 17h.5m5 0h.5',turn:'M5 8C-5 15 13 19 20 14Q24 10 18 8M9 13l3 3-3 3M12 10V3',link:'M9 15l6-6M7 11l-2 2a4 4 0 0 0 6 6l2-2M11 7l2-2a4 4 0 0 1 6 6l-2 2'}
+const icon=k=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+icons[k]+'"/></svg>'
+document.querySelectorAll('[data-icon]').forEach(b=>{b.innerHTML=icon(b.dataset.icon)+b.innerHTML;b.setAttribute('aria-label',b.getAttribute('aria-label')||b.textContent)})
+const samples=[['Из консультации','y = √x','x = √y','z = 0','z = xy'],['Парабола и прямая','y = x²','y = 2x','z = 0','z = x + y'],['Между двумя плоскостями','y = 1 − x²','y = 0','z = x','z = x + 2'],['Под параболоидом','y = x²','y = 1','z = 0','z = 2 − x² − y²']]
+const dot=i=>'<i style="--c:'+colors[i]+'"></i>'
+$('fields').innerHTML=['Боковые поверхности','','Нижняя поверхность','Верхняя поверхность'].map((l,i)=>(l?'<label for="f'+i+'">'+l+'</label>':'')+'<div class="field">'+dot(i)+'<input autocomplete="off" spellcheck="false" autocapitalize="off" maxlength="90" id="f'+i+'" aria-label="'+(l||'Вторая боковая поверхность')+'"></div>').join('')
+let inputs=Array.from(document.querySelectorAll('input')),state,projection=false,angle=-.31,tilt=.48,dirty=false
+const frac=(a,b)=>'<span class="frac"><span>'+a+'</span><span>'+b+'</span></span>'
+function rat(v){for(let q=1;q<=1000;q++){let p=Math.round(v*q);if(Math.abs(v-p/q)<1e-11*Math.abs(v)||v===0)return [p,q]}return null}
+const dec=v=>String(+v.toPrecision(8)).replace('-', '−')
+function num(v,plain=false){let r=rat(Math.abs(v));if(!r)return dec(v);let [p,q]=r;return (v<0?'−':'')+(q===1?p:plain?p+'/'+q:frac(p,q))}
+function poly(a,plain=false){
+ return a.map(([c,i,j],k)=>{
+ const power=(v,n)=>n===0?'':n===1?v:plain?v+(n===2?'²':n===3?'³':'^('+num(n,true)+')'):v+'<sup>'+num(n,true)+'</sup>'
+ let t=(i===1?'√x':power('x',i/2))+power('y',j),r=rat(Math.abs(c))
+ let body=(Math.abs(c)===1&&t?'':num(Math.abs(c),plain))+t
+ if(!plain&&r&&r[1]>1&&t)body=frac((r[0]===1?'':r[0])+t,r[1])
+ return (c<0?' − ':k?' + ':'')+body
+ }).join('')||'0'
+}
+function kind(a,n){
+ let deg=Math.max(0,...a.map(t=>t[1]/2+t[2]))
+ if(n<2)return deg===.5||deg===2&&!a.some(t=>t[1]%2)?'параболический цилиндр, образующие ∥ Oz':deg<=1&&!a.some(t=>t[1]%2)?a.length?'плоскость ∥ Oz':'плоскость Oxz':'цилиндрическая поверхность ∥ Oz'
+ if(!deg)return a.length?'плоскость ∥ Oxy':'плоскость Oxy'
+ if(deg===1)return 'плоскость'
+ if(deg===2){let c=(i,j)=>(a.find(t=>t[1]===i&&t[2]===j)||[0])[0],D=c(2,1)**2-4*c(4,0)*c(0,2);return D>0?'гиперболический параболоид (седло)':D<0?'эллиптический параболоид':'параболический цилиндр'}
+ return 'поверхность степени '+deg
+}
+const integral=(l,r)=>'<span class="int">∫<span class="lim"><span>'+r+'</span><span>'+l+'</span></span></span>'
+function solution(s){
+ let {a,b,d,u,h,F,top,bottom,g,G,v,lo,hi,L,R,swap,xs,idx,data}=s
+ let P=poly,A=num(L),B=num(R),I=integral(A,B)+' dx ',J=integral(P(lo),P(hi))+' dy ',K=integral(P(d),P(u))+' dz'
+ let eq=t=>'<div class="math">'+t+'</div>',para=t=>'<p>'+t+'</p>',part=(n,t)=>'<article><h3>'+n+'</h3>'+t+'</article>'
+ let exact=rat(v)&&rat(L)&&rat(R)&&[a,b,d,u,g,G].every(t=>t.every(q=>rat(q[0])))&&v>1e-10
+ let ans='V '+(exact?'= ':'≈ ')+(exact?num(v):dec(v))
+ let out='<div class="row"><h2>Пошаговое решение</h2><div class="answer">'+ans+'</div></div>'
+ let notes=data.map(({a,l,positive},n)=>'<div class="eq">'+dot(n)+'<span>'+(l==='x'&&positive?'x = '+poly([[1/Math.sqrt(a[0][0]),0,1]]).replace('y','√y')+' ⇒ ':'')+(n<2?'y':'z')+' = '+P(a)+(n<2&&l==='y'&&a.length===1&&a[0][1]===1&&a[0][0]>0?' ⇒ x = '+P([[1/a[0][0]**2,0,2]])+', y ≥ 0':positive&&n<2?', x ≥ 0':'')+'</span></div>'+para(kind(a,n))).join('')
+ out+=part('1. Определяем поверхности',notes)
+ let rootText=eq(P(a)+' = '+P(b))
+ if(hi.length===1&&lo.length===1&&hi[0][1]===1&&lo[0][1]===4)rootText+=eq(P(scale(X,hi[0][0]**2))+' = '+P([[lo[0][0]**2,8,0]])) +eq('x('+num(hi[0][0]**2)+' − '+P([[lo[0][0]**2,6,0]])+') = 0')
+ else rootText+=eq(P(s.diff)+' = 0')
+ rootText+=eq(xs.map((x,i)=>'x<sub>'+(i+1)+'</sub> '+(rat(x)?'= ':'≈ ')+num(x)).join(', '))
+ if(xs.length>2)rootText+='<label>Выберите замкнутую область</label><select id="interval">'+xs.slice(1).map((x,i)=>'<option '+(idx===i?'selected':'')+'>'+num(xs[i],true)+' ≤ x ≤ '+num(x,true)+'</option>').join('')+'</select>'
+ rootText+=eq('A('+A+', '+num(val(a,L))+'), B('+B+', '+num(val(a,R))+')')+para('Проводим вертикальный отрезок в проекции. Снизу он входит в область D, сверху выходит.')+eq(A+' ≤ x ≤ '+B)+eq(P(lo)+' ≤ y ≤ '+P(hi))+'<button id="showD">Показать проекцию Oxy</button>'
+ out+=part('2. Строим проекцию на Oxy',rootText)
+ out+=part('3. Расставляем пределы интегрирования',(swap?para('Меняем поверхности местами, чтобы высота была положительной.'):'')+eq(P(d)+' ≤ z ≤ '+P(u))+eq('V = ∭<sub>T</sub> 1 dV')+eq('V = '+I+J+K))
+ out+=part('4. Интегрируем по z',eq(K+' = ('+P(u)+') − ('+P(d)+') = '+P(h))+eq('V = '+I+J+'('+P(h)+')'))
+ out+=part('5. Интегрируем по y',eq('∫ ('+P(h)+') dy = '+P(F)+' + C')+para('Подставляем верхнюю и нижнюю границы по y.')+eq('V = '+I+'[('+P(top)+') − ('+P(bottom)+')]')+eq('V = '+I+'('+P(g)+')'))
+ out+=part('6. Интегрируем по x',eq('V = ['+P(G)+']<sub>'+A+'</sub><sup>'+B+'</sup>')+eq('V '+(exact?'= ':'≈ ')+num(val(G,R))+' − ('+num(val(G,L))+')')+eq(ans+(exact&&rat(v)[1]>1?' ≈ '+dec(v):'')+' куб. ед.'))
+ $('solution').innerHTML=out+'<footer><button id="share">'+icon('link')+'Ссылка на решение</button></footer>'
+ $('showD').onclick=()=>{view(true);$('graph').scrollIntoView()}
+ if($('interval'))$('interval').onchange=e=>run(e.target.selectedIndex)
+ $('share').onclick=share
+}
+function draw(){
+ if(!state)return
+ let {L,R,lo,hi,d,u,flip,swap}=state,box=$('drawing'),small=box.clientWidth<300,W=small?365:Math.max(410,Math.min(900,box.clientWidth/box.clientHeight*425)),H=425
+ let svg='<defs><pattern id="hatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(32)"><path d="M0 0V9" stroke="#009887" stroke-width="2"/></pattern><linearGradient id="face" x2="0.8" y2="1"><stop stop-color="#34c8ac" stop-opacity=".68"/><stop offset="1" stop-color="#008d81" stop-opacity=".26"/></linearGradient><marker id="tip" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#455862"/></marker></defs>'
+ const seq=(n,f)=>Array.from({length:n+1},(_,i)=>f(i/n)),pt=(t,r,k)=>{let x=L+(R-L)*t,y=val(lo,x)*(1-r)+val(hi,x)*r;return [x,y,val(d,x,y)*(1-k)+val(u,x,y)*k]}
+ let cloud=seq(small?20:50,t=>seq(10,r=>[pt(t,r,0),pt(t,r,1)])).flat(2)
+ let range=[0,1,2].map(i=>{let v=cloud.map(p=>p[i]);return [Math.min(...v,0),Math.max(...v,0)]})
+ let lc=colors[flip?1:0],hc=colors[flip?0:1],zc=colors[swap?2:3]
+ let axis=[],origin=[0,0,0],sin=Math.sin(angle),cos=Math.cos(angle)
+ let project=([x,y,z])=>projection?[x,-y]:[y*cos-x*sin,(x*cos+y*sin)*tilt-z*Math.sqrt(1-tilt**2)]
+ for(let i=0;i<(projection?2:3);i++){
+ let [l,h]=range[i],len=h-l,start=origin.slice(),end=origin.slice();start[i]=l-.12*len;end[i]=h+(!projection&&i===1?.59:.25)*len;axis.push([start,end])
+ }
+ let points=cloud.concat(axis.flat()).map(project)
+ let [x0,y0]=[0,1].map(i=>Math.min(...points.map(t=>t[i]))),[x1,y1]=[0,1].map(i=>Math.max(...points.map(t=>t[i])))
+ let scale=Math.min((W-94)/(x1-x0),(H-72)/(y1-y0))
+ let map=p=>{let [x,y]=project(p);return [W/2+(x-(x0+x1)/2)*scale,H/2+(y-(y0+y1)/2)*scale]}
+ const line=(list,c='#64838b',w=1,fill='none',extra='')=>{svg+='<path d="M'+list.map(p=>map(p).map(v=>v.toFixed(2)).join(',')).join('L')+'" stroke="'+c+'" stroke-width="'+w+'" fill="'+fill+'" stroke-linejoin="round" '+extra+'/>'}
+ function label(p,v,dx,dy,c='#233c49',size=19){let [x,y]=map(p);svg+='<text x="'+Math.max(15,Math.min(W-15,x+dx))+'" y="'+Math.max(19,Math.min(H-5,y+dy))+'" text-anchor="middle" fill="'+c+'" font-family="Georgia,serif" font-style="italic" font-size="'+(small?size+5:size)+'" stroke="white" stroke-width="3" paint-order="stroke">'+v+'</text>'}
+ function mark(p,c){let [x,y]=map(p);svg+='<circle cx="'+x+'" cy="'+y+'" r="4.3" stroke="white" stroke-width="1.5" fill="'+c+'"/>'}
+ let dash='stroke-dasharray="5 5"',O=origin
+ axis.forEach(([a,b],i)=>{line([a,b],'#455862',1.45,'none','marker-end="url(#tip)"');label(b,'xyz'[i],i===2?15:projection?14:i===0?-14:15,i===2?2:projection?0:12,'#243b45',23)})
+ let curve=(r,k)=>seq(small?32:90,t=>pt(t*t,r,k)),base=(x,y)=>[x,y,0]
+ for(let x of [L,R]){
+ let y=val(lo,x),b=base(x,y)
+ if(x&&y){line([base(x,0),b,base(0,y)],'#8296a3',1.2,'none',dash)}
+ if(x&&(projection||!small))label(base(x,0),num(x,true),projection?0:-17,projection?22:5)
+ if(y&&(projection||(!small&&sin>0)))label(base(0,y),num(y,true),projection?-19:6,projection?5:23)
+ }
+ if(projection){
+ let area=curve(0,0).concat(curve(1,0).reverse())
+ line(area,'none',0,'#dcf6ef');line(area,'none',0,'url(#hatch)')
+ for(let r of [0,1]){let c=r?hc:lc;line(curve(r,0),c,3);let p=pt(.5,r,0);label(p,'y = '+poly(r?hi:lo,true),r?-40:42,r?-20:27,c,20)}
+ let t=.4;line([pt(t,0,0),pt(t,1,0)],'#006457',2.4);label(pt(.61,.5,0),'D',0,7,'#006457',21)
+ for(let t of [0,1]){let p=pt(t,0,0);mark(p,'#087a70');label(p,t?'B':'A',t?14:-13,-10)}
+ }else{
+ let cap=(k)=>curve(0,k).concat(curve(1,k).reverse())
+ let foot=cap(0).map(([x,y])=>[x,y,0]);line(foot,'#80aab3',1,'url(#hatch)','opacity=".48"')
+ for(let t of [0,1]){
+ let p=pt(t,0,1),[x,y,z]=p
+ if(z){line([base(x,y),p,[0,0,z]],'#93a6ae',1.2,'none',dash);if(!small)label([0,0,z],num(z,true),-17,5)}
+ }
+ line(cap(0),colors[swap?3:2],1.7,'#96cdeb','fill-opacity=".34"')
+ let sides=[1,0]
+ if(sin+cos<0)sides.reverse()
+ for(let r of sides){
+ let color=r?hc:lc
+ line(curve(r,0).concat(curve(r,1).reverse()),color,1.8,r?'url(#face)':'#9071df',r?'':'fill-opacity=".28"')
+ for(let i=1;i<(small?10:23);i++){let t=i/(small?10:23);line([pt(t,r,0),pt(t,r,1)],color,.95,'none','opacity=".68"')}
+ for(let j=1;j<(small?5:10);j++)line(curve(r,j/(small?5:10)),color,.85,'none','opacity=".55"')
+ }
+ line(cap(1),zc,2.1,'#ffb75a','fill-opacity=".40"')
+ for(let i=1;i<15;i++)line(seq(28,r=>pt(i/15,r,1)),zc,.9)
+ for(let i=1;i<8;i++)line(curve(i/8,1),zc,.85)
+ for(let t of [0,1]){let p=pt(t,0,1);line([pt(t,0,0),p],'#195e68',1.8);mark(p,'#195e68');mark(pt(t,0,0),'#195e68')}
+ }
+ if(!projection||L!==0||val(lo,0)!==0)label(O,'O',-14,projection?22:-7)
+ box.innerHTML='<svg role="img" aria-label="'+(projection?'Заштрихованная область D':'Тело между заданными поверхностями')+'" viewBox="0 0 '+W+' '+H+'">'+svg+'</svg>'
+}
+function view(b){projection=b;$('solid').className=b?'':'on';$('plane').className=b?'on':'';$('home').hidden=b;$('home').style.display=b?'none':'';$('hint').innerHTML=b?'Штриховкой обозначена область D':icon('turn')+'Перетащите, чтобы вращать';draw()}
+let drag
+$('drawing').onpointerdown=e=>{if(projection)return;drag=[e.clientX,e.clientY,angle,tilt];$('drawing').setPointerCapture(e.pointerId)}
+$('drawing').onpointermove=e=>{if(drag){angle=drag[2]+(drag[0]-e.clientX)*.012;tilt=Math.min(.97,Math.max(.06,drag[3]+(e.clientY-drag[1])*.005));draw()}}
+$('drawing').onlostpointercapture=()=>drag=null
+$('solid').onclick=()=>view(false);$('plane').onclick=()=>view(true)
+$('home').onclick=()=>{angle=-.31;tilt=.48;draw()}
+$('expand').onclick=()=>{let big=$('graph').classList.toggle('big');document.body.style.overflow=big?'hidden':'';$('expand').innerHTML=big?'✕':icon('full');draw()}
+window.onresize=draw
+function panel(title,html){$('title').textContent=title;$('content').innerHTML=html;$('overlay').hidden=false}
+$('close').onclick=()=>$('overlay').hidden=true
+$('overlay').onclick=e=>{if(e.target===$('overlay'))$('close').click()}
+window.onkeydown=e=>{if(e.key==='Escape'){if(!$('overlay').hidden)$('close').click();else if($('graph').classList.contains('big'))$('expand').click()}}
+$('examples').onclick=()=>{panel('Примеры',samples.map(([n,...arr],i)=>'<button data-sample="'+i+'">'+n+'<br><span class="math">'+arr.join(', ')+'</span></button>').join(''));document.querySelectorAll('[data-sample]').forEach(b=>b.onclick=()=>{$('close').click();loadSample(+b.dataset.sample)})}
+$('help').onclick=()=>panel('Как вводить данные','<p>В первых двух полях задайте границы проекции. Подойдут многочлены y = f(x), корни √x или sqrt(x), а также x = √y и x = 2√y. Границы должны пересекаться дважды. При нескольких областях выберите нужную в шаге 2.</p><p>В последних полях задайте многочлены z от x и y. Например, z = 0 и z = 4 − x² − y². Поверхности не должны меняться местами внутри области.</p><p>Можно писать xy, x*y, x^2, 0,5x, x/2. Степени целые до 8. Сферы, окружности и произвольные неявные уравнения не поддерживаются.</p><p>Пересечения ищутся численно, порядок поверхностей проверяется по сетке. Очень узкие области и близкие корни могут потребовать ручной проверки.</p><p>Для Apple Watch откройте «Ссылка на решение» под ответом и отправьте ссылку себе по почте.</p>')
+function share(){
+ if(location.protocol==='file:'){panel('Локальная копия','<p>Для отправки ссылки откройте опубликованную версию сайта.</p>');return}
+
+ let {L,R,lo,hi,d,u,h,F,g,G,v}=state
+ let f=a=>poly(a,true),n=x=>num(x,true)
+ let msg=[inputs.map(e=>e.value).join(', '),'Проекция D',n(L)+' ≤ x ≤ '+n(R),f(lo)+' ≤ y ≤ '+f(hi),f(d)+' ≤ z ≤ '+f(u),'По z: '+f(h),'Первообразная по y: '+f(F),'После подстановки: '+f(g),'Первообразная по x: '+f(G),'V ≈ '+n(v)].join('\n')
+ 
+ let url=location.href.split('#')[0]+'#'+encodeURIComponent(JSON.stringify([inputs.map(e=>e.value),state.idx]))
+ panel('Ссылка на решение','<p>Ссылка содержит все четыре уравнения. Её можно открыть на другом устройстве с доступом к сайту.</p><input id="url" readonly style="font:16px Arial;border:1px solid #ccc"><button id="copy">Скопировать</button>')
+ let mail=document.createElement('a');mail.textContent='Отправить себе для Apple Watch';mail.style='display:block;color:#007469;margin:16px 0';mail.href='mailto:?subject='+encodeURIComponent('Объём тела · № 5')+'&body='+encodeURIComponent(msg+'\n\n'+url);$('content').appendChild(mail)
+ $('url').value=url;$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(url);$('copy').textContent='Скопировано'}catch(e){$('url').select();$('copy').textContent=document.execCommand('copy')?'Скопировано':'Выделите и скопируйте ссылку'}}
+}
+function run(idx=0){
+ try{state=calculate(inputs.map(e=>e.value),idx);$('err').textContent='';$('graph').classList.remove('muted');$('solution').hidden=false;$('jump').disabled=false;solution(state);view(projection);return true}
+ catch(e){$('err').textContent=e.message;$('solution').hidden=true;$('jump').disabled=true;$('graph').classList.add('muted');return false}
+}
+function loadSample(i){inputs.forEach((e,j)=>e.value=samples[i][j+1]);projection=false;angle=-.31;tilt=.48;run()}
+$('reset').onclick=()=>loadSample(0)
+$('form').oninput=()=>{$('graph').classList.add('muted');$('solution').hidden=true;$('jump').disabled=true;$('err').textContent=''}
+$('form').onsubmit=e=>{e.preventDefault();document.activeElement.blur();if(run())$('solution').scrollIntoView({behavior:'smooth'})}
+function init(){try{let [arr,i]=JSON.parse(decodeURIComponent(location.hash.slice(1)));if(arr.length!==4||!Number.isInteger(i)||i<0)throw Error();inputs.forEach((e,j)=>e.value=arr[j]);run(i)}catch(e){loadSample(0)}}
+window.onhashchange=init;init()
+document.documentElement.classList.add('ready');draw()
+$('jump').onclick=()=>$('solution').scrollIntoView()
+$('edit').onclick=()=>$('form').scrollIntoView()
+if(location.hash && state && window.innerWidth<480)$('solution').scrollIntoView()
+
+
+</script></html>
