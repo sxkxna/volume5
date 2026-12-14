@@ -34,6 +34,7 @@
 .evalEnd{display:inline-flex;align-items:center;vertical-align:middle;line-height:1;gap:3px;margin-right:4px}
 .evalBracket{font:normal 1.85em/1 Georgia,serif}
 #solution .evalEnd .lim{align-items:flex-start;line-height:1.1;gap:.65em}
+.route6{font:600 15px/1.5 Arial;color:#00675c;padding:12px 0 5px;border-bottom:1px solid #d6e8e4;overflow-wrap:anywhere}@media(max-width:300px){.route6{font-size:13px}}
 </style>
 <header><nav><div class="brand"><svg width="35" height="36" viewBox="0 0 36 36" fill="#008476"><path d="M1 22l17 9 17-9v5l-17 9L1 27z"/><path opacity=".74" d="M1 14l17 9 17-9v5l-17 9L1 19z"/><path d="M1 10L18 1l17 9-17 9z"/></svg>Интеграл</div><button id="examples" data-icon="book"><span>Примеры</span></button><button id="help" data-icon="help"><span>Справка</span></button></nav></header>
 <main><div class="head"><h1>Объём тела</h1><span class="badge">Тройной интеграл</span></div>
@@ -584,12 +585,13 @@ function legacySolve5(raw,idx=0){
  if(raw.length>24)fail('Допускается до 24 строк.');let rows=rowsOf(raw)
  if(rows.length>32)fail('Слишком много ограничений.');if(!rows.length)fail('Введите уравнения.')
  try{return canonical(rows,idx)}catch(first){
- if(rows.some(r=>r.includes('z^2'))){
- let saddle
- try{saddle=crossSaddle(rows)}catch{}
- if(saddle)return saddle
+ if(rows.length===4&&rows.some(r=>r.includes('^2'))){
+ for(let axes of orders6)try{
+ let saddle=crossSaddle(rows.map(r=>remap6(r,axes,true)))
+ if(saddle){saddle.axes=[axes[1],axes[2],axes[0]].join('');return saddle}
+ }catch{}
  }
- for(let axes of ['yzx','xzy','yxz']){
+ for(let axes of ['yzx','xzy','yxz','zyx','zxy']){
  let map=rows.map(s=>s.replace(/[xyz]/g,c=>'xyz'[axes.indexOf(c)]))
  let boundaryRows=map.filter(s=>s.includes('z'))
  if(axes==='yxz'){
@@ -606,7 +608,7 @@ function legacySolve5(raw,idx=0){
 }
 function renameVars(html,axes){
  if(!axes)return html
- return html.split(/(<[^>]+>)/g).map(s=>s.startsWith('<')?s:s.replace(/[xyz]/g,c=>axes['xyz'.indexOf(c)])).join('')
+ return html.split(/(<[^>]+>)/g).map(s=>s.startsWith('<')?s:remap6(s,axes)).join('')
 }
 
 
@@ -751,7 +753,7 @@ function binary5(op,a,b){
  if(op==='*'){p=2;h=par5(a,2)+(/^\d|^−/.test(b.html)||a.html.endsWith('π')?'·':'')+par5(b,2);fn=(x,y)=>x*y}
  if(op==='/'){p=9;h=frac(a.html,b.html);fn=(x,y)=>x/y}
  if(op==='^'){p=4;h=par5(a,5)+'<sup>'+b.html+'</sup>';fn=realPower}
- return node5(h,(x,y,z)=>fn(a.fun(x,y,z),b.fun(x,y,z)),a.vars+b.vars,p)
+ return Object.assign(node5(h,(x,y,z)=>fn(a.fun(x,y,z),b.fun(x,y,z)),a.vars+b.vars,p),{op,left:a,right:b})
 }
 function func5(name,args){
  let [a,b]=args,h,fn=ops5[name],vars=args.map(q=>q.vars).join('')
@@ -815,7 +817,7 @@ function expression5(s){
  fail('Неизвестный символ или пропущен аргумент. Для корня используйте sqrt(x).')
  }
  function unary(){
- if(eat('-')){let a=unary();return node5('−'+par5(a,3),(x,y,z)=>-a.fun(x,y,z),a.vars,3)}
+ if(eat('-')){let a=unary();return Object.assign(node5('−'+par5(a,3),(x,y,z)=>-a.fun(x,y,z),a.vars,3),{op:'*',left:atom5(-1),right:a})}
  if(eat('+'))return unary()
  let a=atom()
  while(eat('!'))a=func5('fact',[a])
@@ -845,8 +847,331 @@ function preview(el){
  node.classList.remove('unfinished')
  }catch{node.textContent=el.value;node.classList.add('unfinished')}
 }
+function sectors6(list,axes){
+ let sign=0,plane=false,p,ring,cuts=[]
+ for(let f of list){
+ let v=f.l==='0'?f.r:f.l
+ if((f.l==='0'||f.r==='0')&&/^[xyz]$/.test(v)){
+ if(f.op==='='){
+ if(v!=='z'||plane)return
+ plane=true
+ }else{
+ let dir=(f.op[0]==='>')===(v===f.l)?1:-1
+ if(v==='z'){if(sign)return;sign=dir}
+ else cuts.push([v,dir])
+ }
+ }else if(f.vars.includes('z')){
+ if(p||f.op!=='=')return
+ p=polynomial6(height6(f))
+ }else{
+ if(ring)return
+ let poly=coeff6(f.delta)[0]
+ ring=boundary(poly)
+ if(!ring||ring.x||ring.y||f.op!=='='&&(f.op[0]==='<')!==(ring.a>0))return
+ }
+ }
+ if(!p||!ring||!p.length||!plane&&!sign||p.some(([,i,j])=>i/2+j!==2))return
+ let R=ring.r,sy=ring.sy,a=coef(p,2,0),b=coef(p,0,2)*sy*sy,c=coef(p,1,1)*sy
+ let m=(a+b)/2,n=(a-b)/2,k=c/2,amp=Math.hypot(n,k)
+ if(!(amp>Math.abs(m)))return
+ let alpha=Math.acos(-m/amp),phase=Math.atan2(k,n),edges=[0,2*PI]
+ for(let j=-2;j<=3;j++)for(let v of [-1,1]){
+ let u=(phase+v*alpha)/2+j*PI
+ if(u>1e-10&&u<2*PI-1e-10)edges.push(u)
+ }
+ if(cuts.length)edges.push(PI/2,PI,1.5*PI)
+ edges.sort((a,b)=>a-b)
+ let slices=[],total=0
+ let primitive=t=>m*t+n*Math.sin(2*t)/2-k*Math.cos(2*t)/2
+ for(let i=1;i<edges.length;i++){
+ let l=edges[i-1],r=edges[i],t=(l+r)/2,u=Math.cos(t),v=Math.sin(t)
+ if(r-l<1e-10||cuts.some(([axis,d])=>d*(axis==='x'?u:v)<0))continue
+ if(sign*(a*u*u+b*v*v+c*u*v)<0)continue
+ total+=Math.abs(primitive(r)-primitive(l))
+ slices.push([l,r])
+ }
+ if(!slices.length)return
+ if(slices.length>1&&slices[0][0]===0&&slices[slices.length-1][1]===2*PI&&Math.abs(a)>1e-10){
+ slices[0][0]=slices.pop()[0]-2*PI
+ }
+ let pieces=slices.map(([l,r])=>(t,b,k)=>{
+ let angle=l+t*(r-l),x=R*b*Math.cos(angle),y=sy*R*b*Math.sin(angle),z=val(p,x,y)
+ return [x,y,k?Math.max(z,0):Math.min(z,0)]
+ })
+ return {sector6:true,slices,pieces,total,p,axes,sign,R,sy,L:0,polar:true,x:0,y:0,span:1,point:pieces[0],v:sy*R**4*total/4}
+}
+function sectorsText(s){
+ let {slices,p,total,sign,R,sy,v}=s
+ let f=poly(p).replace(/x/g,'(cos φ)').replace(/y/g,'('+(sy===1?'':num(sy))+'sin φ)')
+ let out=say('Приравниваю высоту седла к нулю. Линии пересечения с плоскостью делят проекцию на секторы.')+
+ eq(poly(p)+' = 0')+eq('x = r cos φ, y = '+(sy===1?'':num(sy))+'r sin φ')+eq('0 ≤ r ≤ '+radius(R))+
+ eq('z = r² F(φ), F(φ) = '+f)+say(sign?'Оставляю секторы, в которых знак высоты удовлетворяет условию.':'В соседних секторах поверхности меняются местами. Высота равна модулю разности.')+
+ eq(sign?'F(φ) '+(sign>0?'≥':'≤')+' 0':'H = r² |F(φ)|')
+ let angle=t=>rat(t/PI)?pi(t/PI):dec(t)
+ for(let [i,[l,r]] of slices.entries())out+=eq('I<sub>'+(i+1)+'</sub> = '+integral(angle(l),angle(r))+' |F(φ)| dφ')
+ return out+eq('V = '+(sy===1?'':num(sy))+'('+slices.map((_,i)=>'I<sub>'+(i+1)+'</sub>').join(' + ')+')'+integral(0,radius(R))+' r³ dr')+
+ eq((rat(total)?'= ':'≈ ')+num(total)+'·'+num(sy)+'·'+frac(num(R**4),'4'))+eq('<strong>V '+(rat(v)?'= '+num(v):'≈ '+dec(v))+'</strong>')
+}
+// Axis intercepts and cross sections of sums of even powers.
+function power6(list,axes){
+ let cuts={},body=[]
+ for(let f of list){
+ let v=f.l==='0'?f.r:f.l
+ if(f.op!=='='&&/^[xyz]$/.test(v)&&(f.l==='0'||f.r==='0')){
+ let dir=(f.op[0]==='>')===(v===f.l)?1:-1
+ if(cuts[v]&&cuts[v]!==dir)throw Error()
+ cuts[v]=dir
+ }else body.push(f)
+ }
+ let gap=body.length===2,poly3,heights
+ if(gap){
+ if(body.some(f=>f.op!=='='))throw Error()
+ heights=body.map(height6)
+ poly3=[sub(...heights.map(polynomial6))]
+ if(cuts.z){
+ if(!heights.some(h=>!polynomial6(h).length))throw Error()
+ let mid=heights.map(h=>h.fun(0,0))
+ if(mid.some(v=>cuts.z*v<0))throw Error()
+ delete cuts.z
+ }
+ }else if(body.length===1)poly3=coeff6(body[0].delta)
+ else throw Error()
+ let c=0,coeff={},power={}
+ poly3.forEach((p,k)=>p.forEach(([a,i,j])=>{
+ let n=[i/2,j,k],count=n.filter(Boolean).length
+ if(!count){c=a;return}
+ if(count!==1)throw Error()
+ let deg=Math.max(...n),v='xyz'[n.indexOf(deg)]
+ if(coeff[v]||deg%2)throw Error()
+ coeff[v]=a;power[v]=deg
+ }))
+ if(!c||!gap&&body[0].op!=='='&&(body[0].op[0]==='>')!==(c>0))throw Error()
+ let lengths={}
+ for(let v of gap?'xy':'xyz'){
+ if(!(coeff[v]*c<0))throw Error()
+ lengths[v]=Math.pow(-c/coeff[v],1/power[v])
+ }
+ let {x:A,y:B,z:Z}=lengths,{x:p,y:q,z:m}=power
+ if(!A||!B||!gap&&!Z)throw Error()
+ let L=cuts.x===1?0:-A,R=cuts.x===-1?0:A
+ let width=x=>B*Math.pow(Math.max(0,1-Math.pow(x/A,p)),1/q)
+ let l={fun:x=>cuts.y===1?0:-width(x)},h={fun:x=>cuts.y===-1?0:width(x)}
+ function point(t,b,k){
+ let x=L+(R-L)*t,y=l.fun(x)*(1-b)+h.fun(x)*b
+ if(gap){
+ let [a,d]=heights.map(f=>f.fun(x,y)).sort((u,v)=>u-v)
+ return [x,y,a+(d-a)*k]
+ }
+ let w=Z*Math.pow(Math.max(0,1-Math.pow(x/A,p)-Math.pow(y/B,q)),1/m)
+ return [x,y,cuts.z===1?w*k:cuts.z===-1?w*(k-1):w*(2*k-1)]
+ }
+ // Substitute u = 1 - t^8 to smooth the endpoint of each integral.
+ function unit(n,s,N){
+ let total=8
+ for(let i=1;i<N;i++){
+ let t=i/N
+ total+=(i%2?4:2)*8*t**7*Math.pow(-Math.expm1(n*Math.log1p(-(t**8))),s)
+ }
+ return total/(3*N)
+ }
+ let e=gap?1:1/m,mult=(cuts.x?1:2)*(cuts.y?1:2)*(gap||cuts.z?1:2)
+ let calc=n=>mult*A*B*(gap?Math.abs(c):Z)*unit(q,e,n)*unit(p,e+1/q,n)
+ let v=calc(1024)
+ if(!isFinite(v)||!(v>0)||Math.abs(v-calc(512))>1e-7*v)throw Error()
+ return {power6:true,axes,L,R,lo:[],hi:[],flex:true,l,h,point,v,A,B,Z,p,q,m,c,cuts,heights,gap,mult}
+}
+function powerText(s){
+ let {A,B,Z,p,q,m,c,cuts,heights,gap,L,R,mult}=s
+ let term=(t,n,w)=>near(w,1)?t+'<sup>'+n+'</sup>':frac(t+'<sup>'+n+'</sup>',num(w**n))
+ let X=term('x',p,A),Y=term('y',q,B)
+ let root=(n,w,t)=>(near(w,1)?'':num(w))+(n===2?'':'<sup>'+n+'</sup>')+'√('+t+')'
+ let W=root(q,B,'1 − '+X),a=cuts.y===1?'0':'−'+W,b=cuts.y===-1?'0':W
+ let out=say('Нахожу проекцию из условия существования отрезка вдоль оси z. Учитываю заданные знаки координат.')+
+ eq(X+' + '+Y+' ≤ 1')+eq(num(L)+' ≤ x ≤ '+num(R))+eq(a+' ≤ y ≤ '+b)
+ let H
+ if(gap){
+ let [f,g]=heights.slice().sort((a,b)=>a.fun(0,0)-b.fun(0,0))
+ out+=eq((f.html||poly(f.p))+' ≤ z ≤ '+(g.html||poly(g.p)))
+ H=num(Math.abs(c))+'·(1 − '+X+' − '+Y+')'
+ }else{
+ let F=root(m,Z,'1 − '+X+' − '+Y)
+ out+=eq('F = '+F)+eq((cuts.z===1?'0':'−F')+' ≤ z ≤ '+(cuts.z===-1?'0':'F'))
+ H=cuts.z?'F':'2F'
+ }
+ return out+heightNote()+eq('H = '+H)+eq('V = '+integral(num(L),num(R))+' dx '+integral(a,b)+' H dy')+say('Вычисляю интеграл численно с проверкой на более мелком шаге.')+eq('<strong>V ≈ '+Number(s.v.toPrecision(7))+'</strong>')
+}
+const orders6=['xyz','yxz','yzx','zyx','xzy','zxy']
+function remap6(t,axes,inverse=false){
+ return t.replace(/exp|max|xyz|[xyz]/g,c=>c.length>1&&c!=='xyz'?c:[...c].map(v=>inverse?'xyz'[axes.indexOf(v)]:axes['xyz'.indexOf(v)]).join(''))
+}
+// Expand a polynomial in the integration variable. Coefficients are polynomials on the projection.
+function coeff6(n){
+ if(!n.vars){let v=n.fun();if(!Number.isFinite(v))throw Error();return [C(v)]}
+ if(!n.op){
+ if(n.html==='x')return [X]
+ if(n.html==='y')return [Y]
+ if(n.html==='z')return [[],one]
+ throw Error()
+ }
+ let {op,left,right}=n,a=coeff6(left)
+ function times(u,v){
+ if(u.length+v.length>12)throw Error()
+ let r=Array.from({length:u.length+v.length-1},()=>[])
+ u.forEach((f,i)=>v.forEach((g,j)=>{if(f.length*g.length>600)throw Error();r[i+j]=add(r[i+j],mul(f,g))}))
+ return r
+ }
+ if(op==='^'||op==='/'){
+ if(right.vars)throw Error()
+ let k=right.fun()
+ if(op==='/'){if(!k)throw Error();return a.map(f=>scale(f,1/k))}
+ if(!Number.isInteger(k)||k<0||k>10)throw Error()
+ let r=[one];while(k-->0)r=times(r,a)
+ return r
+ }
+ let b=coeff6(right)
+ if(op==='*')return times(a,b)
+ return Array.from({length:Math.max(a.length,b.length)},(_,i)=>op==='+'?add(a[i]||[],b[i]||[]):sub(a[i]||[],b[i]||[]))
+}
+function eq6(row){
+ let parts=row.split(/(<=|>=|[=<>])/)
+ if(parts.length!==3)throw Error()
+ let [l,op,r]=parts,a=expression5(l),b=expression5(r)
+ return {l,r,a,b,op,vars:a.vars+b.vars,delta:binary5('-',a,b)}
+}
+function bound6(f){
+ let [a,b,...rest]=coeff6(f.delta)
+ if(!b||rest.some(p=>p.length)||b.some(([,i,j])=>i||j)||!b.length)throw Error()
+ return scale(a,-1/b[0][0])
+}
+function height6(f){
+ if(f.l==='z'&&!f.b.vars.includes('z'))return f.b
+ if(f.r==='z'&&!f.a.vars.includes('z'))return f.a
+ let p=bound6(f)
+ return {p,fun:(x,y)=>val(p,x,y)}
+}
+function polynomial6(h){return h.p||coeff6(h)[0]}
+function ellipse6(p){
+ if(p.some(([,i,j])=>i/2+j>2))return
+ let a=coef(p,2,0),b=coef(p,0,2),c=coef(p,1,1)/2,d=coef(p,1,0)/2,e=coef(p,0,1)/2,det=a*b-c*c
+ if(!(det>0))return
+ let x=(c*e-b*d)/det,y=(c*d-a*e)/det,H=val(p,x,y)
+ if(!(H*a<0))return
+ let R=Math.sqrt(-H*b/det),sy=Math.sqrt(det)/Math.abs(b),skew=-c/b
+ if(!Number.isFinite(R+sy+skew)||R>1e6)throw Error()
+ return {polar:true,x,y,L:0,R,sy,skew,span:2,start:0,H,ellipse:true,
+ point(t,u){let a=2*PI*t,r=R*u;return [x+r*Math.cos(a),y+r*(skew*Math.cos(a)+sy*Math.sin(a)),0]}}
+}
+function flexible6(domain){
+ let xs=[],ys=[]
+ for(let f of domain){
+ let name=f.vars.includes('y')?'y':'x',left=f.l===name,h=left?f.b:f.a
+ if(!left&&f.r!==name||h.vars.includes(name))return
+ let dir=f.op==='='?0:(f.op[0]==='>')===left?1:-1
+ ;(name==='x'?xs:ys).push({h,dir})
+ }
+ if(xs.length!==2||ys.length!==2)return
+ xs.sort((a,b)=>a.h.fun()-b.h.fun())
+ let L=xs[0].h.fun(),R=xs[1].h.fun()
+ if(!(R>L)||!isFinite(R-L)||xs[0].dir<0||xs[1].dir>0)return
+ ys.sort((a,b)=>a.h.fun((L+R)/2)-b.h.fun((L+R)/2))
+ if(ys[0].dir<0||ys[1].dir>0)return
+ let [l,h]=ys.map(t=>t.h)
+ for(let i=0;i<=64;i++){let x=L+(R-L)*i/64;if(!(h.fun(x)>=l.fun(x)-1e-10))return}
+ return {L,R,lo:[],hi:[],flex:true,l,h,xs}
+}
+function domain6(domain,idx){
+ let flexible=flexible6(domain)
+ if(flexible)return flexible
+ if(domain.length===1){
+ let f=domain[0],p=coeff6(f.delta)[0],b=ellipse6(p)
+ if(b&&(f.op==='='||(f.op[0]==='>')===(b.H>0)))return b
+ throw Error()
+ }
+ let rows=domain.map(f=>{
+ if(/[^xyz0-9+*/().^-]/.test(f.l+f.r))throw Error()
+ return f.l+f.op+f.r
+ })
+ let b=canonical(rowsOf([...rows,'z=0','z=1']),idx)
+ if(b.solid&&b.parts.length===1)b=b.parts[0]
+ if(b.special||b.solid||b.both||(!b.polar&&!b.lo)||b.windows?.length>1||b.choices?.length>1||b.xs?.length>2)throw Error()
+ return b
+}
+function candidate6(rows,axes,idx){
+ let list=rows.map(t=>eq6(remap6(t,axes,true)))
+ let z=list.filter(f=>f.vars.includes('z')),d=list.filter(f=>!f.vars.includes('z'))
+ let heights,base,exact,reason,kind,clip
+ if(z.length===2&&z.every(t=>t.op==='=')){
+ heights=z.map(height6)
+ if(!d.length){
+ let p=sub(...heights.map(polynomial6))
+ base=ellipse6(p)
+ if(!base)throw Error()
+ exact=Math.abs(base.H)*base.sy*base.R**2/2
+ reason='Линия пересечения задаёт эллипс. После замены координат разность высот зависит только от радиуса.'
+ kind='gap'
+ }
+ }else if(z.length===1){
+ let [p,b=[],a=[],...higher]=coeff6(z[0].delta)
+ if(higher.some(p=>p.length))throw Error()
+ if(a.length!==1||a[0][1]||a[0][2])throw Error()
+ let k=a[0][0]
+ if(z[0].op!=='='&&(z[0].op[0]==='<')!==(k>0))throw Error()
+ let center=scale(b,-1/(2*k)),q=sub(mul(center,center),scale(p,1/k))
+ let root=sg=>({center,q,sg,fun:(x,y)=>{
+ let v=val(q,x,y)
+ if(v< -1e-8)return NaN
+ return val(center,x,y)+sg*Math.sqrt(Math.max(0,v))
+ }})
+ heights=[root(-1),root(1)]
+ if(!d.length){
+ base=ellipse6(q)
+ if(!base||base.H<=0)throw Error()
+ exact=4*Math.sqrt(base.H)*base.sy*base.R**2/3
+ kind='shell'
+ }
+ reason='Решаю квадратное уравнение по z. Два корня задают концы отрезка внутри тела.'
+ }else if(z.length>=2&&z.every(f=>f.op!=='=')){
+ let lowers=[],uppers=[]
+ for(let f of z){
+ let left=f.l==='z'
+ if(!left&&f.r!=='z')throw Error()
+ let h=height6(f)
+ ;((f.op[0]==='>')===left?lowers:uppers).push(h)
+ }
+ if(!lowers.length||!uppers.length)throw Error()
+ let envelope=(nodes,fn,name)=>nodes.length===1?nodes[0]:{nodes,name,fun:(x,y)=>fn(...nodes.map(h=>h.fun(x,y)))}
+ heights=[envelope(lowers,Math.max,'max'),envelope(uppers,Math.min,'min')]
+ clip=true
+ reason='Из нижних границ беру наибольшую, из верхних — наименьшую.'
+ }else throw Error()
+ if(!base)base=domain6(d,idx)
+ if(!base)throw Error()
+ let cost=exact?0:base.polar?2:base.flex?4:5
+ return {base,heights,axes,exact,reason,kind,clip,cost}
+}
+function auto6(rows,idx){
+ let expanded=rows.flatMap(t=>{
+ let p=t.split(/(<=|>=|[=<>])/)
+ if(p.length===5&&p[1]!=='='&&p[3]!=='=')return [p.slice(0,3).join(''),p.slice(2).join('')]
+ return [t]
+ })
+ for(let axes of orders6)try{
+ let s=sectors6(expanded.map(t=>eq6(remap6(t,axes,true))),axes)
+ if(s)return s
+ }catch{}
+ let plans=[]
+ for(let axes of orders6)try{plans.push(candidate6(expanded,axes,idx))}catch{}
+ let err
+ for(let plan of plans.sort((a,b)=>a.cost-b.cost)){
+ try{return integrate6(plan)}catch(e){err=e}
+ }
+ for(let axes of orders6)try{return power6(expanded.map(t=>eq6(remap6(t,axes,true))),axes)}catch{}
+ if(err)throw err
+}
+
 function solve(raw,idx=0){
  if(raw.length>24)fail('Допускается до 24 строк.')
+ if(raw.length===2&&raw.some(v=>v.trim()))raw=raw.filter(v=>v.trim())
  if(raw.some(v=>!v.trim()))fail("Заполните пустое поле или удалите его.")
  let rows=raw.map(clean5).flatMap(t=>t.split(';')).filter(Boolean)
  if(rows.length>32)fail('Слишком много ограничений.')
@@ -854,35 +1179,27 @@ function solve(raw,idx=0){
  let extended=s=>/[a-w!]|\^[-xyz]|\^\(?(?:\d+\/|\d+\.)|\/(?:[xyz]|\()/.test(s.replace(/sqrt(?!\d+\(|\([^()]*,)|корень|кор/g,''))
  let old
  if(!simple.some(extended))try{return legacySolve5(simple,idx)}catch(e){old=e}
- let heights=[],domain=[]
- for(let s of rows){
- let m=s.match(/^z=([^=<>]+)$/)||s.match(/^([^=<>]+)=z$/)
- if(m){let h=expression5(m[1]);if(h.vars.includes('z'))fail('Выразите z через x и y.');heights.push(h)}
- else domain.push(s)
- }
- if(heights.length!==2){if(old)throw old;fail('Для этих функций нужны две поверхности вида z = f(x,y).')}
- let base
- try{
- let bounds=domain.map(s=>s.split(/(<=|>=|[=<>])/).map((v,i)=>{
- if(i%2||!extended(v))return v
- let n=expression5(v)
- if(n.vars||!Number.isFinite(n.fun()))fail('Проверьте границы.')
- return String(n.fun())
- }).join(''))
- base=legacySolve5([...bounds,'z=0','z=1'],idx)
- if(base.solid&&base.parts.length===1)base=base.parts[0]
- if(base.axes||base.special||base.solid||base.both||(!base.polar&&!base.lo)||base.windows?.length>1||base.xs?.length>2)throw Error()
- }catch{if(old)throw old;fail('Задайте одну ограниченную область, например 0≤x≤1 и 0≤y≤1 или x²+y²=1.')}
+ let plan=auto6(rows,idx)
+ if(plan)return plan
+ if(old&&/Для z²|Выразите z|Задайте две границы по z/.test(old.message))fail('Не удалось выделить ограниченное тело. Проверьте уравнения, знаки и границы. Если нужна одна ветвь, укажите её явно, например z = sqrt(x).')
+ if(old)throw old
+ fail('Не удалось определить замкнутую область. Задайте границы проекции или укажите нужную ветвь поверхности.')
+}
+function integrate6(plan){
+ let {base,heights,clip,exact,kind,axes,reason}=plan
  let {L,R,lo,hi,polar,span,sy}=base
  function sample(t,b){
  let x=L+(R-L)*t,y,j
  if(polar){[x,y]=base.point(t,b,0);j=PI*span*sy*(R-L)*(L+b*(R-L))}
- else{let a=val(lo,x),w=val(hi,x)-a;y=a+w*b;j=(R-L)*w}
+ else{let a=base.flex?base.l.fun(x):val(lo,x),w=(base.flex?base.h.fun(x):val(hi,x))-a;y=a+w*b;j=(R-L)*w}
  let u=heights[0].fun(x,y),v=heights[1].fun(x,y)
+ if(clip&&u>v+1e-8)fail('Границы меняются местами. Уточните область проекции.')
  if(!Number.isFinite((u-v)*j)||!Number.isFinite(u-v)||j< -1e-10)fail('Проверьте область определения функций и границы.')
  return [x,y,Math.min(u,v),Math.max(u,v),Math.abs(u-v)*j]
  }
  let point=(t,b,k)=>{let [x,y,l,h]=sample(t,b);return [x,y,l+(h-l)*k]}
+ let result={...base,numeric:true,heights,point,clip,exact,kind,axes,reason}
+ if(exact&&Number.isFinite(exact))return {...result,v:PI*exact}
  let calls=0
  function integrate(f,n){
  let g=t=>{
@@ -903,7 +1220,7 @@ function solve(raw,idx=0){
  }
  function calc(n){return integrate(t=>integrate(b=>sample(t,b)[4],n),n)}
  let prev=calc(5),v=calc(8)
- if(v>0&&Number.isFinite(v)&&Math.abs(v-prev)<2e-6*v)return {...base,numeric:true,heights,v,point}
+ if(v>0&&Number.isFinite(v)&&Math.abs(v-prev)<2e-6*v)return {...result,v}
  fail('Не удалось подтвердить точность интеграла. Проверьте разрывы и границы.')
 }
 const say=t=>'<div class="voice">'+t+'</div>'
@@ -913,21 +1230,50 @@ const zNote=()=>say('Через точку проекции провожу пр�
 const volNote=()=>say('Объём равен тройному интегралу от единицы. Начинаю с внутреннего интеграла по z.')
 const heightNote=()=>say('Вычитаю нижнюю границу из верхней и получаю высоту тела в этой точке.')
 const lastNote=()=>say('Подставляю в первообразную верхний предел и вычитаю значение на нижнем.')
-function numericText(s){
- let {heights:[a,b],L,R,x,y,sy,span,start,lo,hi}=s
- let out=say('Записываю обе поверхности как функции от x и y.')+eq('f(x,y) = '+a.html)+eq('g(x,y) = '+b.html)+say('Беру модуль разности, чтобы высота оставалась неотрицательной по обе стороны линии пересечения.')+eq('H(x,y) = |f(x,y) − g(x,y)|')
+function autoText(s){
+ let {heights,L,R,x,y,sy,skew,span,start,kind,exact,H}=s
+ function expr(h){
+ if(h.nodes)return h.name+'('+h.nodes.map(expr).join(', ')+')'
+ if(h.q)return (h.center.length?poly(h.center)+(h.sg<0?' − ':' + '):h.sg<0?'−':'')+'√('+poly(h.q)+')'
+ return h.html||poly(h.p)
+ }
+ let out=s.reason?say(s.reason):say('Выражаю границы по z через координаты проекции.')
+ out+=eq('f(x,y) = '+expr(heights[0]))+eq('g(x,y) = '+expr(heights[1]))
+ if(kind==='shell')out+=eq('D = { '+poly(heights[0].q)+' ≥ 0 }')
+ if(kind==='gap')out+=eq('∂D ≡ f(x,y) = g(x,y)')
+ out+=eq('H(x,y) = '+(s.clip?'g(x,y) − f(x,y)':'|g(x,y) − f(x,y)|'))
  if(s.polar){
- out+=say(near(sy,1)?'Круговую границу удобно задать радиусом и углом. Отсчитываю r от центра.':'Проекция ограничена эллипсом. Масштабирую координату y, чтобы получить круг в новых координатах.')+eq('x = '+(x?num(x)+' + ':'')+'r cos φ')+eq('y = '+(y?num(y)+' + ':'')+(sy===1?'':num(sy))+'r sin φ')+areaNote(sy)
- out+=say('Умножаю высоту на элемент площади и интегрирую по радиусу и углу.')+eq('V = '+integral(num(start)+'π',num(start+span)+'π')+'dφ '+integral(num(L),num(R))+' H(x,y)·'+(sy===1?'':num(sy))+'r dr')
- }else out+=xyNote()+say('Интегрирую высоту по всей проекции тела.')+eq('V = '+integral(num(L),num(R))+'dx '+integral(poly(lo),poly(hi))+' H(x,y) dy')
- return out+say('Вычисляю интеграл численно. Знак ≈ означает, что объём найден приближённо.')+eq('<b>V ≈ '+Number(s.v.toPrecision(6))+'</b>')
+ let term=(c,symbol)=>near(c,1)?symbol:num(c)+'·'+symbol
+ out+=say(skew?'Сдвигаю центр эллипса и заменяю координаты, чтобы получить круговые пределы.':'По границе проекции выбираю полярные координаты.')
+ out+=eq('x = '+(x?num(x)+' + ':'')+'r cos φ')+eq('y = '+(y?num(y)+' + ':'')+(skew?(skew<0?'−':'')+term(Math.abs(skew),'r cos φ')+' + ':'')+term(sy,'r sin φ'))
+ out+=eq(pi(start)+' ≤ φ ≤ '+pi(start+span))+eq(radius(L)+' ≤ r ≤ '+radius(R))
+ let weight=term(sy,'r'),h='H(x,y)'
+ if(kind){
+ let w='(1 − '+frac('r²',num(R*R))+')'
+ h=kind==='gap'?num(Math.abs(H))+'·'+w:'2√('+num(H)+'·'+w+')'
+ out+=eq('H = '+h)
+ }
+ out+=eq('V = '+integral(pi(start),pi(start+span))+' dφ '+integral(radius(L),radius(R))+' '+h+'·'+weight+' dr')
+ if(kind){
+ out+=say('Высота зависит только от радиуса. Интеграл по углу даёт 2π.')
+ out+=eq('= 2π·'+num(sy)+'·'+(kind==='gap'?num(Math.abs(H))+'·'+frac(num(R*R),'4'):'2√('+num(H)+')·'+frac(num(R*R),'3')))
+ }
+ }else{
+ let l=s.flex?s.l.html:poly(s.lo),u=s.flex?s.h.html:poly(s.hi)
+ let a=s.flex?s.xs[0].h.html:num(L),b=s.flex?s.xs[1].h.html:num(R)
+ out+=xyNote()+eq(a+' ≤ x ≤ '+b)+eq(l+' ≤ y ≤ '+u)
+ out+=eq('V = '+integral(a,b)+' dx '+integral(l,u)+' H(x,y) dy')
+ }
+ let symbolic=exact&&rat(exact)
+ if(!symbolic&&!kind)out+=say('Вычисляю объём приближённо и проверяю результат повторным расчётом с более мелким шагом.')
+ return out+eq('<strong>V '+(symbolic?'= '+pi(exact):'≈ '+Number(s.v.toPrecision(6)))+'</strong>')
 }
 
 const $=id=>document.getElementById(id),colors=['#058f81','#7860cc','#4786cc','#e18a39']
 const icons={book:'M12 6Q7 3 2 5V20Q7 18 12 21Q17 18 22 20V5Q17 3 12 6V21',help:'M22 12a10 10 0 1 1-20 0a10 10 0 1 1 20 0M9 9a3 3 0 1 1 5 2.2Q12 12 12 14M12 17v.2',reset:'M4 10A8.4 8.4 0 1 1 5 17M4 4v6h6',cube:'M12 2l9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10',grid:'M6 3v18M2 17h20M10 13l4-6 6 3-4 5z',full:'M4 9V4h5M15 4h5v5M4 15v5h5M20 15v5h-5',calc:'M5 2h14v20H5zM8 6h8v3H8zM9 13h.5m5 0h.5M9 17h.5m5 0h.5',turn:'M5 8C-5 15 13 19 20 14Q24 10 18 8M9 13l3 3-3 3M12 10V3',link:'M9 15l6-6M7 11l-2 2a4 4 0 0 0 6 6l2-2M11 7l2-2a4 4 0 0 1 6 6l-2 2'}
 const icon=k=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+icons[k]+'"/></svg>'
 document.querySelectorAll('[data-icon]').forEach(b=>{b.innerHTML=icon(b.dataset.icon)+b.innerHTML;b.setAttribute('aria-label',b.getAttribute('aria-label')||b.textContent)})
-const samples=[['Параболоид и плоскость','z = 4 − x² − y²','z = 0'],['Из консультации','y = √x','x = √y','z = 0','z = xy'],['Тетраэдр','x=0','y=0','z=0','x+y+z=3'],['Наклонная плоскость','x>=0','y>=0','z>=0','2x+3y+z<=6'],['Пирамида','z=0','z=2-x','z=2+x','z=2-y','z=2+y'],['Корень из произведения','y=x','y=0','x=1','z=0','z=sqrtxy'],['Сектор','x2+y2=4','y=x','y=0','x>=0','z=0','z=2'],['Цилиндр вдоль Ox','y2+z2=4','x=0','x=3'],['Круговой цилиндр','x² + y² = 4','z = 3','z = 0'],['Полусфера','x²+y²+z² = 9','z = 0'],['Конус и плоскость','z = √(x²+y²)','z = 2'],['Кольцо','z = 0','x²+y² = 1','z = x²+y²','x²+y² = 4'],['Четверть круга','z=0','z=4-x²-y²','x>=0','y>=0'],['Парабола и прямая','y = x²','z = 0','y = 2x','z = x + y'],['Седло и цилиндр вдоль Ox','z=x^2-y^2','z^2+y^2=4','z=0','z>=0'],['Экспонента','z=exp(x)','z=0','0≤x≤1','0≤y≤1'],['Дробь над кругом','z=1/(1+x²+y²)','z=0','x²+y²=1'],['Кубический корень','z=sqrt3(x)','z=0','0≤x≤1','0≤y≤1'],['Прямоугольник','x=0','x=2','y=0','y=1','z=0','z=x+y']]
+const samples=[['Параболоид и плоскость','z = 4 − x² − y²','z = 0'],['Из консультации','y = √x','x = √y','z = 0','z = xy'],['Тетраэдр','x=0','y=0','z=0','x+y+z=3'],['Наклонная плоскость','x>=0','y>=0','z>=0','2x+3y+z<=6'],['Пирамида','z=0','z=2-x','z=2+x','z=2-y','z=2+y'],['Корень из произведения','y=x','y=0','x=1','z=0','z=sqrtxy'],['Сектор','x2+y2=4','y=x','y=0','x>=0','z=0','z=2'],['Цилиндр вдоль Ox','y2+z2=4','x=0','x=3'],['Круговой цилиндр','x² + y² = 4','z = 3','z = 0'],['Полусфера','x²+y²+z² = 9','z = 0'],['Конус и плоскость','z = √(x²+y²)','z = 2'],['Кольцо','z = 0','x²+y² = 1','z = x²+y²','x²+y² = 4'],['Четверть круга','z=0','z=4-x²-y²','x>=0','y>=0'],['Парабола и прямая','y = x²','z = 0','y = 2x','z = x + y'],['Седло и цилиндр вдоль Ox','z=x^2-y^2','z^2+y^2=4','z=0','z>=0'],['Седло над кругом','z=x²-y²','x²+y²=4','z=0','z≥0'],['Поверхность четвёртой степени','x^4+y^4+z^4=1'],['Повёрнутый эллипсоид','x²+xy+y²+z²=4'],['Высота вдоль Oy','y=exp(x+z)','y=0','0≤x≤1','0≤z≤1'],['Криволинейная граница','x=0','x=1','y=0','y=sin(x)','z=0','z=exp(x)'],['Экспонента','z=exp(x)','z=0','0≤x≤1','0≤y≤1'],['Дробь над кругом','z=1/(1+x²+y²)','z=0','x²+y²=1'],['Кубический корень','z=sqrt3(x)','z=0','0≤x≤1','0≤y≤1'],['Прямоугольник','x=0','x=2','y=0','y=1','z=0','z=x+y']]
 let inputs=[],state,projection=false,angle=-.31,tilt=.48
 let activeInput
 function fields(values){
@@ -1128,7 +1474,7 @@ let notesVisible=true
 function solution(s){
  renderMath(s)
  let box=$('solution')
- box.innerHTML='<button type="button" id="speech" aria-pressed="'+notesVisible+'">'+(notesVisible?'Скрыть пояснения':'Пояснения для защиты')+'</button>'+box.innerHTML
+ box.innerHTML='<button type="button" id="speech" aria-pressed="'+notesVisible+'">'+(notesVisible?'Скрыть пояснения':'Пояснения для защиты')+'</button>'+'<div class="route6">Проекция Oxy · '+(s.special&&s.special!=='xy'?'y → x → z':s.polar?'z → r → φ':'z → y → x')+'</div>'+box.innerHTML
  box.className=notesVisible?'':'compactNotes'
  box.onclick=e=>{
  if(e.target.id!=='speech')return
@@ -1144,8 +1490,10 @@ function renderMath(s){
  $('choice').innerHTML='<label for="interval">Сектор</label><select id="interval">'+s.windows.map(([a,b],i)=>'<option '+(s.idx===i?'selected':'')+'>'+num(a,true)+'π ≤ φ ≤ '+num(b,true)+'π</option>').join('')+'</select>'
  $('interval').onchange=e=>run(e.target.selectedIndex)
  }
+ if(s.sector6){$('solution').innerHTML=sectorsText(s);return}
+ if(s.power6){$('solution').innerHTML=powerText(s);return}
  if(s.cross){$('solution').innerHTML=crossText(s);return}
- if(s.numeric){$('solution').innerHTML=numericText(s);return}
+ if(s.numeric){$('solution').innerHTML=autoText(s);return}
  if(s.solid){polyText(s);return}
  if(s.special){$('solution').innerHTML=specialText(s);return}
  if(s.branchChoice){
@@ -1183,6 +1531,7 @@ function draw(){
  let svg='<defs><pattern id="hatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(32)"><path d="M0 0V9" stroke="#009887" stroke-width="2"/></pattern><linearGradient id="face" x2="0.8" y2="1"><stop stop-color="#34c8ac" stop-opacity=".68"/><stop offset="1" stop-color="#008d81" stop-opacity=".26"/></linearGradient><marker id="tip" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#455862"/></marker></defs>'
  const seq=(n,f)=>Array.from({length:n+1},(_,i)=>f(i/n)),pt=state.point||((t,r,k)=>{let x=L+(R-L)*t,y=val(lo,x)*(1-r)+val(hi,x)*r;return [x,y,val(d,x,y)*(1-k)+val(u,x,y)*k]})
  let cloud=state.solid?state.pts:seq(small?20:50,t=>seq(10,r=>[pt(t,r,0),pt(t,r,1)])).flat(2)
+ if(state.pieces)cloud=state.pieces.flatMap(f=>seq(40,t=>[f(t,1,0),f(t,1,1)]).flat())
  if(state.both)cloud=cloud.concat(cloud.map(([x,y,z])=>[x,y,-z]));let range=[0,1,2].map(i=>{let v=cloud.map(p=>p[i]);return [Math.min(...v,0),Math.max(...v,0)]})
  let lc=colors[flip?1:0],hc=colors[flip?0:1],zc=colors[swap?2:3]
  let axis=[],origin=[0,0,0],sin=Math.sin(angle),cos=Math.cos(angle)
@@ -1256,8 +1605,8 @@ function draw(){
  }else
  if(state.polar){
  let {x,y,sy,start,span}=state
- for(let mirror of (state.both&&!projection?[1,-1]:[1])){
- let point=(...args)=>{let p=state.point(...args);p[2]*=mirror;return p}
+ for(let piece of (state.pieces||[state.point]))for(let mirror of (state.both&&!projection?[1,-1]:[1])){
+ let point=(...args)=>{let p=piece(...args);p[2]*=mirror;return p}
  let ring=(b,k)=>seq(small?44:90,t=>point(t,b,k))
  let foot=b=>ring(b,0).map(([x,y])=>[x,y,0])
  let arc=[...foot(1),...foot(0).reverse(),foot(1)[0]]
@@ -1298,7 +1647,7 @@ function draw(){
  }
  }else{
  for(let x of [L,R]){
- let y=val(lo,x),b=base(x,y);if(!near(y,val(hi,x)))line([b,base(x,val(hi,x))],lc,2)
+ let y=state.flex?state.l.fun(x):val(lo,x),upper=state.flex?state.h.fun(x):val(hi,x),b=base(x,y);if(!near(y,upper))line([b,base(x,upper)],lc,2)
  if(x&&y){line([base(x,0),b,base(0,y)],'#8296a3',1.2,'none',dash)}
  if(x&&(projection||!small))label(base(x,0),num(x,true),projection?0:-17,projection?22:5)
  if(y&&(projection||(!small&&sin>0)))label(base(0,y),num(y,true),projection?-19:6,projection?5:23)
@@ -1306,7 +1655,7 @@ function draw(){
  if(projection){
  let area=curve(0,0).concat(curve(1,0).reverse())
  line(area,'none',0,'#dcf6ef');line(area,'none',0,'url(#hatch)')
- for(let r of [0,1]){let c=r?hc:lc;line(curve(r,0),c,3);let p=pt(.5,r,0);label(p,renameVars('y = '+poly(r?hi:lo,true),state.axes),r?-40:42,r?-20:27,c,20)}
+ for(let r of [0,1]){let c=r?hc:lc;line(curve(r,0),c,3);let p=pt(.5,r,0);label(p,renameVars(state.flex?(r?'Верхняя':'Нижняя'):'y = '+poly(r?hi:lo,true),state.axes),r?-40:42,r?-20:27,c,20)}
  let t=.4;line([pt(t,0,0),pt(t,1,0)],'#006457',2.4);label(pt(.61,.5,0),'D',0,7,'#006457',21)
  for(let t of [0,1]){let p=pt(t,0,0);mark(p,'#087a70');label(p,t?'B':'A',t?14:-13,-10)}
  }else{
@@ -1331,7 +1680,7 @@ function draw(){
  for(let t of [0,1]){let p=pt(t,0,1);line([pt(t,0,0),p],'#195e68',1.8);mark(p,'#195e68');mark(pt(t,0,0),'#195e68')}
  }
  }
- if(state.solid||state.special||state.polar||!projection||L!==0||val(lo,0)!==0)label(O,'O',-14,projection?22:-7)
+ if(state.flex||state.solid||state.special||state.polar||!projection||L!==0||val(lo,0)!==0)label(O,'O',-14,projection?22:-7)
  box.innerHTML='<svg role="img" aria-label="'+(projection?'Заштрихованная область D':'Тело между заданными поверхностями')+'" viewBox="0 0 '+W+' '+H+'">'+svg+'</svg>'
 }
 function view(b){projection=b;$('solid').className=b?'':'on';$('plane').className=b?'on':'';$('home').hidden=b;$('home').style.display=b?'none':'';$('hint').innerHTML=b?'Штриховкой обозначена область D':icon('turn')+'Перетащите, чтобы вращать';draw()}
@@ -1348,7 +1697,7 @@ $('close').onclick=()=>$('overlay').hidden=true
 $('overlay').onclick=e=>{if(e.target===$('overlay'))$('close').click()}
 window.onkeydown=e=>{if(e.key==='Escape'){if(!$('overlay').hidden)$('close').click();else if($('graph').classList.contains('big'))$('expand').click()}}
 $('examples').onclick=()=>{panel('Примеры',samples.map(([n,...arr],i)=>'<button data-sample="'+i+'">'+n+'<br><span class="math">'+arr.join(', ')+'</span></button>').join(''));document.querySelectorAll('[data-sample]').forEach(b=>b.onclick=()=>{$('close').click();loadSample(+b.dataset.sample)})}
-$('help').onclick=()=>panel('Ввод формул','<p>Введите по одной поверхности в строке. Можно разделить условия знаком «;». Выберите раздел клавиатуры под полями. Стрелки перемещают курсор.</p><p><b>Дроби и степени</b><br>(x+1)/(y+2), frac(x,y), x^3, x^(2/3), 2xy, x2.</p><p><b>Корни</b><br>sqrtx, sqrt(x+y), sqrt3(x), sqrt(5,x), root(4,x), cbrt(x).</p><p><b>Экспоненты и логарифмы</b><br>e^x, exp(x+y), ln(x), lg(x), lb(x), log2(x), log(3,x). Для десятичных чисел внутри функций используйте точку.</p><p><b>Углы в радианах</b><br>pi, sinx, cos^2(x), tg(x), ctg(x), arcsin(x), arctg(x), sh(x), ch(x), arsh(x).</p><p><b>Другие функции</b><br>|x|, abs(x), min(x,y), max(x,y), floor(x), ceil(x), sign(x), 5!.</p><p>Для численного расчёта задайте две непрерывные поверхности z=f(x,y) и границы, например 0≤x≤1 и 0≤y≤1. Знак ≈ означает приближённое значение.</p>')
+$('help').onclick=()=>panel('Ввод формул','<p>Проекция и порядок интегрирования выбираются автоматически. Для замкнутой поверхности, например x²+y²+z²=4, оставьте второе поле пустым. Для части тела добавьте ограничения, например y≥0. Введите по одной поверхности в строке. Можно разделить условия знаком «;». Выберите раздел клавиатуры под полями. Стрелки перемещают курсор.</p><p><b>Дроби и степени</b><br>(x+1)/(y+2), frac(x,y), x^3, x^(2/3), 2xy, x2.</p><p><b>Корни</b><br>sqrtx, sqrt(x+y), sqrt3(x), sqrt(5,x), root(4,x), cbrt(x).</p><p><b>Экспоненты и логарифмы</b><br>e^x, exp(x+y), ln(x), lg(x), lb(x), log2(x), log(3,x). Для десятичных чисел внутри функций используйте точку.</p><p><b>Углы в радианах</b><br>pi, sinx, cos^2(x), tg(x), ctg(x), arcsin(x), arctg(x), sh(x), ch(x), arsh(x).</p><p><b>Другие функции</b><br>|x|, abs(x), min(x,y), max(x,y), floor(x), ceil(x), sign(x), 5!.</p><p>Для численного расчёта можно задать две непрерывные поверхности по любой оси и границы проекции, например 0≤x≤1 и 0≤y≤1. Знак ≈ означает приближённое значение.</p>')
 function share(){
  if(location.protocol==='file:'){panel('Локальная копия','<p>Для отправки ссылки откройте опубликованную версию сайта.</p>');return}
 
@@ -1372,7 +1721,7 @@ $('reset').onclick=()=>{fields(['','']);invalidate();inputs[0].focus()}
 $('form').oninput=e=>{if(e.target!==$('category'))invalidate()}
 $('share').onclick=share
 $('form').onsubmit=e=>{e.preventDefault();document.activeElement.blur();if(run())$('solution').scrollIntoView({behavior:'smooth'})}
-function init(){try{let [arr,i]=JSON.parse(decodeURIComponent(location.hash.slice(1)));if(!Array.isArray(arr)||arr.length<2||!arr.every(v=>typeof v==='string')||!Number.isInteger(i)||i<0)throw Error();fields(arr);run(i)}catch(e){loadSample(0)}}
+function init(){try{let [arr,i]=JSON.parse(decodeURIComponent(location.hash.slice(1)));if(!Array.isArray(arr)||arr.length<1||!arr.every(v=>typeof v==='string')||!Number.isInteger(i)||i<0)throw Error();fields(arr);run(i)}catch(e){loadSample(0)}}
 window.onhashchange=init;
 document.documentElement.classList.add('ready');pad();init()
 $('jump').onclick=()=>$('solution').scrollIntoView()
