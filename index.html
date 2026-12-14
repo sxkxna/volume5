@@ -31,6 +31,9 @@
 #speech{width:100%;padding:9px 4px;color:#00675c;background:#e6f5f1;font:600 14px/1.3 Arial;border-radius:9px}
 @media(max-width:300px){#solution .voice{font-size:13px;padding-left:6px}#speech{font-size:13px}}
 @media print{#speech{display:none}}
+.evalEnd{display:inline-flex;align-items:center;vertical-align:middle;line-height:1;gap:3px;margin-right:4px}
+.evalBracket{font:normal 1.85em/1 Georgia,serif}
+#solution .evalEnd .lim{align-items:flex-start;line-height:1.1;gap:.65em}
 </style>
 <header><nav><div class="brand"><svg width="35" height="36" viewBox="0 0 36 36" fill="#008476"><path d="M1 22l17 9 17-9v5l-17 9L1 27z"/><path opacity=".74" d="M1 14l17 9 17-9v5l-17 9L1 19z"/><path d="M1 10L18 1l17 9-17 9z"/></svg>Интеграл</div><button id="examples" data-icon="book"><span>Примеры</span></button><button id="help" data-icon="help"><span>Справка</span></button></nav></header>
 <main><div class="head"><h1>Объём тела</h1><span class="badge">Тройной интеграл</span></div>
@@ -997,7 +1000,7 @@ function specialText(s){
  say('Перемножаю длины сторон сечения и интегрирую его площадь по z.')+eq('= '+num(coef)+integral(num(bottom),num(top))+' ('+h+') dz')+
  eq('= '+num(coef)+'·'+evaluated(k(top)+'z − z²/2',num(bottom),num(top)))+answer
 }
-const eq=t=>'<div class="math">'+t+'</div>',evaluated=(t,l,r)=>'['+t+']<sub>'+l+'</sub><sup>'+r+'</sup>'
+const eq=t=>'<div class="math">'+t+'</div>',evaluated=(t,l,r)=>'<span class="evalBracket" style="vertical-align:middle">[</span>'+t+'<span class="evalEnd"><span class="evalBracket">]</span><span class="lim"><span aria-label="Верхний предел">'+r+'</span><span aria-label="Нижний предел">'+l+'</span></span></span>'
 function pi(n){return n===0?'0':(n<0?'−':'')+(Math.abs(n)===1?'π':rat(Math.abs(n))?poly([[Math.abs(n),2,0]]).replace('x','π'):num(Math.abs(n))+'π')}
 function radius(t){let n=near(t*t,Math.round(t*t))?Math.round(t*t):t*t;return rat(t)?num(t):rat(n)?'√'+(Number.isInteger(n)?num(n):'('+num(n)+')'):dec(t)}
 const rp=p=>poly(p).replace(/x/g,'r')
