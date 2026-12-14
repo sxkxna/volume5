@@ -26,6 +26,11 @@
 @media(max-width:300px){#panel{max-height:95vh}#pad{gap:3px}#pad button{min-height:32px;padding:3px 0}.pretty{margin:0 0 6px}}
 .field.picked{border-color:#41a093}.field input{font-family:Georgia,serif}#pad button:active{background:#ace9d8}@media(max-width:300px){.field input{font-size:16px}}
 #category{width:100%;min-width:0;max-width:100%;font:inherit;font-size:14px;background:#eff8f6;color:#086b60;border:1px solid #cce4df;border-radius:8px;padding:8px}#pad button.compact{font:600 clamp(10px,4vw,13px) Arial;min-width:0}#pad{margin-top:5px}.pretty .rad{display:inline-block;border-top:1px solid currentColor}.pretty.unfinished{display:none}.pretty{overflow-x:auto}.frac>span{display:block}
+#solution .voice{margin:12px 0 0;padding:4px 0 4px 10px;border-left:3px solid #68baa9;color:#305650;font:15px/1.45 -apple-system,BlinkMacSystemFont,Arial,sans-serif;overflow-wrap:anywhere}
+#solution.compactNotes .voice{display:none}
+#speech{width:100%;padding:9px 4px;color:#00675c;background:#e6f5f1;font:600 14px/1.3 Arial;border-radius:9px}
+@media(max-width:300px){#solution .voice{font-size:13px;padding-left:6px}#speech{font-size:13px}}
+@media print{#speech{display:none}}
 </style>
 <header><nav><div class="brand"><svg width="35" height="36" viewBox="0 0 36 36" fill="#008476"><path d="M1 22l17 9 17-9v5l-17 9L1 27z"/><path opacity=".74" d="M1 14l17 9 17-9v5l-17 9L1 19z"/><path d="M1 10L18 1l17 9-17 9z"/></svg>Интеграл</div><button id="examples" data-icon="book"><span>Примеры</span></button><button id="help" data-icon="help"><span>Справка</span></button></nav></header>
 <main><div class="head"><h1>Объём тела</h1><span class="badge">Тройной интеграл</span></div>
@@ -844,14 +849,21 @@ function solve(raw,idx=0){
  if(v>0&&Number.isFinite(v)&&Math.abs(v-prev)<2e-6*v)return {...base,numeric:true,heights,v,point}
  fail('Не удалось подтвердить точность интеграла. Проверьте разрывы и границы.')
 }
+const say=t=>'<div class="voice">'+t+'</div>'
+const jacNote=sy=>say(near(sy,1)?'У элемента площади ширина dr и длина дуги r dφ. Поэтому dS = r dr dφ.':'Модуль якобиана учитывает и переход к полярным координатам, и растяжение вдоль оси y.')
+const xyNote=()=>say('Сначала беру крайние значения x на проекции. При каждом x координата y идёт от нижней границы области до верхней.')
+const zNote=()=>say('Через точку проекции провожу прямую вдоль оси z. Точки входа и выхода дают пределы по z.')
+const volNote=()=>say('Объём равен тройному интегралу от единицы. Начинаю с внутреннего интеграла по z.')
+const heightNote=()=>say('Вычитаю нижнюю границу из верхней и получаю высоту тела в этой точке.')
+const lastNote=()=>say('Подставляю в первообразную верхний предел и вычитаю значение на нижнем.')
 function numericText(s){
  let {heights:[a,b],L,R,x,y,sy,span,start,lo,hi}=s
- let out=eq('f(x,y) = '+a.html)+eq('g(x,y) = '+b.html)+eq('H(x,y) = |f(x,y) − g(x,y)|')
+ let out=say('Записываю обе поверхности как функции от x и y.')+eq('f(x,y) = '+a.html)+eq('g(x,y) = '+b.html)+say('Беру модуль разности, чтобы высота оставалась неотрицательной по обе стороны линии пересечения.')+eq('H(x,y) = |f(x,y) − g(x,y)|')
  if(s.polar){
- out+=eq('x = '+(x?num(x)+' + ':'')+'r cos φ')+eq('y = '+(y?num(y)+' + ':'')+(sy===1?'':num(sy))+'r sin φ')+eq('|J| = '+(sy===1?'':num(sy))+'r')
- out+=eq('V = '+integral(num(start)+'π',num(start+span)+'π')+'dφ '+integral(num(L),num(R))+' H(x,y)·'+(sy===1?'':num(sy))+'r dr')
- }else out+=eq('V = '+integral(num(L),num(R))+'dx '+integral(poly(lo),poly(hi))+' H(x,y) dy')
- return out+eq('<b>V ≈ '+Number(s.v.toPrecision(6))+'</b>')
+ out+=say(near(sy,1)?'Круговую границу удобно задать радиусом и углом. Отсчитываю r от центра.':'Проекция ограничена эллипсом. Масштабирую координату y, чтобы получить круг в новых координатах.')+eq('x = '+(x?num(x)+' + ':'')+'r cos φ')+eq('y = '+(y?num(y)+' + ':'')+(sy===1?'':num(sy))+'r sin φ')+jacNote(sy)+eq('|J| = '+(sy===1?'':num(sy))+'r')
+ out+=say('Умножаю высоту на элемент площади и интегрирую по радиусу и углу.')+eq('V = '+integral(num(start)+'π',num(start+span)+'π')+'dφ '+integral(num(L),num(R))+' H(x,y)·'+(sy===1?'':num(sy))+'r dr')
+ }else out+=xyNote()+say('Интегрирую высоту по всей проекции тела.')+eq('V = '+integral(num(L),num(R))+'dx '+integral(poly(lo),poly(hi))+' H(x,y) dy')
+ return out+say('Вычисляю интеграл численно. Знак ≈ означает, что объём найден приближённо.')+eq('<b>V ≈ '+Number(s.v.toPrecision(6))+'</b>')
 }
 
 const $=id=>document.getElementById(id),colors=['#058f81','#7860cc','#4786cc','#e18a39']
@@ -971,18 +983,18 @@ function specialText(s){
  let k=x=>near(x,1)?'':num(x)
  if(s.special==='xy'){
  let I=integral(0,num(R))+' dx ',M=k(m)+'x',J=integral(0,M)+' dy '
- return eq('0 ≤ x ≤ '+num(R))+eq('0 ≤ y ≤ '+M)+eq('0 ≤ z ≤ '+k(c)+'√(xy)')+
- eq('V = '+I+J+integral(0,k(c)+'√(xy)')+' dz')+
- eq('= '+I+'√x '+evaluated(num(2*c/3)+'y<sup>3/2</sup>',0,M))+
- eq('= '+num(2*c*m**1.5/3)+integral(0,num(R))+' x² dx')+eq('= '+num(2*c*m**1.5/9)+'·'+evaluated('x³',0,num(R)))+answer
+ return xyNote()+eq('0 ≤ x ≤ '+num(R))+eq('0 ≤ y ≤ '+M)+zNote()+eq('0 ≤ z ≤ '+k(c)+'√(xy)')+
+ volNote()+eq('V = '+I+J+integral(0,k(c)+'√(xy)')+' dz')+
+ say('После интегрирования по z выношу √x за знак интеграла по y.')+eq('= '+I+'√x '+evaluated(num(2*c/3)+'y<sup>3/2</sup>',0,M))+
+ say('Подставляю пределы по y и объединяю степени x.')+eq('= '+num(2*c*m**1.5/3)+integral(0,num(R))+' x² dx')+say('Подставляю пределы по y и объединяю степени x.')+eq('= '+num(2*c*m**1.5/9)+'·'+evaluated('x³',0,num(R)))+answer
  }
  let h=top?num(top)+' − z':'−z',rx='√('+(cx===1?h:'('+h+')/'+num(cx))+')',ry='√('+(cy===1?h:'('+h+')/'+num(cy))+')'
  let I=integral(num(bottom),num(top))+' dz ',coef=4/Math.sqrt(cx*cy)
- return eq('D = [−'+radius(a)+', '+radius(a)+'] × [−'+radius(b)+', '+radius(b)+']')+
+ return say('На проекции получаю прямоугольник. Рассматриваю горизонтальные сечения тела.')+eq('D = [−'+radius(a)+', '+radius(a)+'] × [−'+radius(b)+', '+radius(b)+']')+
  eq(num(bottom)+' ≤ z ≤ '+num(top))+
- eq('−'+rx+' ≤ x ≤ '+rx)+eq('−'+ry+' ≤ y ≤ '+ry)+
+ say('При фиксированном z нахожу границы прямоугольного сечения по x и y.')+eq('−'+rx+' ≤ x ≤ '+rx)+eq('−'+ry+' ≤ y ≤ '+ry)+
  eq('V = '+I+integral('−'+rx,rx)+' dx '+integral('−'+ry,ry)+' dy')+
- eq('= '+num(coef)+integral(num(bottom),num(top))+' ('+h+') dz')+
+ say('Перемножаю длины сторон сечения и интегрирую его площадь по z.')+eq('= '+num(coef)+integral(num(bottom),num(top))+' ('+h+') dz')+
  eq('= '+num(coef)+'·'+evaluated(k(top)+'z − z²/2',num(bottom),num(top)))+answer
 }
 const eq=t=>'<div class="math">'+t+'</div>',evaluated=(t,l,r)=>'['+t+']<sub>'+l+'</sub><sup>'+r+'</sup>'
@@ -1003,26 +1015,26 @@ function polarText(s){
  }
  let U=form(high),T=form(low)
  let out=''
- if(s.sign||s.branchChoice)out+=eq(s.both?'V = 2V<sub>z ≥ 0</sub>':(s.sign<0||s.idx===2?'z ≤ 0':'z ≥ 0'))
+ if(s.sign||s.branchChoice)out+=say(s.both?'Тело симметрично относительно плоскости Oxy. Нахожу объём верхней половины и удваиваю.':'По знаку z выбираю нужную часть тела.')+eq(s.both?'V = 2V<sub>z ≥ 0</sub>':(s.sign<0||s.idx===2?'z ≤ 0':'z ≥ 0'))
  
  if(s.x||s.y)out+=eq('C('+num(s.x)+', '+num(s.y)+'), R = '+radius(s.R))
  if(s.derived||(s.branchChoice&&near(high.q.a*R*R+high.q.c,low.q.a*R*R+low.q.c))||(high.orig.implicit&&low.p.length&&near(val(low.p,R),Math.sqrt(Math.max(0,high.q.a*R*R+high.q.c))))){
  let orig=f=>f.q?scalar(f.k)+'√('+poly(f.orig.root)+')':poly(f.orig.p)
- out+=eq(orig(high)+' = '+orig(low))
+ out+=say('На линии пересечения значения z совпадают. Приравниваю выражения для поверхностей.')+eq(orig(high)+' = '+orig(low))
  }
- out+=eq((L?num(L*L)+' ≤ ':'')+D+' ≤ '+num(R*R))
- out+=eq('x = '+(x?num(x)+' + ':'')+'r cos φ')+eq('y = '+(y?num(y)+' + ':'')+scalar(sy)+'r sin φ')+eq('|J| = '+scalar(sy)+'r')
+ out+=say(L?'В проекции беру область между внутренней и внешней границами.':'Проецирую тело на плоскость Oxy. Получаю условие для точек области D.')+eq((L?num(L*L)+' ≤ ':'')+D+' ≤ '+num(R*R))
+ out+=say(near(sy,1)?'Круговую границу удобно задать радиусом и углом. Отсчитываю r от центра.':'Проекция ограничена эллипсом. Масштабирую координату y, чтобы получить круг в новых координатах.')+eq('x = '+(x?num(x)+' + ':'')+'r cos φ')+eq('y = '+(y?num(y)+' + ':'')+scalar(sy)+'r sin φ')+jacNote(sy)+eq('|J| = '+scalar(sy)+'r')
  if(terms.length){
  let all=[low,high].filter(f=>f.q&&f.orig.implicit)
- for(let f of all)out+=eq('z² = '+base(f.q)+' ⇒ z = '+form(f))
+ for(let f of all)out+=say('Извлекаю корень и выбираю знак для нужной поверхности.')+eq('z² = '+base(f.q)+' ⇒ z = '+form(f))
  if(s.L&&terms.some(q=>q.a>0&&q.c<0))out+=eq(base(terms.find(q=>q.a>0&&q.c<0))+' ≥ 0')
  }
- out+=eq(a+' ≤ φ ≤ '+b)+eq(A+' ≤ r ≤ '+B)+eq(T+' ≤ z ≤ '+U)
+ out+=say(near(span,2)?'Луч делает полный оборот, поэтому угол меняется от 0 до 2π.':near(start,0)&&near(span,.5)&&near(sy,1)?'Проекция занимает первую четверть круга, поэтому φ меняется от 0 до π/2.':'Граничные лучи сектора задают пределы по углу φ.')+eq(a+' ≤ φ ≤ '+b)+say(L?'Луч проходит от внутренней границы до внешней.':'Радиус меняется от нуля до внешней границы.')+eq(A+' ≤ r ≤ '+B)+zNote()+eq(T+' ≤ z ≤ '+U)
  let times=s.both?'2':'',I=integral(a,b)+' dφ ',J=integral(A,B)+' '+scalar(sy)+'r dr ',K=integral(T,U)+' dz'
- out+=eq('V = ∭<sub>Т</sub> dV = '+times+I+J+K)
+ out+=volNote()+eq('V = ∭<sub>Т</sub> dV = '+times+I+J+K)
  let dif=T==='0'?U:'('+U+') − ('+T+')'
- out+=eq('= '+times+I+integral(A,B)+' ('+dif+')·'+scalar(sy)+'r dr')
- if(angular)out+=eq('= '+times+integral(A,B)+' '+scalar(sy)+'r dr '+integral(a,b)+' ('+dif+') dφ')
+ out+=heightNote()+eq('= '+times+I+integral(A,B)+' ('+dif+')·'+scalar(sy)+'r dr')
+ if(angular)out+=say('Пределы по углу и радиусу независимы, поэтому сначала интегрирую по углу.')+eq('= '+times+integral(A,B)+' '+scalar(sy)+'r dr '+integral(a,b)+' ('+dif+') dφ')
  let F=G.length?rp(G):'',j=g.length?rp(g):''
  function append(t,c,b){return t+(c<0?' − ':t?' + ':'')+scalar(Math.abs(c))+b}
  for(let q of terms){
@@ -1034,7 +1046,7 @@ function polarText(s){
  let scaleTerm=p=>rp(scale(p,sy*span*PI))
  if(!terms.length){j=scaleTerm(g);F=scaleTerm(G);k=''}
  }
- out+=eq('= '+k+integral(A,B)+' ('+j+') dr')+eq('= '+(k?k+'·':'')+evaluated(F,A,B))
+ out+=say(angular?'После интегрирования по углу остаётся интеграл по радиусу.':'Высота не зависит от угла. Интеграл по φ даёт разность угловых пределов.')+eq('= '+k+integral(A,B)+' ('+j+') dr')+lastNote()+eq('= '+(k?k+'·':'')+evaluated(F,A,B))
  let sq=factor*factor
  let answer=rat(factor)?pi(factor):rat(s.v)?num(s.v):exactRadial(s)
  return out+eq('<strong>V '+(answer?'= '+answer:'≈ '+dec(s.v))+'</strong>')
@@ -1048,14 +1060,28 @@ function polyText(s){
  s.parts.forEach(({L,R,lo,hi,d,u,h,F,g,G,v},i)=>{
  let A=num(L),B=num(R),I=integral(A,B)+' dx ',J=integral(poly(lo),poly(hi))+' dy ',K=integral(poly(d),poly(u))+' dz'
  let name=multi?'V<sub>'+(i+1)+'</sub>':'V'
- html+=eq(A+' ≤ x ≤ '+B)+eq(poly(lo)+' ≤ y ≤ '+poly(hi))+eq(poly(d)+' ≤ z ≤ '+poly(u))
- html+=eq(name+' = '+I+J+K)+eq('= '+I+J+'('+poly(h)+')')+eq('= '+I+evaluated(poly(F),poly(lo),poly(hi)))+eq('= '+I+'('+poly(g)+')')+eq('= '+evaluated(poly(G),A,B)+(multi?' = '+num(v):''))
+ html+=(multi?say('Часть '+(i+1)+'. Здесь границы задаёт одна и та же группа плоскостей.'):'')+xyNote()+eq(A+' ≤ x ≤ '+B)+eq(poly(lo)+' ≤ y ≤ '+poly(hi))+zNote()+eq(poly(d)+' ≤ z ≤ '+poly(u))
+ html+=volNote()+eq(name+' = '+I+J+K)+heightNote()+eq('= '+I+J+'('+poly(h)+')')+say('Интегрирую по y, считая x постоянной величиной.')+eq('= '+I+evaluated(poly(F),poly(lo),poly(hi)))+eq('= '+I+'('+poly(g)+')')+lastNote()+eq('= '+evaluated(poly(G),A,B)+(multi?' = '+num(v):''))
  })
- if(multi)html+=eq('V = '+s.parts.map((p,i)=>'V<sub>'+(i+1)+'</sub>').join(' + '))
+ if(multi)html+=say('Части не перекрываются, поэтому складываю их объёмы.')+eq('V = '+s.parts.map((p,i)=>'V<sub>'+(i+1)+'</sub>').join(' + '))
  $('solution').innerHTML=html+eq('<strong>V '+(rat(s.v)?'= '+num(s.v):'≈ '+dec(s.v))+'</strong>')
 }
 
+let notesVisible=true
 function solution(s){
+ renderMath(s)
+ let box=$('solution')
+ box.innerHTML='<button type="button" id="speech" aria-pressed="'+notesVisible+'">'+(notesVisible?'Скрыть пояснения':'Пояснения для защиты')+'</button>'+box.innerHTML
+ box.className=notesVisible?'':'compactNotes'
+ box.onclick=e=>{
+ if(e.target.id!=='speech')return
+ notesVisible=!notesVisible
+ box.className=notesVisible?'':'compactNotes'
+ e.target.textContent=notesVisible?'Скрыть пояснения':'Пояснения для защиты'
+ e.target.setAttribute('aria-pressed',String(notesVisible))
+ }
+}
+function renderMath(s){
  $('choice').textContent=''
  if(s.windows&&s.windows.length>1){
  $('choice').innerHTML='<label for="interval">Сектор</label><select id="interval">'+s.windows.map(([a,b],i)=>'<option '+(s.idx===i?'selected':'')+'>'+num(a,true)+'π ≤ φ ≤ '+num(b,true)+'π</option>').join('')+'</select>'
@@ -1078,7 +1104,7 @@ function solution(s){
  let out=''
  for(let f of data.slice(0,2))if(f.l==='x'&&f.positive)out+=eq('x = '+poly([[1/Math.sqrt(f.a[0][0]),0,1]]).replace('y','√y')+' ⇒ y = '+P(f.a)+', x ≥ 0')
  if(edges.length<2){
- out+=eq(P(a)+' = '+P(b))
+ out+=say('Приравниваю уравнения границ проекции, чтобы найти точки пересечения.')+eq(P(a)+' = '+P(b))
  if(hi.length===1&&lo.length===1&&hi[0][1]===1&&lo[0][1]===4)out+=eq('x('+num(hi[0][0]**2)+' − '+P([[lo[0][0]**2,6,0]])+') = 0')
  else out+=eq(P(s.diff)+' = 0')
  if(!edges.length)out+=eq(xs.map((x,i)=>'x<sub>'+(i+1)+'</sub> '+(rat(x)?'= ':'≈ ')+num(x)).join(', '))
@@ -1087,9 +1113,9 @@ function solution(s){
  $('choice').innerHTML='<label for="interval">Область</label><select id="interval">'+xs.slice(1).map((x,i)=>'<option '+(idx===i?'selected':'')+'>'+num(xs[i],true)+' ≤ x ≤ '+num(x,true)+'</option>').join('')+'</select>'
  $('interval').onchange=e=>run(e.target.selectedIndex)
  }
- out+=eq(A+' ≤ x ≤ '+B)+eq(P(lo)+' ≤ y ≤ '+P(hi))+eq(P(d)+' ≤ z ≤ '+P(u))
- out+=eq('V = ∭<sub>Т</sub> dV = '+I+J+K)+eq('= '+I+J+'('+P(h)+')')
- out+=eq('= '+I+evaluated(P(F),P(lo),P(hi)))+eq('= '+I+'('+P(g)+')')+eq('= '+evaluated(P(G),A,B))
+ out+=xyNote()+eq(A+' ≤ x ≤ '+B)+eq(P(lo)+' ≤ y ≤ '+P(hi))+zNote()+eq(P(d)+' ≤ z ≤ '+P(u))
+ out+=volNote()+eq('V = ∭<sub>Т</sub> dV = '+I+J+K)+heightNote()+eq('= '+I+J+'('+P(h)+')')
+ out+=say('Интегрирую по y, считая x постоянной величиной.')+eq('= '+I+evaluated(P(F),P(lo),P(hi)))+eq('= '+I+'('+P(g)+')')+lastNote()+eq('= '+evaluated(P(G),A,B))
  let exact=rat(v)&&rat(L)&&rat(R)&&G.every(t=>rat(t[0]))
  $('solution').innerHTML=out+eq('<strong>V '+(exact?'= '+num(v):'≈ '+dec(v))+'</strong>')
 }
