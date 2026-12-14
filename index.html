@@ -17,11 +17,13 @@
 #graph{min-height:410px}#jump:disabled,#edit:disabled,#share:disabled{display:none!important}
 @media(max-width:480px){#solution .math{font-size:19px}#graph{min-height:290px}}
 @media(max-width:300px){#fields{margin-top:8px}.field{gap:0;padding:0 2px 0 6px}.field input{font-size:16px}.field button{min-width:26px}#add{font-size:13px;line-height:1.15}#solution .math{font-size:17px}#graph{min-height:0}#solution .lim{font-size:13px;min-height:38px}#solution strong{padding:3px 6px}#solution{padding:6px}}
+#tickets{color:#006d61;background:#e6f6f1;width:100%;margin-top:12px;border-color:#cfeee4}#content button[data-ticket]{text-align:left;padding:10px 12px;color:#007466}#content button[data-ticket] span{display:block;color:#20353c;font:italic 17px/1.35 Georgia,serif;margin-top:3px}#panel{max-height:88vh;overflow-y:auto}#content button[data-ticket]:hover{border-color:#008776}
+@media(max-width:300px){#tickets{padding:6px 3px}#content button[data-ticket]{padding:6px}#content button[data-ticket] span{font-size:15px}#panel{max-height:95vh}}
 </style>
 <header><nav><div class="brand"><svg width="35" height="36" viewBox="0 0 36 36" fill="#008476"><path d="M1 22l17 9 17-9v5l-17 9L1 27z"/><path opacity=".74" d="M1 14l17 9 17-9v5l-17 9L1 19z"/><path d="M1 10L18 1l17 9-17 9z"/></svg>Интеграл</div><button id="examples" data-icon="book"><span>Примеры</span></button><button id="help" data-icon="help"><span>Справка</span></button></nav></header>
-<main><div class="head"><h1>Объём тела</h1><span class="badge">Задача № 5</span></div>
+<main><div class="head"><h1>Объём тела</h1><span class="badge">Тройной интеграл</span></div>
 <button id="jump">К решению</button><div class="work"><aside><div class="row"><h2>Поверхности</h2><button id="reset" data-icon="reset"><span>Сбросить</span></button></div>
-<form id="form"><div id="fields"></div><button id="add" type="button">＋ Добавить поверхность</button><div id="choice"></div><div id="err" role="alert"></div><button id="solve" data-icon="calc">Решить задачу</button></form><button id="share" data-icon="link">Ссылка на решение</button></aside>
+<button id="tickets">Билеты из архива</button><form id="form"><div id="fields"></div><button id="add" type="button">＋ Добавить поверхность</button><div id="choice"></div><div id="err" role="alert"></div><button id="solve" data-icon="calc">Решить задачу</button></form><button id="share" data-icon="link">Ссылка на решение</button></aside>
 <section id="graph"><div class="tools"><div class="switch"><button id="solid" class="on" data-icon="cube">3D-тело</button><button id="plane" data-icon="grid">Проекция Oxy</button></div><div class="row"><button id="home" class="square" data-icon="reset" aria-label="Вернуть ракурс"></button><button id="expand" class="square" data-icon="full" aria-label="Во весь экран"></button></div></div><div id="drawing"></div><div id="hint"></div></section></div>
 <section id="solution"><noscript>Для расчёта включите JavaScript.</noscript></section><button id="edit">К уравнениям</button></main>
 <div id="overlay" hidden><section id="panel"><div class="row"><h2 id="title"></h2><button id="close" class="square" aria-label="Закрыть">✕</button></div><div id="content"></div></section></div>
@@ -122,7 +124,7 @@ function calculate(data,idx=0,edges=[]){
 const PI=Math.PI,near=(x,y=0)=>Math.abs(x-y)<1e-9*Math.max(1,Math.abs(x),Math.abs(y))
 const C=n=>n?[[n,0,0]]:[],add=(...args)=>tidy(args.flat()),coef=(p,i,j)=>(p.find(t=>t[1]===i*2&&t[2]===j)||[0])[0]
 function normalize(raw){
- let s=raw.toLowerCase().replace(/\s/g,'').replace(/х/g,'x').replace(/у/g,'y').replace(/²/g,'^2').replace(/³/g,'^3').replace(/[·×]/g,'*').replace(/[−–]/g,'-').replace(/,/g,'.').replace(/sqrt/g,'√').replace(/\^\(1\/2\)/g,'^0.5').replace(/([xy])\^0\.5/g,'√$1').replace(/≥/g,'>=').replace(/≤/g,'<=')
+ let s=raw.toLowerCase().replace(/,(?=\s*[xyz])/g,';').replace(/=>/g,'>=').replace(/=</g,'<=').replace(/\s/g,'').replace(/х/g,'x').replace(/у/g,'y').replace(/²/g,'^2').replace(/³/g,'^3').replace(/[·×]/g,'*').replace(/[−–]/g,'-').replace(/,/g,'.').replace(/sqrt/g,'√').replace(/\^\(1\/2\)/g,'^0.5').replace(/([xy])\^0\.5/g,'√$1').replace(/≥/g,'>=').replace(/≤/g,'<=')
  if(!s||s.length>90)fail('Заполните все поля или удалите пустые строки.')
  return s
 }
@@ -149,13 +151,11 @@ function unpack(raw){
  if(r.includes('z')&&!l.includes('z'))[l,r]=[r,l]
  if(l.includes('z')){
  if(r.includes('z'))fail('Выразите z через x и y.')
- if(l.includes('z^2')){
- let parts=l.split('+')
- if(!parts.includes('z^2')||sphere)fail('Для сферы используйте x²+y²+z²=R².')
- let p=sub(parse(r),parse(parts.filter(t=>t!=='z^2').join('+')||'0'))
- let q=boundary(p)
- if(!q&&!(quad(p)&&near(quad(p).c)&&quad(p).a>0))fail('Для конуса выберите ветвь z = √(x²+y²) или z = −√(x²+y²).')
- sphere={root:p,k:1,p:[]};continue
+ if(l.includes('z^2')){z.push(implicitRoot(l,r));continue}
+ if(l==='z'&&/^([\d.]*\*?)√(\(x\*?y\)|x\*?y|\(y\*?x\)|y\*?x)$/.test(r)){
+ let xy=Number(r.split('√')[0].replace('*','')||1)
+ if(!(xy>0))fail('Проверьте множитель перед корнем.')
+ z.push({p:[],xy});continue
  }
  if(l!=='z'){
  let m=l.match(/^([+-]?[\d.]*\*?)z([+-].+)?$/)
@@ -180,16 +180,122 @@ function unpack(raw){
  if(q)rings.push(q);else sides.push(read(s,0))
  }
  }
- if(sphere){
- if(z.length!==1||z[0].root||z[0].p.some(t=>t[1]||t[2]))fail('Для сферы добавьте плоскость z = const. Для другой части укажите ветвь через √.')
- sphere.k=val(z[0].p,0)<0?-1:1;z.push(sphere)
- }
- if(z.length!==2)fail('Нужны две границы по z. Например, z = 0 и z = 4 − x² − y². Боковые поверхности добавляйте отдельными строками.')
  return {z,sides,rings,cuts}
 }
-function solve(raw,idx=0){
- let {z,sides,rings,cuts}=unpack(raw)
+function splitInputs(raw){
+ let arr=[],sign=0,caps=[]
+ for(let row of raw){
+ let s=normalize(row).replace(/,?;?\(([xyz][^()]*[<>][^()]*)\)$/,';$1').replace(/(\d),(?=[xyz])/g,'$1;').replace(/\(([^()]*[<>][^()]*)\)$/,';$1').replace(/^;/,'')
+ for(let part of s.split(';').filter(Boolean)){
+ let m=part.match(/^(.+?)([<>])=?(.+)$/)
+ if(!m){arr.push(part);continue}
+ let [,l,op,r]=m
+ if(l==='0'){[l,r]=[r,l];op=op==='<'?'>':'<'}
+ if(l==='z'&&r==='0'){
+ let sg=op==='>'?1:-1
+ if(sign&&sign!==sg)fail('Условия на знак z противоречат друг другу.')
+ sign=sg
+ }else if(/^[xy]$/.test(l)&&r==='0')arr.push(l+op+'=0')
+ else{
+ let p=op==='<'?sub(parse(l),parse(r)):sub(parse(r),parse(l)),q=boundary(p)
+ if(!q)fail('Допустимы условия на знак координат и границы круга или эллипса.')
+ caps.push(q)
+ }
+ }
+ }
+ return {arr,sign,caps}
+}
+function implicitRoot(l,r){
+ let sides=[l,r].map(s=>s.replace(/-/g,'+-').split('+').filter(Boolean))
+ let k=0,polys=sides.map((parts,i)=>{
+ let rest=[]
+ for(let t of parts){
+ if(!t.includes('z')){rest.push(t);continue}
+ let m=t.match(/^(-?)([\d.]*)(?:\*)?z\^2$/)
+ if(!m)fail('Выразите z² через x и y.')
+ k+=(i?-1:1)*(m[1]?-1:1)*Number(m[2]||1)
+ }
+ return parse(rest.join('+').replace(/\+-/g,'-')||'0')
+ })
+ if(!k)fail('Коэффициент при z² равен нулю.')
+ let root=scale(sub(polys[1],polys[0]),1/k)
+ if(!quad(root))fail('Для z² поддерживаются сферы, конусы и гиперболоиды с осью Oz.')
+ return {p:[],root,k:1,implicit:true}
+}
+function special(z,sides,rings,cuts,sign,caps){
+ if(z.length===3&&z.every(t=>!t.root)&&!sides.length&&!rings.length&&!cuts.length&&!caps.length){
+ let flat=z.find(t=>t.p.every(([,i,j])=>!i&&!j)),fx=z.find(t=>coef(t.p,2,0)),fy=z.find(t=>coef(t.p,0,2))
+ if(flat&&fx&&fy&&fx!==fy&&fx.p.every(([,i,j])=>!j&&(!i||i===4))&&fy.p.every(([,i,j])=>!i&&(!j||j===2))){
+ let top=val(fx.p,0),bottom=val(flat.p,0),H=top-bottom,cx=-coef(fx.p,2,0),cy=-coef(fy.p,0,2)
+ if(!near(top,val(fy.p,0))||H<=0||cx<=0||cy<=0)fail('Для пересекающихся цилиндров нужны одинаковые высоты вершин и плоскость под ними.')
+ if(sign>0&&bottom<0||sign<0&&top>0)fail('Условие на z отсекает часть тела.')
+ let a=Math.sqrt(H/cx),b=Math.sqrt(H/cy),v=2*a*b*H
+ let point=(t,r,k)=>{let x=(2*t-1)*a,y=(2*r-1)*b;return [x,y,k?top-Math.max(cx*x*x,cy*y*y):bottom]}
+ return {special:'cross',point,a,b,H,cx,cy,top,bottom,v,L:-a,R:a,lo:C(-b),hi:C(b),idx:0}
+ }
+ }
+ let xy=z.find(t=>t.xy)
+ if(xy){
+ let edge=sides.find(t=>t.x>0),slope=sides.find(t=>t.a&&t.a.length===1&&coef(t.a,1,0)>0)
+ if(!edge||!slope||!sides.some(t=>t.a&&!t.a.length)||sides.length!==3||!z.some(t=>!t.xy&&!t.root&&!t.p.length)||z.length!==2||cuts.length||caps.length||rings.length||sign<0)fail('Для √(xy) задайте y = kx, y = 0, x = a, z = 0 с k, a > 0.')
+ let R=edge.x,m=coef(slope.a,1,0),c=xy.xy,v=2*c*m**1.5*R**3/9
+ let point=(t,r,k)=>{let x=R*t,y=m*x*r;return [x,y,k*c*Math.sqrt(x*y)]}
+ return {special:'xy',point,L:0,R,m,c,lo:[],hi:slope.a,idx:0,v}
+ }
+}
+function resolve(raw,idx){
+ let {arr,sign,caps}=splitInputs(raw),{z,sides,rings,cuts}=unpack(arr)
+ let alt=special(z,sides,rings,cuts,sign,caps)
+ if(alt)return alt
+ if(sign&&z.length===1)z.push({p:[]})
+ let roots=z.filter(f=>f.implicit)
+ if(z.length!==2)fail('Задайте две границы по z или два параболических цилиндра и плоскость.')
+ let pair=roots.length===2&&!sign
+ if(pair&&![0,1,2].includes(idx))idx=0
+ let branch=sign||(pair&&idx===2?-1:1)
+ for(let f of roots){
+ let other=z.find(t=>t!==f)
+ f.k=sign||(!other.root&&val(other.p,0)<0?-1:pair?branch:other.root?Math.sign(other.k):1)
+ }
+ const same=(a,b)=>near(a.x,b.x)&&near(a.y,b.y)&&near(a.sy,b.sy)
+ for(let cap of caps){
+ if(rings.some(t=>!same(t,cap)))fail('Указаны разные центры проекции.')
+ if(rings.some(t=>near(t.r,cap.r)))continue
+ if(cap.a<0&&!rings.length)fail('Для внешней области добавьте внешний радиус.')
+ if(cap.a>0&&rings.length&&cap.r>Math.max(...rings.map(t=>t.r)))continue
+ if(cap.a<0&&rings.length&&cap.r>=Math.max(...rings.map(t=>t.r)))fail('Проверьте границы кольца.')
+ rings.push(cap)
+ }
+ for(let f of z.filter(t=>t.root)){
+ let q=quad(f.root)
+ if(q.a>0&&q.c<0&&rings.length&&same(q,rings[0])){
+ let inner=Math.sqrt(-q.c/q.a)
+ if(inner>=Math.max(...rings.map(t=>t.r)))fail('Радиус цилиндра должен быть больше внутреннего радиуса гиперболоида.')
+ if(rings.length===1)rings.push({...q,r:inner})
+ }
+ }
+ let s=regular(z,sides,rings,cuts,pair?0:idx)
+ for(let cap of caps)if(!s.polar||(cap.a>0?s.R>cap.r+1e-8:s.L<cap.r-1e-8))fail('Границы проекции не удовлетворяют указанному неравенству.')
+ if(sign){
+ for(let i=0;i<=36;i++)for(let j=0;j<=32;j++){
+ let t=i/36,b=j/32,x=s.L+t*(s.R-s.L)
+ let h=s.point?s.point(t,b,sign>0?0:1)[2]:val(sign>0?s.d:s.u,x,val(s.lo,x)*(1-b)+b*val(s.hi,x))
+ if(sign*h< -1e-8)fail('Заданные пределы противоречат условию на знак z.')
+ }
+ }
+ if(pair){
+ if(s.choices)fail('Укажите знак z явно, чтобы выбрать часть тела.')
+ s.branchChoice=true;s.idx=idx;s.both=idx===0
+ if(s.both){s.v*=2;s.factor*=2}
+ }
+ s.sign=sign
+ return s
+}
+function solve(raw,idx=0){return resolve(raw,idx)}
+
+function regular(z,sides,rings,cuts,idx){
  if(sides.length&&sides.every(t=>t.x===0||(t.a&&!t.a.length))&&(rings.length||boundary(sub(z[1].p,z[0].p))||z.some(t=>t.root))){
+ if(sides.length>2)fail('Оставьте по одной плоскости для каждой оси.')
  let axes=sides.map(t=>t.x===0?'x':'y').sort()
  let choices=Array.from({length:2**axes.length},(_,i)=>axes.map((a,j)=>a+((i>>j)&1?'<':'>')))
  if(!choices[idx])idx=0
@@ -274,6 +380,28 @@ const $=id=>document.getElementById(id),colors=['#058f81','#7860cc','#4786cc','#
 const icons={book:'M12 6Q7 3 2 5V20Q7 18 12 21Q17 18 22 20V5Q17 3 12 6V21',help:'M22 12a10 10 0 1 1-20 0a10 10 0 1 1 20 0M9 9a3 3 0 1 1 5 2.2Q12 12 12 14M12 17v.2',reset:'M4 10A8.4 8.4 0 1 1 5 17M4 4v6h6',cube:'M12 2l9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10',grid:'M6 3v18M2 17h20M10 13l4-6 6 3-4 5z',full:'M4 9V4h5M15 4h5v5M4 15v5h5M20 15v5h-5',calc:'M5 2h14v20H5zM8 6h8v3H8zM9 13h.5m5 0h.5M9 17h.5m5 0h.5',turn:'M5 8C-5 15 13 19 20 14Q24 10 18 8M9 13l3 3-3 3M12 10V3',link:'M9 15l6-6M7 11l-2 2a4 4 0 0 0 6 6l2-2M11 7l2-2a4 4 0 0 1 6 6l-2 2'}
 const icon=k=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+icons[k]+'"/></svg>'
 document.querySelectorAll('[data-icon]').forEach(b=>{b.innerHTML=icon(b.dataset.icon)+b.innerHTML;b.setAttribute('aria-label',b.getAttribute('aria-label')||b.textContent)})
+const tickets=[
+ ['1 · № 5 / 28 · № 5','x²+y²=2y','z=4−x²','z=0'],
+ ['4 · № 5','y=√x','x=√y','z=0','z=xy'],
+ ['6 · № 4','x²+y²=4','x²+y²=z²','z=0','z>0'],
+ ['7, 23 · № 4','x²+y²=4','x²+y²=8z','z=0','z≥0'],
+ ['8 · № 5','y=x','y=0','x=1','z=0','z=√(xy)'],
+ ['9 · № 4','x²+y²=z²−9','x²+y²=16','z=0','z≥0'],
+ ['10 · № 4','x²+y²−z²=9','x²+y²=25','z=0','z≥0'],
+ ['13 · № 4','x²+y²+z²=6','z=x²+y²','x²+y²≤2'],
+ ['16 · № 4','x²+y²+z²=9','x²+y²=1','z=0','x²+y²≤1','z≥0'],
+ ['17, 28 · № 4','z=4−x²−y²','z=0'],
+ ['24 · № 5','z=1−x²','z=1−y²','z=0'],
+ ['Без номера · № 4А','x²+y²−z²=16','x²+y²=25','z=0','z≤0'],
+ ['Без номера · № 4Б','x²+y²+z²=2','x²+y²=z²','x²+y²≤1']
+]
+function ticketMenu(){
+ panel('Билеты · объём',tickets.map(([n,...arr],i)=>'<button data-ticket="'+i+'">'+n+'<span>'+arr.join(', ')+'</span></button>').join(''))
+ document.querySelectorAll('[data-ticket]').forEach(b=>b.onclick=()=>{
+ $('close').click();fields(tickets[+b.dataset.ticket].slice(1));projection=false;angle=-.31;tilt=.48;run();$('form').scrollIntoView()
+ })
+}
+$('tickets').onclick=ticketMenu
 const samples=[['Параболоид и плоскость','z = 4 − x² − y²','z = 0'],['Из консультации','y = √x','x = √y','z = 0','z = xy'],['Круговой цилиндр','x² + y² = 4','z = 3','z = 0'],['Полусфера','x²+y²+z² = 9','z = 0'],['Конус и плоскость','z = √(x²+y²)','z = 2'],['Кольцо','z = 0','x²+y² = 1','z = x²+y²','x²+y² = 4'],['Четверть круга','z=0','z=4-x²-y²','x>=0','y>=0'],['Парабола и прямая','y = x²','z = 0','y = 2x','z = x + y'],['Прямоугольник','x=0','x=2','y=0','y=1','z=0','z=x+y']]
 let inputs=[],state,projection=false,angle=-.31,tilt=.48
 function fields(values){
@@ -305,6 +433,53 @@ function poly(a,plain=false){
  }).join('')||'0'
 }
 const integral=(l,r)=>'<span class="int">∫<span class="lim"><span>'+r+'</span><span>'+l+'</span></span></span>'
+function exactRadial(s){
+ let {G,terms,L,R,sy,span,both}=s,coeff={},mult=sy*span*(both?2:1)
+ if(!rat(mult)||!G.every(t=>!(t[1]%4)))return null
+ function put(n,c){
+ if(near(n,0)||near(c,0))return
+ let m=Math.round(n)
+ if(!near(n,m)||m<0||m>1e7)throw Error()
+ for(let j=2;j*j<=m;j++)while(m%(j*j)===0){c*=j;m/=j*j}
+ coeff[m]=(coeff[m]||0)+c
+ }
+ try{
+ put(1,mult*(val(G,R)-val(G,L)))
+ for(let q of terms)for(let [r,sg] of [[R,1],[L,-1]]){
+ let t=q.c+q.a*r*r;put(t,sg*mult*q.k*t/(3*q.a))
+ }
+ }catch(e){return null}
+ let items=Object.entries(coeff).filter(([n,c])=>!near(c))
+ if(!items.length||items.some(([n,c])=>!rat(c)))return null
+ let gcd=(a,b)=>b?gcd(b,a%b):a
+ let den=items.reduce((a,[n,c])=>{let b=rat(c)[1];return a*b/gcd(a,b)},1)
+ let nums=items.map(([n,c])=>Math.round(c*den)),common=nums.reduce((a,b)=>gcd(a,Math.abs(b)),0)
+ let text=items.sort((a,b)=>b[1]-a[1]).map(([n,c],i)=>{
+ let k=Math.round(c*den/common)
+ return (k<0?' − ':i?' + ':'')+(Math.abs(k)===1&&n!=='1'?'':Math.abs(k))+(n==='1'?'':'√'+n)
+ }).join('')
+ return pi(common/den)+(items.length>1?'('+text+')':text)
+}
+function specialText(s){
+ let {c,m,R,cx,cy,a,b,H,top,bottom,v}=s
+ let answer=eq('<strong>V '+(rat(v)?'= '+num(v):'≈ '+dec(v))+'</strong>')
+ let k=x=>near(x,1)?'':num(x)
+ if(s.special==='xy'){
+ let I=integral(0,num(R))+' dx ',M=k(m)+'x',J=integral(0,M)+' dy '
+ return eq('0 ≤ x ≤ '+num(R))+eq('0 ≤ y ≤ '+M)+eq('0 ≤ z ≤ '+k(c)+'√(xy)')+
+ eq('V = '+I+J+integral(0,k(c)+'√(xy)')+' dz')+
+ eq('= '+I+'√x '+evaluated(num(2*c/3)+'y<sup>3/2</sup>',0,M))+
+ eq('= '+num(2*c*m**1.5/3)+integral(0,num(R))+' x² dx')+eq('= '+num(2*c*m**1.5/9)+'·'+evaluated('x³',0,num(R)))+answer
+ }
+ let h=top?num(top)+' − z':'−z',rx='√('+(cx===1?h:'('+h+')/'+num(cx))+')',ry='√('+(cy===1?h:'('+h+')/'+num(cy))+')'
+ let I=integral(num(bottom),num(top))+' dz ',coef=4/Math.sqrt(cx*cy)
+ return eq('D = [−'+radius(a)+', '+radius(a)+'] × [−'+radius(b)+', '+radius(b)+']')+
+ eq(num(bottom)+' ≤ z ≤ '+num(top))+
+ eq('−'+rx+' ≤ x ≤ '+rx)+eq('−'+ry+' ≤ y ≤ '+ry)+
+ eq('V = '+I+integral('−'+rx,rx)+' dx '+integral('−'+ry,ry)+' dy')+
+ eq('= '+num(coef)+integral(num(bottom),num(top))+' ('+h+') dz')+
+ eq('= '+num(coef)+'·'+evaluated(k(top)+'z − z²/2',num(bottom),num(top)))+answer
+}
 const eq=t=>'<div class="math">'+t+'</div>',evaluated=(t,l,r)=>'['+t+']<sub>'+l+'</sub><sup>'+r+'</sup>'
 function pi(n){return n===0?'0':(n<0?'−':'')+(Math.abs(n)===1?'π':rat(Math.abs(n))?poly([[Math.abs(n),2,0]]).replace('x','π'):num(Math.abs(n))+'π')}
 function radius(t){let n=near(t*t,Math.round(t*t))?Math.round(t*t):t*t;return rat(t)?num(t):rat(n)?'√'+(Number.isInteger(n)?num(n):'('+num(n)+')'):dec(t)}
@@ -323,35 +498,48 @@ function polarText(s){
  }
  let U=form(high),T=form(low)
  let out=''
- if(s.derived){
+ if(s.sign||s.branchChoice)out+=eq(s.both?'V = 2V<sub>z ≥ 0</sub>':(s.sign<0||s.idx===2?'z ≤ 0':'z ≥ 0'))
+ 
+ if(s.x||s.y)out+=eq('C('+num(s.x)+', '+num(s.y)+'), R = '+radius(s.R))
+ if(s.derived||(s.branchChoice&&near(high.q.a*R*R+high.q.c,low.q.a*R*R+low.q.c))||(high.orig.implicit&&low.p.length&&near(val(low.p,R),Math.sqrt(Math.max(0,high.q.a*R*R+high.q.c))))){
  let orig=f=>f.q?scalar(f.k)+'√('+poly(f.orig.root)+')':poly(f.orig.p)
  out+=eq(orig(high)+' = '+orig(low))
  }
  out+=eq((L?num(L*L)+' ≤ ':'')+D+' ≤ '+num(R*R))
  out+=eq('x = '+(x?num(x)+' + ':'')+'r cos φ')+eq('y = '+(y?num(y)+' + ':'')+scalar(sy)+'r sin φ')+eq('|J| = '+scalar(sy)+'r')
+ if(terms.length){
+ let all=[low,high].filter(f=>f.q&&f.orig.implicit)
+ for(let f of all)out+=eq('z² = '+base(f.q)+' ⇒ z = '+form(f))
+ if(s.L&&terms.some(q=>q.a>0&&q.c<0))out+=eq(base(terms.find(q=>q.a>0&&q.c<0))+' ≥ 0')
+ }
  out+=eq(a+' ≤ φ ≤ '+b)+eq(A+' ≤ r ≤ '+B)+eq(T+' ≤ z ≤ '+U)
- let I=integral(a,b)+' dφ ',J=integral(A,B)+' dr ',K=integral(T,U)+' '+scalar(sy)+'r dz'
- out+=eq('V = ∭<sub>Т</sub> dV = '+I+J+K)
+ let times=s.both?'2':'',I=integral(a,b)+' dφ ',J=integral(A,B)+' dr ',K=integral(T,U)+' '+scalar(sy)+'r dz'
+ out+=eq('V = ∭<sub>Т</sub> dV = '+times+I+J+K)
  let dif=T==='0'?U:'('+U+') − ('+T+')'
- if(angular)out+=eq('= '+integral(A,B)+' '+scalar(sy)+'r dr '+integral(a,b)+' ('+dif+') dφ')
+ if(angular)out+=eq('= '+times+integral(A,B)+' '+scalar(sy)+'r dr '+integral(a,b)+' ('+dif+') dφ')
  let F=G.length?rp(G):'',j=g.length?rp(g):''
  function append(t,c,b){return t+(c<0?' − ':t?' + ':'')+scalar(Math.abs(c))+b}
  for(let q of terms){
  if(near(q.c)&&near(q.a,1)){j=append(j,q.k,'r²');F=append(F,q.k/3,'r³')}
  else{j=append(j,q.k,'r√('+base(q)+')');F=append(F,q.k/(3*q.a),'('+base(q)+')<sup>3/2</sup>')}
  }
- let k=pi(sy*span)
+ let k=pi(sy*span*(s.both?2:1))
  if(angular&&span!==2){
  let scaleTerm=p=>rp(scale(p,sy*span*PI))
  if(!terms.length){j=scaleTerm(g);F=scaleTerm(G);k=''}
  }
  out+=eq('= '+k+integral(A,B)+' ('+j+') dr')+eq('= '+(k?k+'·':'')+evaluated(F,A,B))
  let sq=factor*factor
- let answer=rat(factor)?pi(factor):rat(s.v)?num(s.v):rat(sq)&&Number.isInteger(Math.round(sq))&&near(sq,Math.round(sq))?'π√'+Math.round(sq):null
+ let answer=rat(factor)?pi(factor):rat(s.v)?num(s.v):exactRadial(s)
  return out+eq('<strong>V '+(answer?'= '+answer:'≈ '+dec(s.v))+'</strong>')
 }
 function solution(s){
  $('choice').textContent=''
+ if(s.special){$('solution').innerHTML=specialText(s);return}
+ if(s.branchChoice){
+ $('choice').innerHTML='<label for="interval">Часть тела</label><select id="interval">'+['Обе части','Верхняя (z ≥ 0)','Нижняя (z ≤ 0)'].map((a,i)=>'<option '+(s.idx===i?'selected':'')+'>'+a+'</option>').join('')+'</select>'
+ $('interval').onchange=e=>run(e.target.selectedIndex)
+ }
  if(s.choices){
  $('choice').innerHTML='<label for="interval">Часть области</label><select id="interval">'+s.choices.map((v,i)=>'<option '+(s.idx===i?'selected':'')+'>'+v.map(t=>t[0]+(t[1]==='>'?' ≥ 0':' ≤ 0')).join(', ')+'</option>').join('')+'</select>'
  $('interval').onchange=e=>run(e.target.selectedIndex)
@@ -383,7 +571,7 @@ function draw(){
  let svg='<defs><pattern id="hatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(32)"><path d="M0 0V9" stroke="#009887" stroke-width="2"/></pattern><linearGradient id="face" x2="0.8" y2="1"><stop stop-color="#34c8ac" stop-opacity=".68"/><stop offset="1" stop-color="#008d81" stop-opacity=".26"/></linearGradient><marker id="tip" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#455862"/></marker></defs>'
  const seq=(n,f)=>Array.from({length:n+1},(_,i)=>f(i/n)),pt=state.point||((t,r,k)=>{let x=L+(R-L)*t,y=val(lo,x)*(1-r)+val(hi,x)*r;return [x,y,val(d,x,y)*(1-k)+val(u,x,y)*k]})
  let cloud=seq(small?20:50,t=>seq(10,r=>[pt(t,r,0),pt(t,r,1)])).flat(2)
- let range=[0,1,2].map(i=>{let v=cloud.map(p=>p[i]);return [Math.min(...v,0),Math.max(...v,0)]})
+ if(state.both)cloud=cloud.concat(cloud.map(([x,y,z])=>[x,y,-z]));let range=[0,1,2].map(i=>{let v=cloud.map(p=>p[i]);return [Math.min(...v,0),Math.max(...v,0)]})
  let lc=colors[flip?1:0],hc=colors[flip?0:1],zc=colors[swap?2:3]
  let axis=[],origin=[0,0,0],sin=Math.sin(angle),cos=Math.cos(angle)
  let project=([x,y,z])=>projection?[x,-y]:[y*cos-x*sin,(x*cos+y*sin)*tilt-z*Math.sqrt(1-tilt**2)]
@@ -400,16 +588,49 @@ function draw(){
  let dash='stroke-dasharray="5 5"',O=origin
  axis.forEach(([a,b],i)=>{line([a,b],'#455862',1.45,'none','marker-end="url(#tip)"');label(b,'xyz'[i],i===2?15:projection?14:i===0?-14:15,i===2?2:projection?0:12,'#243b45',23)})
  let curve=(r,k)=>seq(small?32:90,t=>pt(t*t,r,k)),base=(x,y)=>[x,y,0]
+ if(state.special==='cross'){
+ let {a,b,top,bottom,point,H}=state
+ let rect=(u,z)=>[[-a*u,-b*u,z],[a*u,-b*u,z],[a*u,b*u,z],[-a*u,b*u,z],[-a*u,-b*u,z]]
+ let path=rect(1,bottom)
+ if(projection){
+ line(path,'#007669',2,'url(#hatch)')
+ line([path[0],path[2]],'#7461bd',1.6,'none',dash)
+ line([path[1],path[3]],'#7461bd',1.6,'none',dash)
+ for(let v of [-1,1]){label([a*v,0,0],num(a*v,true),v*10,20);label([0,b*v,0],num(b*v,true),-17,v*5)}
+ label([.6*a,.28*b,0],'D',0,0,'#006457',23)
+ }else{
+ line(path,'#695aba',2,'#998acf','fill-opacity=".3"')
+ for(let j=1;j<=16;j++){
+ let t=j/16
+ line(rect(t,top-H*t*t),'#007a69',1.1)
+ }
+ for(let i=0;i<4;i++){
+ let wedge=[]
+ for(let j=0;j<=12;j++){
+ let t=j/12,p=seq(30,u=>{let v=rect(u,top-H*u*u);return v[i].map((c,k)=>c*(1-t)+v[i+1][k]*t)})
+ line(p,j===0?'#512588':'#068a77',j===0?2:1)
+ if(j===0||j===12)wedge.push(...(j?p.reverse():p))
+ }
+ line(wedge,'none',0,i%2?'#7b66c8':'#12be9c','fill-opacity=".19"')
+ }
+ label([0,0,top],num(top,true),-16,0)
+ }
+ }else
  if(state.polar){
- let {point,x,y,sy,start,span}=state
+ let {x,y,sy,start,span}=state
+ for(let mirror of (state.both&&!projection?[1,-1]:[1])){
+ let point=(...args)=>{let p=state.point(...args);p[2]*=mirror;return p}
  let ring=(b,k)=>seq(small?44:90,t=>point(t,b,k))
  let foot=b=>ring(b,0).map(([x,y])=>[x,y,0])
  let arc=[...foot(1),...foot(0).reverse(),foot(1)[0]]
  if(projection){
- line(arc,'#08796d',2,'#daf6ef');line(arc,'#08796d',2,'url(#hatch)')
+ line(arc,'none',0,'#daf6ef');line(arc,'none',0,'url(#hatch)')
+ if(span===2){line(foot(1),'#08796d',2.4);if(L)line(foot(0),'#7154b0',2.4)}else line(arc,'#08796d',2.4)
+ for(let ax of axis)line(ax,'#455862',1.15,'none','marker-end="url(#tip)"')
  let p=point(.18,1,0);p[2]=0
+ if(x||y){mark([x,y,0],'#006457');label([x,y,0],'C',-15,-5)}
  line([[x,y,0],p],'#266a64',1.8,'none',dash)
- label(p,'r = '+num(R,true),0,-10,'#006c63')
+ label(p,'r = '+(rat(R)?num(R,true):'√'+num(R*R,true)),0,-10,'#006c63')
  if(L){let a=point(.63,0,0);label(a,'r = '+num(L,true),0,17,'#614aad')}
  label(point(.52,.56,0),'D',0,8,'#006457',24)
  }else{
@@ -435,6 +656,7 @@ function draw(){
  }
  if(span<2)for(let t of [0,1])for(let i=0;i<=10;i++)line([point(t,i/10,0),point(t,i/10,1)],'#4d7892',1)
  for(let k of [0,1]){let p=point(0,0,k);if(!L&&p[2])label(p,num(p[2],true),-17,5)}
+ }
  }
  }else{
  for(let x of [L,R]){
@@ -471,7 +693,7 @@ function draw(){
  for(let t of [0,1]){let p=pt(t,0,1);line([pt(t,0,0),p],'#195e68',1.8);mark(p,'#195e68');mark(pt(t,0,0),'#195e68')}
  }
  }
- if(state.polar||!projection||L!==0||val(lo,0)!==0)label(O,'O',-14,projection?22:-7)
+ if(state.special||state.polar||!projection||L!==0||val(lo,0)!==0)label(O,'O',-14,projection?22:-7)
  box.innerHTML='<svg role="img" aria-label="'+(projection?'Заштрихованная область D':'Тело между заданными поверхностями')+'" viewBox="0 0 '+W+' '+H+'">'+svg+'</svg>'
 }
 function view(b){projection=b;$('solid').className=b?'':'on';$('plane').className=b?'on':'';$('home').hidden=b;$('home').style.display=b?'none':'';$('hint').innerHTML=b?'Штриховкой обозначена область D':icon('turn')+'Перетащите, чтобы вращать';draw()}
@@ -488,7 +710,7 @@ $('close').onclick=()=>$('overlay').hidden=true
 $('overlay').onclick=e=>{if(e.target===$('overlay'))$('close').click()}
 window.onkeydown=e=>{if(e.key==='Escape'){if(!$('overlay').hidden)$('close').click();else if($('graph').classList.contains('big'))$('expand').click()}}
 $('examples').onclick=()=>{panel('Примеры',samples.map(([n,...arr],i)=>'<button data-sample="'+i+'">'+n+'<br><span class="math">'+arr.join(', ')+'</span></button>').join(''));document.querySelectorAll('[data-sample]').forEach(b=>b.onclick=()=>{$('close').click();loadSample(+b.dataset.sample)})}
-$('help').onclick=()=>panel('Ввод поверхностей','<p>Порядок произвольный. Пишите по одному уравнению на строку. Допустимы x² или x^2, √x или sqrt(x), xy или x*y.</p><p>Задайте две границы по z. Для замкнутой круговой или эллиптической проекции они могут сами определять область. Можно добавить цилиндр x²+y²=4, два цилиндра для кольца или условия x≥0 и y≥0 для четверти круга.</p><p>Сфера и горизонтальная плоскость дают меньший сегмент. Для конуса укажите ветвь z=√(x²+y²) или z=−√(x²+y²).</p><p>Для декартовых координат задайте две границы y=f(x), при необходимости добавьте x=const. Пример преподавателя есть в разделе «Примеры».</p><p>Порядок высот проверяется на сетке. Если поверхности меняются местами, разделите область. Сложные неявные уравнения и произвольные сечения не поддерживаются.</p>')
+$('help').onclick=()=>panel('Ввод поверхностей','<p>В разделе «Билеты из архива» выберите номер билета и задачи. А и Б — два билета без номера. Можно менять коэффициенты. Порядок произвольный. Пишите по одному уравнению на строку. Допустимы x² или x^2, √x или sqrt(x), xy или x*y.</p><p>Задайте две границы по z. Также поддерживаются z = 1 − x², z = 1 − y², z = 0 и треугольник под z = √(xy). Для замкнутой круговой или эллиптической проекции они могут сами определять область. Можно добавить цилиндр x²+y²=4, два цилиндра для кольца или условия x≥0 и y≥0 для четверти круга.</p><p>Условия z≥0, z≤0 и x²+y²≤a можно дописывать в скобках или отдельной строкой. Без знака z для сферы с плоскостью берётся ближайшая к плоскости вершина, для сферы с двойным конусом — обе части. Выбор части доступен в форме.</p><p>Для декартовых координат задайте две границы y=f(x), при необходимости добавьте x=const. Пример преподавателя есть в разделе «Примеры».</p><p>Порядок высот проверяется на сетке. Если поверхности меняются местами, разделите область. Сложные неявные уравнения и произвольные сечения не поддерживаются.</p>')
 function share(){
  if(location.protocol==='file:'){panel('Локальная копия','<p>Для отправки ссылки откройте опубликованную версию сайта.</p>');return}
 
