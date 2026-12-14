@@ -530,17 +530,71 @@ function canonical(rows,idx){
  if(planes.every(Boolean))return planeBody(planes,idx)
  return mixedRows(rows,idx)
 }
+function crossSaddle(rows){
+ if(rows.length!==4)return
+ let {arr,sign,caps}=splitInputs(rows)
+ if(sign!==1||arr.length!==3||caps.length)return
+ let plane=false,p,q
+ for(let row of arr){
+ let [l,r,...extra]=row.split('=')
+ if(!r||extra.length)return
+ if(l==='z'||r==='z'){
+ let f=parse(l==='z'?r:l)
+ if(!f.length)plane=true
+ else p=f
+ }else if(!row.includes('x'))q=boundary(sub(parse(l.replace(/z/g,'x')),parse(r.replace(/z/g,'x'))))
+ }
+ if(!plane||!p||p.length!==2||!q||q.x||q.y||!near(q.sy,1))return
+ let a=coef(p,2,0),b=-coef(p,0,2),R=q.r
+ if(!(a>0&&b>0&&R>0&&R<=1e5))return
+ function point(t,u,k){
+ let y=R*u*Math.cos(PI*t),z=R*u*Math.sin(PI*t)
+ return [y,z,(2*k-1)*Math.sqrt((z+b*y*y)/a)]
+ }
+ // Integrate the symmetric chord in y analytically, then z = R sin(t).
+ function calc(n){
+ let h=PI/(2*n),sum=0
+ for(let i=0;i<n;i++){
+ let z=R*Math.sin(i*h),w=R*Math.cos(i*h)
+ let area=w*Math.sqrt(z+b*w*w)+(i?z/Math.sqrt(b)*Math.asinh(w*Math.sqrt(b/z)):0)
+ sum+=(i?i%2?4:2:1)*area*w
+ }
+ return 2*h*sum/(3*Math.sqrt(a))
+ }
+ let v=calc(4096)
+ if(!Number.isFinite(v)||Math.abs(v-calc(2048))>1e-6*v)fail('Не удалось подтвердить точность интеграла.')
+ return {cross:true,axes:'yzx',polar:true,x:0,y:0,sy:1,start:0,span:1,L:0,R,a,b,v,point}
+}
+function crossText({a,b,R,v}){
+ let h=t=>'√('+(a===1?t:frac(t,num(a)))+')',c=b===1?'':num(b)+'·'
+ let H=h('y + '+c+'x²'),F=h('r sin φ + '+c+'r² cos² φ')
+ let I=integral(0,'π')+' dφ '+integral(0,radius(R))+' r dr '
+ return say('Цилиндр направлен вдоль оси z. Проецирую тело на плоскость Oxy. Условие y ≥ 0 оставляет верхний полукруг.')+
+ eq('D = {x² + y² ≤ '+num(R*R)+', y ≥ 0}')+
+ say('Из уравнения седла выражаю z. Ограниченная часть лежит между двумя ветвями.')+
+ eq('−'+H+' ≤ z ≤ '+H)+
+ say('В полукруге перехожу к полярным координатам.')+
+ eq('x = r cos φ')+eq('y = r sin φ')+eq('0 ≤ φ ≤ π, 0 ≤ r ≤ '+radius(R))+
+ eq('A = '+F)+say('При фиксированных r и φ отрезок вдоль оси z идёт от −A до A.')+
+ eq('V = '+I+integral('−A','A')+' dz')+eq('= 2'+integral(0,'π')+' dφ '+integral(0,radius(R))+' '+F+'·r dr')+
+ say('Оставшийся двойной интеграл вычисляю численно.')+eq('<strong>V ≈ '+Number(v.toPrecision(8))+'</strong>')
+}
+
 function legacySolve5(raw,idx=0){
  if(raw.length>24)fail('Допускается до 24 строк.');let rows=rowsOf(raw)
  if(rows.length>32)fail('Слишком много ограничений.');if(!rows.length)fail('Введите уравнения.')
  try{return canonical(rows,idx)}catch(first){
- // Only change the height axis for a cylinder and perpendicular end planes.
+ if(rows.some(r=>r.includes('z^2'))){
+ let saddle
+ try{saddle=crossSaddle(rows)}catch{}
+ if(saddle)return saddle
+ }
  for(let axes of ['yzx','xzy','yxz']){
  let map=rows.map(s=>s.replace(/[xyz]/g,c=>'xyz'[axes.indexOf(c)]))
  let boundaryRows=map.filter(s=>s.includes('z'))
  if(axes==='yxz'){
  if(!map.some(t=>/^z=√\(x\)$/.test(t)))continue
- }else if(boundaryRows.length!==2||!boundaryRows.every(s=>asPlane(s)?.raw[2])||!map.some(s=>!s.includes('z')&&s.includes('x^2')&&s.includes('y^2')))continue
+ }else if(boundaryRows.length!==2||!boundaryRows.every(s=>asPlane(s)?.raw[2]||/^z=[^z=<>]+$/.test(s)||/^[^z=<>]+=z$/.test(s)))continue
  try{
  let b=canonical(map,idx)
  if(b.solid||b.special||(!b.polar&&axes!=='yxz'))continue
@@ -873,7 +927,7 @@ const $=id=>document.getElementById(id),colors=['#058f81','#7860cc','#4786cc','#
 const icons={book:'M12 6Q7 3 2 5V20Q7 18 12 21Q17 18 22 20V5Q17 3 12 6V21',help:'M22 12a10 10 0 1 1-20 0a10 10 0 1 1 20 0M9 9a3 3 0 1 1 5 2.2Q12 12 12 14M12 17v.2',reset:'M4 10A8.4 8.4 0 1 1 5 17M4 4v6h6',cube:'M12 2l9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10',grid:'M6 3v18M2 17h20M10 13l4-6 6 3-4 5z',full:'M4 9V4h5M15 4h5v5M4 15v5h5M20 15v5h-5',calc:'M5 2h14v20H5zM8 6h8v3H8zM9 13h.5m5 0h.5M9 17h.5m5 0h.5',turn:'M5 8C-5 15 13 19 20 14Q24 10 18 8M9 13l3 3-3 3M12 10V3',link:'M9 15l6-6M7 11l-2 2a4 4 0 0 0 6 6l2-2M11 7l2-2a4 4 0 0 1 6 6l-2 2'}
 const icon=k=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+icons[k]+'"/></svg>'
 document.querySelectorAll('[data-icon]').forEach(b=>{b.innerHTML=icon(b.dataset.icon)+b.innerHTML;b.setAttribute('aria-label',b.getAttribute('aria-label')||b.textContent)})
-const samples=[['Параболоид и плоскость','z = 4 − x² − y²','z = 0'],['Из консультации','y = √x','x = √y','z = 0','z = xy'],['Тетраэдр','x=0','y=0','z=0','x+y+z=3'],['Наклонная плоскость','x>=0','y>=0','z>=0','2x+3y+z<=6'],['Пирамида','z=0','z=2-x','z=2+x','z=2-y','z=2+y'],['Корень из произведения','y=x','y=0','x=1','z=0','z=sqrtxy'],['Сектор','x2+y2=4','y=x','y=0','x>=0','z=0','z=2'],['Цилиндр вдоль Ox','y2+z2=4','x=0','x=3'],['Круговой цилиндр','x² + y² = 4','z = 3','z = 0'],['Полусфера','x²+y²+z² = 9','z = 0'],['Конус и плоскость','z = √(x²+y²)','z = 2'],['Кольцо','z = 0','x²+y² = 1','z = x²+y²','x²+y² = 4'],['Четверть круга','z=0','z=4-x²-y²','x>=0','y>=0'],['Парабола и прямая','y = x²','z = 0','y = 2x','z = x + y'],['Экспонента','z=exp(x)','z=0','0≤x≤1','0≤y≤1'],['Дробь над кругом','z=1/(1+x²+y²)','z=0','x²+y²=1'],['Кубический корень','z=sqrt3(x)','z=0','0≤x≤1','0≤y≤1'],['Прямоугольник','x=0','x=2','y=0','y=1','z=0','z=x+y']]
+const samples=[['Параболоид и плоскость','z = 4 − x² − y²','z = 0'],['Из консультации','y = √x','x = √y','z = 0','z = xy'],['Тетраэдр','x=0','y=0','z=0','x+y+z=3'],['Наклонная плоскость','x>=0','y>=0','z>=0','2x+3y+z<=6'],['Пирамида','z=0','z=2-x','z=2+x','z=2-y','z=2+y'],['Корень из произведения','y=x','y=0','x=1','z=0','z=sqrtxy'],['Сектор','x2+y2=4','y=x','y=0','x>=0','z=0','z=2'],['Цилиндр вдоль Ox','y2+z2=4','x=0','x=3'],['Круговой цилиндр','x² + y² = 4','z = 3','z = 0'],['Полусфера','x²+y²+z² = 9','z = 0'],['Конус и плоскость','z = √(x²+y²)','z = 2'],['Кольцо','z = 0','x²+y² = 1','z = x²+y²','x²+y² = 4'],['Четверть круга','z=0','z=4-x²-y²','x>=0','y>=0'],['Парабола и прямая','y = x²','z = 0','y = 2x','z = x + y'],['Седло и цилиндр вдоль Ox','z=x^2-y^2','z^2+y^2=4','z=0','z>=0'],['Экспонента','z=exp(x)','z=0','0≤x≤1','0≤y≤1'],['Дробь над кругом','z=1/(1+x²+y²)','z=0','x²+y²=1'],['Кубический корень','z=sqrt3(x)','z=0','0≤x≤1','0≤y≤1'],['Прямоугольник','x=0','x=2','y=0','y=1','z=0','z=x+y']]
 let inputs=[],state,projection=false,angle=-.31,tilt=.48
 let activeInput
 function fields(values){
@@ -1090,6 +1144,7 @@ function renderMath(s){
  $('choice').innerHTML='<label for="interval">Сектор</label><select id="interval">'+s.windows.map(([a,b],i)=>'<option '+(s.idx===i?'selected':'')+'>'+num(a,true)+'π ≤ φ ≤ '+num(b,true)+'π</option>').join('')+'</select>'
  $('interval').onchange=e=>run(e.target.selectedIndex)
  }
+ if(s.cross){$('solution').innerHTML=crossText(s);return}
  if(s.numeric){$('solution').innerHTML=numericText(s);return}
  if(s.solid){polyText(s);return}
  if(s.special){$('solution').innerHTML=specialText(s);return}
