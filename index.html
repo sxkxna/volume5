@@ -1018,9 +1018,10 @@ function polarText(s){
  if(s.L&&terms.some(q=>q.a>0&&q.c<0))out+=eq(base(terms.find(q=>q.a>0&&q.c<0))+' ≥ 0')
  }
  out+=eq(a+' ≤ φ ≤ '+b)+eq(A+' ≤ r ≤ '+B)+eq(T+' ≤ z ≤ '+U)
- let times=s.both?'2':'',I=integral(a,b)+' dφ ',J=integral(A,B)+' dr ',K=integral(T,U)+' '+scalar(sy)+'r dz'
+ let times=s.both?'2':'',I=integral(a,b)+' dφ ',J=integral(A,B)+' '+scalar(sy)+'r dr ',K=integral(T,U)+' dz'
  out+=eq('V = ∭<sub>Т</sub> dV = '+times+I+J+K)
  let dif=T==='0'?U:'('+U+') − ('+T+')'
+ out+=eq('= '+times+I+integral(A,B)+' ('+dif+')·'+scalar(sy)+'r dr')
  if(angular)out+=eq('= '+times+integral(A,B)+' '+scalar(sy)+'r dr '+integral(a,b)+' ('+dif+') dφ')
  let F=G.length?rp(G):'',j=g.length?rp(g):''
  function append(t,c,b){return t+(c<0?' − ':t?' + ':'')+scalar(Math.abs(c))+b}
