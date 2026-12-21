@@ -1,18 +1,19 @@
 <!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#087e70"><title>Ряды · РК3</title><style>
-*{box-sizing:border-box}body{margin:0;background:#f4f7f8;color:#182d36;font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}header{background:white;border-bottom:1px solid #dae3e7}nav,main{width:93%;max-width:1150px;margin:auto}nav,.row,.brand,button,.head{display:flex;align-items:center;gap:10px}nav{height:74px}.brand{font-size:23px;font-weight:720;letter-spacing:-.7px;margin-right:auto}.brand svg{width:36px;height:36px}button,input,textarea,select{font:inherit;color:inherit;min-width:0;background:white;border:1px solid #d5dfe3;border-radius:10px;padding:10px 13px}button,select{cursor:pointer;font-size:14px;font-weight:560}button{justify-content:center}button:hover,button:focus-visible{background:#edf8f6;border-color:#94cfc6}button svg{width:18px;height:18px;flex-shrink:0}select{appearance:none;padding-right:32px;background:white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='M3 6l5 5 5-5' fill='none' stroke='%2338565c' stroke-width='1.7'/%3E%3C/svg%3E") right 10px center no-repeat}h1,h2,h3{margin:0;line-height:1.25}h1{font-size:32px;letter-spacing:-1px}h2{font-size:19px;letter-spacing:-.4px}.head{margin:30px 0 22px;gap:14px}.head span,.badge{font-size:14px;font-weight:600;background:#def3ef;color:#006e61;padding:5px 11px;border-radius:9px}.head select{margin-left:auto}.work{display:grid;grid-template-columns:37% minmax(0,1fr);align-items:start;gap:22px;margin-bottom:50px}aside,section,dialog{background:white;min-width:0;border:1px solid #dae3e7;border-radius:18px;box-shadow:0 3px 9px #163c4905;overflow:hidden}aside{padding:21px}.row{justify-content:space-between}.light{padding:5px 0;border:none;color:#55717a;background:none;font-weight:500;gap:6px}.light:hover{color:#007968;background:none}#tabs{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;margin:17px 0}#tabs button{padding:9px 0;border-radius:8px}.on,.primary{background:#008476;color:white;border-color:#008476}.on:hover,.primary:hover{background:#006c61}label{font-size:14px;font-weight:600}textarea{width:100%;display:block;resize:vertical;min-height:54px;font:16px/1.4 ui-monospace,monospace;border:none;padding:12px 13px;outline:none}.entry{margin:9px 0 12px;border:1px solid #aebfc6;border-radius:12px;overflow:hidden}.entry:focus-within{border-color:#008476;box-shadow:0 0 0 3px #00847616}#preview{background:#f6fafb;border-top:1px solid #e6edef;padding:11px;text-align:center;min-height:82px;align-content:center;color:#233f4c;overflow:auto}#param{width:80px;padding:6px 9px}.wide,aside select{width:100%}#pad{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:10px 0 16px}#pad button{font:19px Georgia,serif;height:42px;padding:0;border-radius:8px;background:#f8fafb}#pad button:hover{background:#e5f5f2}#pad .fn{font-size:16px;color:#007569;background:#eff8f6;border-color:#d4ebe6}.primary{font-size:16px;min-height:48px}section>.row{padding:16px 23px;border-bottom:1px solid #e0e8ed}.paper{background-color:#fff;background-image:linear-gradient(#e4eef798 1px,transparent 1px),linear-gradient(90deg,#e4eef798 1px,transparent 1px);background-size:22px 22px;padding:23px 30px 26px;color:#223f94}.math,.frac,#preview{font-family:"Cambria Math",Cambria,"Times New Roman",serif}.math{font-size:21px;line-height:1.55;padding:6px 0;overflow:auto;overflow-wrap:anywhere}.frac,.sigma{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.16;white-space:nowrap;margin:0 .12em}.frac>span{padding:.12em .21em}.frac>span+span{border-top:1.2px solid currentColor}.sigma{font-size:1.65em;line-height:1.08}.sigma small{font-size:.44em}.rad{border-top:1px solid;padding:0 .08em}sup,sub{font-size:.72em}.rad,.frac,sup{white-space:nowrap}#preview{font-size:21px}h3{font-size:16px;margin:18px 0 7px;color:#152f75}.note{margin:7px 0;color:#304780}.answer{border-left:3px solid #008476;background:#e6f7f2;color:#006953;padding:12px 15px;border-radius:4px 10px 10px 4px;margin-top:19px;font-size:18px;font-weight:630}.answer small{font-weight:400}.given{border-bottom:1px solid #abbfe1;padding-bottom:13px;margin-bottom:14px}.axis{margin:30px 0 10px;border-top:2px solid;position:relative}.axis:after{content:"";position:absolute;right:0;top:-6px;border:solid;border-width:2px 2px 0 0;transform:rotate(45deg);width:8px;height:8px}.axis div{margin:-16px 21% 0;height:16px;background:repeating-linear-gradient(-50deg,transparent 0 6px,#4386c8 6px 7px);display:flex;justify-content:space-between;align-items:end}.axis i{width:12px;height:12px;border-radius:50%;border:2px solid;background:white;margin:0 -6px -5px}.axis .full{background:currentColor}footer{display:flex;justify-content:space-between;margin-top:10px}footer span{width:42%;text-align:center}.bottom{border-top:1px solid #dae3e7;flex-wrap:wrap}.bottom button:last-child{color:#00796b;background:#eff9f7;border-color:#cfe9e4}dialog{width:min(94%,500px);max-height:86vh;overflow:auto;padding:21px;color:inherit}dialog::backdrop{background:#102e4059}dialog button{margin:6px 0}#err{color:#b13c23;margin:8px 0}#all{margin-top:7px;color:#007568}#all:empty{display:none}#topic{margin-top:14px}.task{padding-bottom:18px}.task+.task{border-top:2px solid #a4bad7;padding-top:22px}.task:last-child{padding-bottom:0}.tag{color:#57717c;font-size:14px}.task .tag{color:#00776a;font-weight:600}.onlySmall,[hidden]{display:none!important}
+*{box-sizing:border-box}body{margin:0;background:#f4f7f8;color:#182d36;font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}header{background:white;border-bottom:1px solid #dae3e7}nav,main{width:93%;max-width:1150px;margin:auto}nav,.row,.brand,button,.head{display:flex;align-items:center;gap:10px}nav{height:74px}.brand{font-size:23px;font-weight:720;letter-spacing:-.7px;margin-right:auto}.brand svg{width:36px;height:36px}button,input,textarea,select{font:inherit;color:inherit;min-width:0;background:white;border:1px solid #d5dfe3;border-radius:10px;padding:10px 13px}button,select{cursor:pointer;font-size:14px;font-weight:560}button{justify-content:center}button:hover,button:focus-visible{background:#edf8f6;border-color:#94cfc6}button svg{width:18px;height:18px;flex-shrink:0}select{appearance:none;padding-right:32px;background:white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='M3 6l5 5 5-5' fill='none' stroke='%2338565c' stroke-width='1.7'/%3E%3C/svg%3E") right 10px center no-repeat}h1,h2,h3{margin:0;line-height:1.25}h1{font-size:32px;letter-spacing:-1px}h2{font-size:19px;letter-spacing:-.4px}.head{margin:30px 0 22px;gap:14px}.head span,.badge{font-size:14px;font-weight:600;background:#def3ef;color:#006e61;padding:5px 11px;border-radius:9px}.head select{margin-left:auto}.work{display:grid;grid-template-columns:37% minmax(0,1fr);align-items:start;gap:22px;margin-bottom:50px}aside,section,dialog{background:white;min-width:0;border:1px solid #dae3e7;border-radius:18px;box-shadow:0 3px 9px #163c4905;overflow:hidden}aside{padding:21px}.row{justify-content:space-between}.light{padding:5px 0;border:none;color:#55717a;background:none;font-weight:500;gap:6px}.light:hover{color:#007968;background:none}#tabs{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:17px 0}#tabs button{padding:9px 0;border-radius:8px}.on,.primary{background:#008476;color:white;border-color:#008476}.on:hover,.primary:hover{background:#006c61}label{font-size:14px;font-weight:600}textarea{width:100%;display:block;resize:vertical;min-height:54px;font:16px/1.4 ui-monospace,monospace;border:none;padding:12px 13px;outline:none}.entry{margin:9px 0 12px;border:1px solid #aebfc6;border-radius:12px;overflow:hidden}.entry:focus-within{border-color:#008476;box-shadow:0 0 0 3px #00847616}#preview{background:#f6fafb;border-top:1px solid #e6edef;padding:11px;text-align:center;min-height:82px;align-content:center;color:#233f4c;overflow:auto}#param{width:80px;padding:6px 9px}.wide,aside select{width:100%}.primary{font-size:16px;min-height:48px}section>.row{padding:16px 23px;border-bottom:1px solid #e0e8ed}.paper{background-color:#fff;background-image:linear-gradient(#e4eef798 1px,transparent 1px),linear-gradient(90deg,#e4eef798 1px,transparent 1px);background-size:22px 22px;padding:23px 30px 26px;color:#223f94}.math,.frac,#preview{font-family:"Cambria Math",Cambria,"Times New Roman",serif}.math{font-size:21px;line-height:1.55;padding:6px 0;overflow:auto;overflow-wrap:anywhere}.frac,.sigma{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.16;white-space:nowrap;margin:0 .12em}.frac>span{padding:.12em .21em}.frac>span+span{border-top:1.2px solid currentColor}.sigma{font-size:1.65em;line-height:1.08}.sigma small{font-size:.44em}.rad{border-top:1px solid;padding:0 .08em}sup,sub{font-size:.72em}.rad,.frac,sup{white-space:nowrap}#preview{font-size:21px}h3{font-size:16px;margin:18px 0 7px;color:#152f75}.note{margin:7px 0;color:#304780}.answer{border-left:3px solid #008476;background:#e6f7f2;color:#006953;padding:12px 15px;border-radius:4px 10px 10px 4px;margin-top:19px;font-size:18px;font-weight:630}.answer small{font-weight:400}.given{border-bottom:1px solid #abbfe1;padding-bottom:13px;margin-bottom:14px}.axis{margin:30px 0 10px;border-top:2px solid;position:relative}.axis:after{content:"";position:absolute;right:0;top:-6px;border:solid;border-width:2px 2px 0 0;transform:rotate(45deg);width:8px;height:8px}.axis div{margin:-16px 21% 0;height:16px;background:repeating-linear-gradient(-50deg,transparent 0 6px,#4386c8 6px 7px);display:flex;justify-content:space-between;align-items:end}.axis i{width:12px;height:12px;border-radius:50%;border:2px solid;background:white;margin:0 -6px -5px}.axis .full{background:currentColor}footer{display:flex;justify-content:space-between;margin-top:10px}footer span{width:42%;text-align:center}.bottom{border-top:1px solid #dae3e7;flex-wrap:wrap}.bottom button:last-child{color:#00796b;background:#eff9f7;border-color:#cfe9e4}dialog{width:min(94%,500px);max-height:86vh;overflow:auto;padding:21px;color:inherit}dialog::backdrop{background:#102e4059}dialog button{margin:6px 0}#err{color:#b13c23;margin:8px 0}#all{margin-top:7px;color:#007568}#all:empty{display:none}.task{padding-bottom:18px}.task+.task{border-top:2px solid #a4bad7;padding-top:22px}.task:last-child{padding-bottom:0}.tag{color:#57717c;font-size:14px}.task .tag{color:#00776a;font-weight:600}.onlySmall,[hidden]{display:none!important}
 @media(max-width:970px){.work{grid-template-columns:365px minmax(0,1fr);gap:14px}aside{padding:16px}.paper{padding:18px}h1{font-size:27px}}
 @media(max-width:780px){main,nav{max-width:570px}.work{display:block}section{margin-top:14px}.head{margin:17px 0;flex-wrap:wrap;gap:8px}h1{font-size:24px}.head span{display:none}nav{height:60px}nav button{padding:9px}nav button span{display:none}.onlySmall{display:flex!important}.math{font-size:19px}.paper{padding:14px}section>.row{padding:12px 14px}}
-@media(max-width:440px){h1{font-size:21px}.head select{width:100%}.head{margin:13px 0}.brand{font-size:19px}.brand svg{width:29px}aside{padding:12px}#tabs{margin:10px 0}#pad{gap:4px}.row{gap:5px}.math{font-size:18px}.bottom button{padding:9px}h2{font-size:17px}}
-@media(max-width:330px){body{font-size:14px}nav,main{width:96%}nav{gap:4px;height:44px}.brand{gap:4px;font-size:16px}.brand svg{width:22px}nav button{padding:6px}h1,.tag.hide{display:none}.head{margin:6px 0}aside,section,.paper,section>.row,dialog{padding:6px;border-radius:10px}section{padding:0}#tabs{grid-template-columns:repeat(4,1fr);gap:3px;margin:5px 0}#tabs button{padding:6px 0}#pad{grid-template-columns:repeat(4,1fr);gap:3px}#pad button{font-size:16px;height:35px}button,select,label,.tag{font-size:13px}.math,#preview{font-size:16px}.answer,h3,h2{font-size:15px}.answer{padding:7px}.row{flex-wrap:wrap}.bottom button{width:100%}.light svg{display:none}.entry{margin:5px 0}textarea{padding:5px;font-size:14px}#param{width:60px}.primary{font-size:14px;min-height:38px;padding:6px}.paper{background-size:16px 16px}.sigma{font-size:1.35em}#preview{padding:4px;min-height:54px}#tabs button.on{color:white}}
+@media(max-width:440px){h1{font-size:21px}.head select{width:100%}.head{margin:13px 0}.brand{font-size:19px}.brand svg{width:29px}aside{padding:12px}#tabs{margin:10px 0}.row{gap:5px}.math{font-size:18px}.bottom button{padding:9px}h2{font-size:17px}}
+@media(max-width:330px){body{font-size:14px}nav,main{width:96%}nav{gap:4px;height:44px}.brand{gap:4px;font-size:16px}.brand svg{width:22px}nav button{padding:6px}h1,.tag.hide{display:none}.head{margin:6px 0}aside,section,.paper,section>.row,dialog{padding:6px;border-radius:10px}section{padding:0}#tabs{grid-template-columns:repeat(4,1fr);gap:3px;margin:5px 0}#tabs button{padding:6px 0}button,select,label,.tag{font-size:13px}.math,#preview{font-size:16px}.answer,h3,h2{font-size:15px}.answer{padding:7px}.row{flex-wrap:wrap}.bottom button{width:100%}.light svg{display:none}.entry{margin:5px 0}textarea{padding:5px;font-size:14px}#param{width:60px}.primary{font-size:14px;min-height:38px;padding:6px}.paper{background-size:16px 16px}.sigma{font-size:1.35em}#preview{padding:4px;min-height:54px}#tabs button.on{color:white}}
 @media print{header,aside,.head,section>.row{display:none}.work{display:block}section{border:0}.paper{padding:0}.task{page-break-before:always}.task:first-child{page-break-before:auto}.math,.answer{break-inside:avoid}}
-@media(max-width:330px){nav{gap:2px}.brand{letter-spacing:0;font-size:14px}.brand svg{width:18px}nav button{padding:5px}.math{overflow-wrap:normal}.frac{margin:0 .04em}.note{overflow-wrap:anywhere}.head select{font-size:12px}.light{font-size:12px}#pad .fn{font-size:14px}}.math sup+.frac{margin-left:.22em}</style></head><body>
+@media(max-width:330px){nav{gap:2px}.brand{letter-spacing:0;font-size:14px}.brand svg{width:18px}nav button{padding:5px}.math{overflow-wrap:normal}.frac{margin:0 .04em}.note{overflow-wrap:anywhere}.head select{font-size:12px}.light{font-size:12px}}.math sup+.frac{margin-left:.22em}.roots{font-size:14px;color:#496771;margin:8px 0 16px;line-height:1.75}.roots code{font-size:13px}.samples{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.samples button,#content .wide{padding:10px;overflow:auto;display:block;color:#223f94}.samples button:hover{border-color:#008476}.samples .math,#content .math{font-size:19px}.paper .tag{display:block;color:#28665e;margin-bottom:12px}#preview:empty{display:none}#preview{min-height:0}#all{padding:8px}.entry{margin-bottom:6px}#tabs .done{box-shadow:inset 0 -3px #68c2b5}button:disabled{opacity:.5;cursor:default}@media(max-width:500px){.samples{grid-template-columns:1fr}.roots{font-size:12px}.roots code{font-size:12px}}@media(max-width:330px){.roots{display:none}#all{padding:5px 0}.head{display:none}aside{margin-top:5px}.samples .math{font-size:16px}#tabs{margin-bottom:9px}}
+</style></head><body>
 <header><nav><div class="brand"><svg viewBox="0 0 36 36" fill="#008476"><path d="M1 22l17 9 17-9v5l-17 9-17-9z"/><path opacity=".74" d="M1 14l17 9 17-9v5l-17 9-17-9z"/><path d="M1 10L18 1l17 9-17 9z"/></svg>Ряды</div><button id="examples" aria-label="Примеры" data-i="book"><span>Примеры</span></button><button id="help" aria-label="Справка" data-i="help"><span>Справка</span></button><button id="share" aria-label="Ссылка на решение" data-i="link"><span>Поделиться</span></button></nav></header>
-<main><div class="head"><h1>Числовые и степенные ряды</h1><span>РК 3</span><select id="ticket" aria-label="Вариант"></select></div>
-<div class="work"><aside><div class="row"><h2>Задание</h2><button class="light" id="reset" data-i="clear">Очистить</button></div><div id="tabs"></div><select id="topic" aria-label="Теория"></select>
+<main><div class="head"><h1>Числовые и степенные ряды</h1><span>РК 3</span></div>
+<div class="work"><aside><div class="row"><h2>Задание</h2><button class="light" id="reset" data-i="clear">Очистить</button></div><div id="tabs"></div>
 <div id="editor"><div class="row"><label for="expr" id="lab">Общий член ряда</label><label><span id="var">n от</span> <input id="param" autocomplete="off"></label></div>
 <div class="entry"><textarea id="expr" rows="2" maxlength="240" spellcheck="false" autocapitalize="off" placeholder="Введите формулу"></textarea><div id="preview"></div></div>
-<select id="cat" aria-label="Раздел клавиатуры"><option>Основные символы</option><option>Цифры и операции</option><option>Функции и корни</option></select><div id="pad"></div></div>
-<button class="primary wide" data-i="calc" id="solve">Решить задачу</button><button class="wide light" id="all">Решить весь вариант</button></aside>
+<div class="roots">√ <code>sqrt(n)</code> &nbsp; ∛ <code>sqrt3(n)</code> &nbsp; ∜ <code>sqrt4(n)</code></div></div>
+<button class="primary wide" data-i="calc" id="solve">Решить задачу</button><button class="wide light" id="all">Решить все заполненные</button></aside>
 <section id="solution"><div class="row"><h2 id="title">Решение</h2><button class="light" data-i="edit" id="edit">К условию</button></div><div class="paper" id="out"></div><div class="bottom row"><button id="prev">Назад</button><span class="tag hide" id="count"></span><button id="next">Следующая задача</button></div></section></div></main>
 <dialog id="modal"><div class="row"><h2 id="mt"></h2><button id="close" aria-label="Закрыть">✕</button></div><div id="content"></div></dialog><script>
 const PI=Math.PI,fail=m=>{throw Error(m)},frac=(a,b)=>'<span class="frac"><span>'+a+'</span><span>'+b+'</span></span>'
@@ -37,6 +38,7 @@ const names5=Object.keys(ops5).concat(Object.keys(aka5)).sort((a,b)=>b.length-a.
 function clean5(t){
  if(typeof t!=='string'||t.length>240)fail('Слишком длинная формула.')
  let s=t.toLowerCase().replace(/\s/g,'').replace(/х/g,'x').replace(/у/g,'y').replace(/з/g,'z').replace(/π|пи/g,'pi').replace(/ℯ/g,'e').replace(/∛/g,'cbrt').replace(/∜/g,'sqrt4').replace(/√/g,'sqrt').replace(/[·×⋅]/g,'*').replace(/÷/g,'/').replace(/\*\*/g,'^').replace(/[−–—]/g,'-').replace(/≥|=>/g,'>=').replace(/≤|=</g,'<=').replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]+/g,r=>'^'+Array.from(r,c=>'⁰¹²³⁴⁵⁶⁷⁸⁹'.indexOf(c)).join('')).replace(/(root|sqrt|log)\[(\d+)\]/g,'$1$2').replace(/[\[{]/g,'(').replace(/[\]}]/g,')').replace(/([xn)])([23])(?![\d.])/g,'$1^$2')
+ s=s.replace(/sqrtn\(/g,'sqrt(n,')
  let out='',stack=[],bar=false
  for(let i=0;i<s.length;i++){
  let c=s[i]
@@ -146,24 +148,16 @@ function expression5(s){
 }
 
 const tickets={
-0:[0,'root(4,n+2)/(n^2+2n)','1/(n*ln(n+4)^2)','(-1)^(n+1)*(2n-1)/(5n+2)','(-1)^n/((n+1)*sqrt(ln(n)))','(-1)^n*((n+1)/(2n+3))^n*(x-2)^n','x^2*ln(1-2x)'],
-2:[1,'2^n*(2n)!/(2n)!!','cos(n)^2/(n^2*ln(n+1))','(-1)^n*ch(n)/(1+sh(n)^2)','(-1)^n*(root(n,e)-1)','(-1)^n*(x-2)^n/(5^n+n^2)','1/(x^2+6x+5)@-2','e^(x^3+1)-e'],
-4:[2,'3^n/(n!)^2','n*ln((2n+1)/(2n+4))^2','(-1)^(n+1)*ch(n)/(sh(n)^2+1)','(-1)^n*(root(n,3)-1)','(x+3)^n/(2^(n+1)*(n^2+4))','ln(x^2+4x+3)@1','x-sin(3x)/3'],
-5:[3,'((-1)^n+2)/(n^2+4ln(n))','sin(sqrt(n))^2/sqrt(n)','(-1)^n*3^(n^2)/(2n+1)!','(-1)^n/ln(n+1)^3','tg(1/sqrt(2n+1))^2*(x+pi)^n/2^n','ln(16-x^2)@3','cos(x)^2@pi'],
-7:[4,'e^(-sqrt(n))/sqrt(n)','sqrt(n)*(1-cos(1/(n+1)))','(-1)^(n+1)*n/((n^2+1)*ln(n))','(-1)^(n+1)*(n+1)^3/(n^5+3n^3+2)','n*arctg(1/n)^2*(x+3)^(2n)','ln(x^2+5x+4)@2','x*sin(3x)'],
-9:[1,'(n+1)/(n*ln(n+3)^2)','arctg(n)/(n^2+4n)','(-1)^(n+1)/((n+2)*ln(2n+1))','(-1)^(n+1)*((4n+1)/(4n+5))^(-n^2)','(-1)^n*(x+2)^n/((n+1)*ln(n+3)^2)','1/(x^2+4x+3)@-2','x*arctg(2x)'],
-11:[0,'((3n+1)/(4n+5))^(-2n)','sin(1/n)/sqrt(n)','(-1)^(n+1)*(n^2+1)/3^n','(-1)^(n+1)*n^2*sin(1/sqrt(n^3))^5','sin(sqrt(n)/(n+2))*(x+2)^n','ln(x^2-3x+2)@3','(e^(-2x)-1)/x'],
-12:[1,'n!*(2n+1)!/(3n)!','sin(pi*n/(n^2+1))','(-1)^(n+1)*(2n)!!/((n!)^2*4^n)','(-1)^(n+1)/((n+2)*ln(n+3)^2)','(x+2)^(2n)/(2^n*(n^2+4n))','1/(x^2+6x+5)@-2','sin(x)+x*cos(x)'],
-17:[3,'2^n*n!/(3n)!','n*sin(pi/(2n))^2','(-1)^(n+1)*cbrt(n)*tg((n+1)/(2n^2+1))','(-1)^(n+1)*(root(n,3)-1)','((4n+2)/(2n))^(2n)*(x+1)^n','1/(x+3)^2@-2','x*(1-2cos(x)^2)'],
-К:[5,'((5n^2-2)/(5n^2+3))^(n^3)','(2+cos(n))/(n^2+ln(n)^3)','(-1)^n*(root(2n,3)-1)','1/ln(n)^4','(-1)^n*(2n^2+5)/(n^4+4^n)*(x+1)^(2n)','ln(4-x^2)@1','(e^x-1)^2','1/(x^2+8x+20)@-4','1/(x^2+6x+9)@1','1/(x^2+10x+21)@8','ln(x^2+8x+20)@-4','ln(x^2+6x+9)@1','ln(x^2+10x+21)@-2','cos(x)^2@pi']}
-const theory=[
-['Сходящийся числовой ряд','Sₙ = a₁ + … + aₙ. Если lim Sₙ = S ∈ ℝ, то ∑aₙ сходится, S — сумма ряда.','aₙ = Sₙ − Sₙ₋₁ → S − S = 0. Обратное неверно, ∑1/n расходится.','Для остатка Rₙ = S − Sₙ → 0. Изменение конечного числа членов меняет частичные суммы с некоторого номера на постоянную, сохраняя сходимость.','Если Sₙ → S и Tₙ → T, то αSₙ + βTₙ → αS + βT. Отсюда следует линейность суммы.'],
-['Признак Лейбница','Пусть aₙ ≥ aₙ₊₁ ≥ 0 и aₙ → 0. Тогда ∑(−1)ⁿ⁺¹aₙ сходится.','S₂ₙ₊₂ − S₂ₙ = a₂ₙ₊₁ − a₂ₙ₊₂ ≥ 0.','S₂ₙ₊₁ − S₂ₙ₋₁ = −a₂ₙ + a₂ₙ₊₁ ≤ 0.','0 ≤ S₂ₙ ≤ S₂ₙ₊₁ ≤ a₁. Обе последовательности монотонны и ограничены. Их пределы совпадают, так как разность равна a₂ₙ₊₁ → 0.','S₂ₙ ≤ S ≤ S₂ₙ₊₁. Сумма лежит между соседними частичными суммами, поэтому |Rₙ| ≤ aₙ₊₁. Знак ненулевого остатка совпадает со знаком первого отброшенного члена.'],
-['Признак Даламбера','aₙ > 0, L = lim (aₙ₊₁/aₙ).','Если L < 1, выберем L < q < 1. При n ≥ N имеем aₙ₊₁ ≤ qaₙ, откуда aₙ ≤ a<sub>N</sub> qⁿ⁻ᴺ. Сравниваем с геометрическим рядом, получаем сходимость.','Если L > 1, то с некоторого номера aₙ₊₁ > aₙ > 0, необходимое условие нарушено. Ряд расходится.','При L = 1 признак не даёт ответа. Для 1/n и 1/n² предел одинаков.'],
-['Интегральный признак Коши','Пусть f непрерывна, положительна и убывает при x ≥ 1, aₙ = f(n).','f(k+1) ≤ ∫ₖᵏ⁺¹ f(x) dx ≤ f(k).','Суммируя, получаем Sₙ₊₁ − a₁ ≤ ∫₁ⁿ⁺¹ f(x) dx ≤ Sₙ.','Обе последовательности возрастают и ограничены одновременно. Значит, ряд и несобственный интеграл сходятся или расходятся одновременно.','Ряд Дирихле ∑1/nᵖ. При p ≤ 0 член не стремится к нулю. При p > 0, p ≠ 1 интеграл от 1 до B равен (B¹⁻ᵖ − 1)/(1 − p), при p = 1 равен ln B. Конечный предел есть только при p > 1.'],
-['Абсолютная и условная сходимость','Если ∑|uₙ| сходится, то ∑uₙ сходится абсолютно. Если ∑uₙ сходится, а ∑|uₙ| расходится, то сходимость условная.','Пусть ∑|uₙ| сходится. По критерию Коши для любого ε > 0 при достаточно больших n и любом m > n','|uₙ₊₁ + … + uₘ| ≤ |uₙ₊₁| + … + |uₘ| < ε.','По критерию Коши ∑uₙ сходится.'],
-['Радикальный признак Коши','L = lim ⁿ√|uₙ|. Если L < 1, то ряд сходится абсолютно. При L > 1 расходится. При L = 1 требуется другой признак.','При L < q < 1 с некоторого номера |uₙ| ≤ qⁿ. При L > 1 имеем |uₙ| > 1 с некоторого номера.']]
-
+0:[null,'sqrt4(n+2)/(n^2+2n)','1/(n*ln(n+4)^2)','(-1)^(n+1)*(2n-1)/(5n+2)','(-1)^n/((n+1)*sqrt(ln(n)))','(-1)^n*((n+1)/(2n+3))^n*(x-2)^n','x^2*ln(1-2x)'],
+2:[null,'2^n*(2n)!/(2n)!!','cos(n)^2/(n^2*ln(n+1))','(-1)^n*ch(n)/(1+sh(n)^2)','(-1)^n*(sqrtn(e)-1)','(-1)^n*(x-2)^n/(5^n+n^2)','1/(x^2+6x+5)@-2','e^(x^3+1)-e'],
+4:[null,'3^n/(n!)^2','n*ln((2n+1)/(2n+4))^2','(-1)^(n+1)*ch(n)/(sh(n)^2+1)','(-1)^n*(sqrtn(3)-1)','(x+3)^n/(2^(n+1)*(n^2+4))','ln(x^2+4x+3)@1','x-sin(3x)/3'],
+5:[null,'((-1)^n+2)/(n^2+4ln(n))','sin(sqrt(n))^2/sqrt(n)','(-1)^n*3^(n^2)/(2n+1)!','(-1)^n/ln(n+1)^3','tg(1/sqrt(2n+1))^2*(x+pi)^n/2^n','ln(16-x^2)@3','cos(x)^2@pi'],
+7:[null,'e^(-sqrt(n))/sqrt(n)','sqrt(n)*(1-cos(1/(n+1)))','(-1)^(n+1)*n/((n^2+1)*ln(n))','(-1)^(n+1)*(n+1)^3/(n^5+3n^3+2)','n*arctg(1/n)^2*(x+3)^(2n)','ln(x^2+5x+4)@2','x*sin(3x)'],
+9:[null,'(n+1)/(n*ln(n+3)^2)','arctg(n)/(n^2+4n)','(-1)^(n+1)/((n+2)*ln(2n+1))','(-1)^(n+1)*((4n+1)/(4n+5))^(-n^2)','(-1)^n*(x+2)^n/((n+1)*ln(n+3)^2)','1/(x^2+4x+3)@-2','x*arctg(2x)'],
+11:[null,'((3n+1)/(4n+5))^(-2n)','sin(1/n)/sqrt(n)','(-1)^(n+1)*(n^2+1)/3^n','(-1)^(n+1)*n^2*sin(1/sqrt(n^3))^5','sin(sqrt(n)/(n+2))*(x+2)^n','ln(x^2-3x+2)@3','(e^(-2x)-1)/x'],
+12:[null,'n!*(2n+1)!/(3n)!','sin(pi*n/(n^2+1))','(-1)^(n+1)*(2n)!!/((n!)^2*4^n)','(-1)^(n+1)/((n+2)*ln(n+3)^2)','(x+2)^(2n)/(2^n*(n^2+4n))','1/(x^2+6x+5)@-2','sin(x)+x*cos(x)'],
+17:[null,'2^n*n!/(3n)!','n*sin(pi/(2n))^2','(-1)^(n+1)*sqrt3(n)*tg((n+1)/(2n^2+1))','(-1)^(n+1)*(sqrtn(3)-1)','((4n+2)/(2n))^(2n)*(x+1)^n','1/(x+3)^2@-2','x*(1-2cos(x)^2)'],
+К:[null,'((5n^2-2)/(5n^2+3))^(n^3)','(2+cos(n))/(n^2+ln(n)^3)','(-1)^n*(sqrt(2n,3)-1)','1/ln(n)^4','(-1)^n*(2n^2+5)/(n^4+4^n)*(x+1)^(2n)','ln(4-x^2)@1','(e^x-1)^2','1/(x^2+8x+20)@-4','1/(x^2+6x+9)@1','1/(x^2+10x+21)@8','ln(x^2+8x+20)@-4','ln(x^2+6x+9)@1','ln(x^2+10x+21)@-2','cos(x)^2@pi']}
 const parse=s=>expression5(clean5(s.replace(/\\(cdot|times)/g,'*').replace(/\\(left|right)/g,'').replace(/\\frac\{([^{}]+)\}\{([^{}]+)\}/g,'(($1)/($2))').replace(/\\/g,'').replace(/^(?:a_?n|u_?n|f\(x\))\s*=/i,'').replace(/√\s*ln/g,'sqrt ln'))), H=s=>parse(s).html.replace(/atan/g,'arctg').replace(/tan/g,'tg').replace(/cosh/g,'ch').replace(/sinh/g,'sh'),
  F=frac, A=Math.abs, near=(x,y)=>A(x-y)<1e-10, stop=()=>fail('Не удалось обосновать сходимость этой формы. Проверьте скобки и выберите близкий пример.'), 
  M=s=>'<div class="math">'+s+'</div>', T=s=>'<div class="note">'+s+'</div>', step=s=>'<h3>'+s+'</h3>',ans=s=>'<div class="answer">'+s+'</div>',
@@ -489,117 +483,111 @@ function taylor(t,c){
  }
  fail('Для этой функции пока нет разложения. В примерах есть поддерживаемые формы.')
 }
-const $=id=>document.getElementById(id), E=$('expr'),P=$('param'),V=$('ticket'),O=$('out'),D=$('modal'),Q=$('topic')
+const $=id=>document.getElementById(id), E=$('expr'),P=$('param'),O=$('out'),D=$('modal')
 let paths={book:'M12 6Q6 3 2 5V20Q6 18 12 21Q18 18 22 20V5Q18 3 12 6V21',help:'M22 12a10 10 0 1 1-20 0a10 10 0 1 1 20 0M9 9a3 3 0 1 1 4 3q-1 .5-1 2M12 17v.2',link:'M9 15l6-6M10 7l2-2a5 5 0 0 1 7 7l-2 2M14 17l-2 2a5 5 0 0 1-7-7l2-2',clear:'M4 10a8 8 0 1 1 1 7M4 4v6h6',edit:'M4 20l5-1L21 7l-4-4L5 15zM14 6l4 4',calc:'M5 2h14v20H5zM8 6h8v3H8zM9 13h.5M14 13h.5M9 17h.5M14 17h.5'}
 document.querySelectorAll('[data-i]').forEach(b=>b.insertAdjacentHTML('afterbegin','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[b.dataset.i]+'"/></svg>'))
-const ids=Object.keys(tickets),names=['1','2а','2б','3а','3б','4','5а','5б','5в','5г','5д','5е','5ж','5з','5и'],label=i=>i==='К'?'Консультация':i==='own'?'Свой вариант':'Вариант '+i+(i==='0'&&innerWidth>330?' · Подготовка':''),btn=(b,f)=>{let e=document.createElement('button');e.innerHTML=b;e.onclick=f;return e}
-for(let id of [...ids,'own'])V.add(new Option(label(id),id))
-theory.forEach(([s],i)=>Q.add(new Option(s,i)))
-let id='0',j=1,active=E,all=false,cache={},bank=()=>tickets[id]||[0,'','','','','','',''],key=()=>id+':'+j
+const names=['','2а','2б','3а','3б','4','5а','5б']
+let j=1,all=false,cache={}
+const btn=(b,f)=>{let e=document.createElement('button');e.innerHTML=b;e.onclick=f;return e}
 function defaults(i,k){
  let v=(tickets[i]||[])[k]||'', [f,c]=String(v).split('@')
  return [f,c||(k>5?'0':(['0:4','7:3','11:1','К:4'].includes(i+':'+k)?'2':i==='11'&&k===5?'0':'1'))]
 }
 function dialog(title,html){$('mt').textContent=title;$('content').innerHTML=html;if(!D.open)D.showModal();D.scrollTop=0}
 $('close').onclick=()=>D.close()
-$('help').onclick=()=>dialog('Как вводить ряды','<p>Выберите номер и введите только общий член ряда. Нижний предел задайте в поле «n от». В задании 5 укажите функцию и центр x₀.</p><p><b>2а, 2б</b> · Числовые ряды<br><b>3а, 3б</b> · Знакочередующиеся<br><b>4</b> · Область сходимости<br><b>5</b> · Разложение функции</p><p>Дробь — (n+1)/(n^2+2). Степень — (-1)^(n+1). Корень — root(3,n). Допустимы 2n, n!, (2n)!!, ln, arctg, sh, ch, π.</p><p>Выделите часть ввода и нажмите кнопку функции, чтобы заключить её в скобки. Для длинной формулы прокрутите строку вбок.</p><p>Решатель рассчитан на типы из РК3. Для произвольных выражений метод может быть недоступен. В варианте 0 вопрос теории выбран для тренировки. В №12 отсчёт в задаче 4 начинается с 1.</p>')
-function remember(){cache[key()]=j?[E.value,P.value]:[Q.value,'1']}
+$('help').onclick=()=>dialog('Как вводить ряды','<p>Выберите номер и введите общий член без знака суммы. В каждом задании сохраняется свой ввод до перезагрузки страницы.</p><p><b>2а, 2б</b> · Числовые ряды<br><b>3а, 3б</b> · Знакочередующиеся<br><b>4</b> · Область сходимости<br><b>5а, 5б</b> · Разложение функции</p><p>Дробь — (n+1)/(n^2+2). Степень — (-1)^(n+1).</p><p>√n — sqrt(n)<br>∛n — sqrt3(n)<br>∜n — sqrt4(n)<br>ⁿ√3 — sqrtn(3)<br>Корень степени 2n из 3 — sqrt(2n,3).</p><p>Допустимы 2n, n!, (2n)!!, ln, arctg, sh, ch, π. Для длинной формулы прокрутите строку вбок.</p>')
+function remember(){cache[j]=[E.value,P.value];$('tabs').children[j-1].classList.toggle('done',!!E.value.trim());$('all').hidden=Object.values(cache).filter(x=>x[0].trim()).length<2}
 function given(k,f,p){
  if(!k)return ''
  let v=H(f);return k<6?sum(v,p):'f(x) = '+v+', &nbsp; x₀ = '+p
 }
 function param(k,p){if(!p.trim())fail('Заполните '+(k>5?'центр x₀.':'нижний предел.'));let t=parse(p),v=val(t);if(t.vars||!isFinite(v)||k<6&&(!Number.isInteger(v)||v<0))fail('Проверьте '+(k>5?'центр x₀.':'нижний предел.'));return v}
 function preview(){
- let el=$('preview')
+ let el=$('preview');if(!E.value.trim()){el.textContent='';return}
  try{el.innerHTML=given(j,E.value,num(param(j,P.value)))}catch{el.textContent=E.value||'…'}
 }
 function change(){
- remember();preview();all=false
+ remember();preview();all=false;if(!E.value.trim()){empty();return}
  O.innerHTML=T('Нажмите «Решить задачу», чтобы получить решение для нового условия.')
  $('title').textContent='Задание '+names[j]
 }
 function result(k,values){
  let [f,p]=values
- if(!k){let [h,...lines]=theory[+f||0];return step(h)+lines.map(T).join('')}
+ 
  if(!f.trim())fail('Введите '+(k>5?'функцию f(x).':'общий член ряда.'))
  let v=param(k,p),t=parse(f)
  if(k<6)for(let n=v;n<=Math.min(v+5,10);n++)if(!Number.isFinite(t.fun(.321,n))&&!t.html.includes('!!')&&!t.html.includes('!')&&n<=3)fail('При n = '+n+' член ряда не определён. Проверьте нижний предел.')
  return '<div class="given">'+M(given(k,f,num(v)))+'</div>'+(k<5?numeric(t):k===5?power(t):taylor(t,v))
 }
+function samples(parent,limit=100){
+ let seen=new Set(),cols=j<3?[1,2]:j<5?[3,4]:j===5?[5]:[6,7,8,9,10,11,12,13,14]
+ for(let k of cols)for(let i of Object.keys(tickets)){
+ if(!tickets[i][k])continue
+ let [f,p]=defaults(i,k)
+ if(seen.has(f))continue
+ seen.add(f)
+ let b=btn(M(given(j,f,num(param(j,p)))),()=>{if(D.open)D.close();cache[j]=[f,p];select(j);run()})
+ b.className='wide';parent.append(b)
+ if(seen.size>=limit)return
+ }
+}
+function empty(){
+ $('title').textContent=['','Числовой ряд','Числовой ряд','Знакочередующийся ряд','Знакочередующийся ряд','Степенной ряд','Разложение функции','Разложение функции'][j]
+ O.innerHTML='<span class="tag">Введите своё условие или выберите пример</span><div class="samples"></div>'
+ samples(O.lastElementChild,4)
+}
 function run(full=false,jump=true){
  remember();all=full
- $('title').textContent=full?label(id):j?'Решение · № '+names[j]:'Теория'
+ $('title').textContent=full?'Все решения':'Решение · № '+names[j]
  let html=''
- for(let k=0;k<bank().length;k++)if(full||k===j){
- let values=cache[id+':'+k]||defaults(id,k)
- if(full&&!values[0]&&k&&id==='own')continue
+ for(let k=1;k<=7;k++)if(full?cache[k]?.[0].trim():k===j){
  html+='<div class="task">'+(full?'<div class="tag">Задание '+names[k]+'</div>':'')
- try{html+=result(k,values)}catch(e){html+='<div role="alert" style="color:#a73522">'+(e.message||'Проверьте ввод').replaceAll('&','&amp;').replaceAll('<','&lt;')+'</div>'}
+ try{html+=result(k,cache[k])}catch(e){html+='<div role="alert" style="color:#a73522">'+e.message.replaceAll('&','&amp;').replaceAll('<','&lt;')+'</div>'}
  html+='</div>'
  }
  O.innerHTML=html
  if(jump&&innerWidth<=780)$('solution').scrollIntoView()
 }
-function select(i,k,go=false){
- V.value=id=i;j=k;active=E
- let [f,p]=cache[key()]||defaults(i,k)
+function select(k){
+ j=k;all=false
+ let [f,p]=cache[j]||['',j>5?'0':'1']
  $('tabs').innerHTML=''
- bank().forEach((_,n)=>{let b=btn(names[n],()=>select(id,n));if(n===k)b.className='on';$('tabs').append(b)})
- Q.hidden=!!k;$('editor').hidden=!k;$('reset').hidden=!k
- if(k){E.value=f;P.value=p;preview()}else Q.value=+f||0
+ for(let n=1;n<=7;n++){
+ let b=btn(names[n],()=>select(n))
+ if(n===k)b.className='on'
+ if(cache[n]?.[0].trim())b.classList.add('done')
+ $('tabs').append(b)
+ }
+ E.value=f;P.value=p;preview();remember()
  $('lab').textContent=k>5?'Функция f(x)':k===5?'Член ряда uₙ(x)':'Общий член ряда'
  $('var').textContent=k>5?'x₀ =':'n от'
- $('count').textContent=(j+1)+' из '+bank().length
- $('prev').disabled=!k;$('next').textContent=k===bank().length-1?'К началу':'Следующая задача'
- $('all').textContent=id==='own'?'Решить заполненные задания':'Решить весь вариант'
- run(false,go&&!!f)
- if(!f&&k){change();scrollTo(0,0)}
+ E.placeholder=k>5?'Например, x*sin(3x)':k===5?'Например, (x+2)^n/n':k>2?'Например, (-1)^n/n':'Например, sqrt3(n)/n^2'
+ $('count').textContent=j+' из 7'
+ $('prev').disabled=k===1;$('next').textContent=k===7?'К началу':'Следующая задача'
+ if(f.trim())run(false,false);else empty()
 }
-V.onchange=()=>select(V.value,Math.min(j,(tickets[V.value]||Array(8)).length-1))
-Q.onchange=()=>run(false,false)
-$('prev').onclick=()=>select(id,Math.max(0,j-1),true)
-$('next').onclick=()=>{select(id,(j+1)%bank().length,true);if(innerWidth>780||(!E.value&&j))scrollTo(0,0)}
-$('reset').onclick=()=>{E.value='';active=E;change();E.focus()}
+$('prev').onclick=()=>{select(Math.max(1,j-1));scrollTo(0,0)}
+$('next').onclick=()=>{select(j%7+1);scrollTo(0,0)}
+$('reset').onclick=()=>{delete cache[j];select(j);E.focus()}
 $('solve').onclick=()=>run()
 $('all').onclick=()=>run(true)
-$('edit').onclick=()=>{scrollTo(0,0);if(j)E.focus({preventScroll:true})}
-for(let e of [E,P]){e.onfocus=()=>active=e;e.oninput=change;e.onkeydown=z=>{if(z.key==='Enter'){z.preventDefault();run()}}}
-const sets=['n x + − × ÷ ( ) x² xⁿ √ ⌫ (−1)ⁿ n! ln eˣ π ▸','7 8 9 + − ⌫ 4 5 6 × ÷ ▸ 1 2 3 ( ) ^ 0 . n x ! π','sin cos tg arctg sh ch ln exp √ ∛ ⁿ√ ⌫ e π n x , ▸']
-function pad(){
- $('pad').innerHTML=''
- for(let v of sets[$('cat').selectedIndex].split(' ')){
- let b=btn(v,()=>{
- let e=active,a=e.selectionStart,z=e.selectionEnd,t=e.value.slice(a,z),r=({'−':'-','×':'*','÷':'/','x²':'^2','xⁿ':'^(|)','√':'sqrt(|)','∛':'cbrt(|)','ⁿ√':'root(n,|)','eˣ':'e^(|)','(−1)ⁿ':'(-1)^n','n!':'!','π':'pi','⌫':''})[v]??(v.length>1?v+'(|)':v)
- if(v==='n!'&&!a)r='n!';if(v==='▸'){e.setSelectionRange(z+1,z+1);return}
- if(v==='⌫'&&!t)a=Math.max(0,a-1)
- let pos=r.includes('|')&&!t?r.indexOf('|'):r.replace('|',t).length
- e.setRangeText(r.replace('|',t),a,z,'end');e.setSelectionRange(a+pos,a+pos);change()
- })
- b.onmousedown=e=>e.preventDefault()
- if(v.length>1||'√∛π⌫▸'.includes(v))b.className='fn'
- if(v==='▸')b.setAttribute('aria-label','Переместить курсор вправо')
- $('pad').append(b)
- }
-}
-$('cat').onchange=pad;pad()
-$('examples').onclick=()=>{
- dialog('Примеры','<p>Выберите условие для задания '+names[j]+'.</p>')
- for(let i of ids){
- if(j>=tickets[i].length)continue
- let [f,p]=defaults(i,j),b=btn('<div><div class="tag">'+label(i)+'</div>'+(!j?theory[+f][0]:M(given(j,f,num(param(j,p)))))+'</div>',()=>{D.close();delete cache[i+':'+j];select(i,j)})
- b.className='wide';b.style.overflow='auto';$('content').append(b)
- }
-}
+$('edit').onclick=()=>{scrollTo(0,0);E.focus({preventScroll:true})}
+for(let e of [E,P]){e.oninput=change;e.onkeydown=z=>{if(z.key==='Enter'){z.preventDefault();run()}}}
+$('examples').onclick=()=>{dialog('Примеры · № '+names[j],'');samples($('content'))}
 $('share').onclick=async()=>{
  remember()
- let data=[id,j,all,all?bank().map((_,k)=>cache[id+':'+k]||defaults(id,k)):[cache[key()]]]
- let url=location.href.split('#')[0]+'#'+encodeURIComponent(JSON.stringify(data))
- try{await navigator.clipboard.writeText(url);dialog('Ссылка скопирована','Отправьте ссылку на часы, чтобы открыть это решение.')}catch{dialog('Ссылка на решение','<textarea rows="4" id="url" readonly></textarea>');$('url').value=url;$('url').select()}
+ let data=[j,all,all?cache:{[j]:cache[j]}]
+ let url=location.href.split('#')[0]+(all||E.value.trim()?'#'+encodeURIComponent(JSON.stringify(data)):'')
+ try{await navigator.clipboard.writeText(url);dialog('Ссылка скопирована','Отправьте ссылку на часы, чтобы открыть страницу.')}catch{dialog('Ссылка','<textarea rows="4" id="url" readonly></textarea>');$('url').value=url;$('url').select()}
 }
 try{
- let [i,k,full,rows]=JSON.parse(decodeURIComponent(location.hash.slice(1)))
- if(![...ids,'own'].includes(i)||!Number.isInteger(k)||k<0||k>=(tickets[i]||Array(8)).length)throw Error()
- rows.slice(0,15).forEach(([f,p],n)=>{if(typeof f==='string'&&typeof p==='string')cache[i+':'+(full?n:k)]=[f,p]})
- select(i,k);run(full,true)
-}catch{select('0',1)}
+ let [k,full,rows,old]=JSON.parse(decodeURIComponent(location.hash.slice(1)))
+ if(old){let prev=full;k=Math.min(7,Math.max(1,prev));full=rows;rows=full?old:{[k]:old[0]}}
+ if(!Number.isInteger(k)||k<1||k>7)throw Error()
+ for(let n=1;n<=7;n++)if(Array.isArray(rows[n])){
+ let [f,p]=rows[n]
+ if(typeof f==='string'&&typeof p==='string')cache[n]=[f.replace(/root\((\d+),/g,'sqrt$1(').replace(/root\(n,/g,'sqrtn(').replace(/root\(/g,'sqrt(').replace(/cbrt\(/g,'sqrt3('),p]
+ }
+ select(k);if(full||E.value.trim())run(full,true)
+}catch{select(1)}
 </script></body></html>
