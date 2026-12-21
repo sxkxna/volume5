@@ -62,7 +62,7 @@ function par5(t,p){return t.prec<p?'('+t.html+')':t.html}
 function binary5(op,a,b){
  let h,p,fn
  if(op==='+'||op==='-'){p=1;h=a.html+(op==='+'?' + ':' − ')+par5(b,op==='+'?1:2);fn=op==='+'?(x,y)=>x+y:(x,y)=>x-y}
- if(op==='*'){p=2;h=par5(a,2)+(/^\d|^−/.test(b.html)||a.html.endsWith('π')||a.op==='/'||b.op==='/'||/^[a-z]/.test(b.html)&&/[a-z]$/.test(a.html)?'·':'')+par5(b,2);fn=(x,y)=>x*y}
+ if(op==='*'){p=2;h=par5(a,2)+(b.html.startsWith('<sup>')?' · ':/^\d|^−/.test(b.html)||a.html.endsWith('π')||a.op==='/'||b.op==='/'||/^[a-z]/.test(b.html)&&/[a-z]$/.test(a.html)?'·':'')+par5(b,2);fn=(x,y)=>x*y}
  if(op==='/'){p=9;h=frac(a.html,b.html);fn=(x,y)=>x/y}
  if(op==='^'){
   p=4
