@@ -1,0 +1,605 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#087e70"><title>Ряды · РК3</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f4f7f8;color:#182d36;font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}header{background:white;border-bottom:1px solid #dae3e7}nav,main{width:93%;max-width:1150px;margin:auto}nav,.row,.brand,button,.head{display:flex;align-items:center;gap:10px}nav{height:74px}.brand{font-size:23px;font-weight:720;letter-spacing:-.7px;margin-right:auto}.brand svg{width:36px;height:36px}button,input,textarea,select{font:inherit;color:inherit;min-width:0;background:white;border:1px solid #d5dfe3;border-radius:10px;padding:10px 13px}button,select{cursor:pointer;font-size:14px;font-weight:560}button{justify-content:center}button:hover,button:focus-visible{background:#edf8f6;border-color:#94cfc6}button svg{width:18px;height:18px;flex-shrink:0}select{appearance:none;padding-right:32px;background:white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='M3 6l5 5 5-5' fill='none' stroke='%2338565c' stroke-width='1.7'/%3E%3C/svg%3E") right 10px center no-repeat}h1,h2,h3{margin:0;line-height:1.25}h1{font-size:32px;letter-spacing:-1px}h2{font-size:19px;letter-spacing:-.4px}.head{margin:30px 0 22px;gap:14px}.head span,.badge{font-size:14px;font-weight:600;background:#def3ef;color:#006e61;padding:5px 11px;border-radius:9px}.head select{margin-left:auto}.work{display:grid;grid-template-columns:37% minmax(0,1fr);align-items:start;gap:22px;margin-bottom:50px}aside,section,dialog{background:white;min-width:0;border:1px solid #dae3e7;border-radius:18px;box-shadow:0 3px 9px #163c4905;overflow:hidden}aside{padding:21px}.row{justify-content:space-between}.light{padding:5px 0;border:none;color:#55717a;background:none;font-weight:500;gap:6px}.light:hover{color:#007968;background:none}#tabs{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;margin:17px 0}#tabs button{padding:9px 0;border-radius:8px}.on,.primary{background:#008476;color:white;border-color:#008476}.on:hover,.primary:hover{background:#006c61}label{font-size:14px;font-weight:600}textarea{width:100%;display:block;resize:vertical;min-height:54px;font:16px/1.4 ui-monospace,monospace;border:none;padding:12px 13px;outline:none}.entry{margin:9px 0 12px;border:1px solid #aebfc6;border-radius:12px;overflow:hidden}.entry:focus-within{border-color:#008476;box-shadow:0 0 0 3px #00847616}#preview{background:#f6fafb;border-top:1px solid #e6edef;padding:11px;text-align:center;min-height:82px;align-content:center;color:#233f4c;overflow:auto}#param{width:80px;padding:6px 9px}.wide,aside select{width:100%}#pad{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:10px 0 16px}#pad button{font:19px Georgia,serif;height:42px;padding:0;border-radius:8px;background:#f8fafb}#pad button:hover{background:#e5f5f2}#pad .fn{font-size:16px;color:#007569;background:#eff8f6;border-color:#d4ebe6}.primary{font-size:16px;min-height:48px}section>.row{padding:16px 23px;border-bottom:1px solid #e0e8ed}.paper{background-color:#fff;background-image:linear-gradient(#e4eef798 1px,transparent 1px),linear-gradient(90deg,#e4eef798 1px,transparent 1px);background-size:22px 22px;padding:23px 30px 26px;color:#223f94}.math,.frac,#preview{font-family:"Cambria Math",Cambria,"Times New Roman",serif}.math{font-size:21px;line-height:1.55;padding:6px 0;overflow:auto;overflow-wrap:anywhere}.frac,.sigma{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.16;white-space:nowrap;margin:0 .12em}.frac>span{padding:.12em .21em}.frac>span+span{border-top:1.2px solid currentColor}.sigma{font-size:1.65em;line-height:1.08}.sigma small{font-size:.44em}.rad{border-top:1px solid;padding:0 .08em}sup,sub{font-size:.72em}.rad,.frac,sup{white-space:nowrap}#preview{font-size:21px}h3{font-size:16px;margin:18px 0 7px;color:#152f75}.note{margin:7px 0;color:#304780}.answer{border-left:3px solid #008476;background:#e6f7f2;color:#006953;padding:12px 15px;border-radius:4px 10px 10px 4px;margin-top:19px;font-size:18px;font-weight:630}.answer small{font-weight:400}.given{border-bottom:1px solid #abbfe1;padding-bottom:13px;margin-bottom:14px}.axis{margin:30px 0 10px;border-top:2px solid;position:relative}.axis:after{content:"";position:absolute;right:0;top:-6px;border:solid;border-width:2px 2px 0 0;transform:rotate(45deg);width:8px;height:8px}.axis div{margin:-16px 21% 0;height:16px;background:repeating-linear-gradient(-50deg,transparent 0 6px,#4386c8 6px 7px);display:flex;justify-content:space-between;align-items:end}.axis i{width:12px;height:12px;border-radius:50%;border:2px solid;background:white;margin:0 -6px -5px}.axis .full{background:currentColor}footer{display:flex;justify-content:space-between;margin-top:10px}footer span{width:42%;text-align:center}.bottom{border-top:1px solid #dae3e7;flex-wrap:wrap}.bottom button:last-child{color:#00796b;background:#eff9f7;border-color:#cfe9e4}dialog{width:min(94%,500px);max-height:86vh;overflow:auto;padding:21px;color:inherit}dialog::backdrop{background:#102e4059}dialog button{margin:6px 0}#err{color:#b13c23;margin:8px 0}#all{margin-top:7px;color:#007568}#all:empty{display:none}#topic{margin-top:14px}.task{padding-bottom:18px}.task+.task{border-top:2px solid #a4bad7;padding-top:22px}.task:last-child{padding-bottom:0}.tag{color:#57717c;font-size:14px}.task .tag{color:#00776a;font-weight:600}.onlySmall,[hidden]{display:none!important}
+@media(max-width:970px){.work{grid-template-columns:365px minmax(0,1fr);gap:14px}aside{padding:16px}.paper{padding:18px}h1{font-size:27px}}
+@media(max-width:780px){main,nav{max-width:570px}.work{display:block}section{margin-top:14px}.head{margin:17px 0;flex-wrap:wrap;gap:8px}h1{font-size:24px}.head span{display:none}nav{height:60px}nav button{padding:9px}nav button span{display:none}.onlySmall{display:flex!important}.math{font-size:19px}.paper{padding:14px}section>.row{padding:12px 14px}}
+@media(max-width:440px){h1{font-size:21px}.head select{width:100%}.head{margin:13px 0}.brand{font-size:19px}.brand svg{width:29px}aside{padding:12px}#tabs{margin:10px 0}#pad{gap:4px}.row{gap:5px}.math{font-size:18px}.bottom button{padding:9px}h2{font-size:17px}}
+@media(max-width:330px){body{font-size:14px}nav,main{width:96%}nav{gap:4px;height:44px}.brand{gap:4px;font-size:16px}.brand svg{width:22px}nav button{padding:6px}h1,.tag.hide{display:none}.head{margin:6px 0}aside,section,.paper,section>.row,dialog{padding:6px;border-radius:10px}section{padding:0}#tabs{grid-template-columns:repeat(4,1fr);gap:3px;margin:5px 0}#tabs button{padding:6px 0}#pad{grid-template-columns:repeat(4,1fr);gap:3px}#pad button{font-size:16px;height:35px}button,select,label,.tag{font-size:13px}.math,#preview{font-size:16px}.answer,h3,h2{font-size:15px}.answer{padding:7px}.row{flex-wrap:wrap}.bottom button{width:100%}.light svg{display:none}.entry{margin:5px 0}textarea{padding:5px;font-size:14px}#param{width:60px}.primary{font-size:14px;min-height:38px;padding:6px}.paper{background-size:16px 16px}.sigma{font-size:1.35em}#preview{padding:4px;min-height:54px}#tabs button.on{color:white}}
+@media print{header,aside,.head,section>.row{display:none}.work{display:block}section{border:0}.paper{padding:0}.task{page-break-before:always}.task:first-child{page-break-before:auto}.math,.answer{break-inside:avoid}}
+@media(max-width:330px){nav{gap:2px}.brand{letter-spacing:0;font-size:14px}.brand svg{width:18px}nav button{padding:5px}.math{overflow-wrap:normal}.frac{margin:0 .04em}.note{overflow-wrap:anywhere}.head select{font-size:12px}.light{font-size:12px}#pad .fn{font-size:14px}}.math sup+.frac{margin-left:.22em}</style></head><body>
+<header><nav><div class="brand"><svg viewBox="0 0 36 36" fill="#008476"><path d="M1 22l17 9 17-9v5l-17 9-17-9z"/><path opacity=".74" d="M1 14l17 9 17-9v5l-17 9-17-9z"/><path d="M1 10L18 1l17 9-17 9z"/></svg>Ряды</div><button id="examples" aria-label="Примеры" data-i="book"><span>Примеры</span></button><button id="help" aria-label="Справка" data-i="help"><span>Справка</span></button><button id="share" aria-label="Ссылка на решение" data-i="link"><span>Поделиться</span></button></nav></header>
+<main><div class="head"><h1>Числовые и степенные ряды</h1><span>РК 3</span><select id="ticket" aria-label="Вариант"></select></div>
+<div class="work"><aside><div class="row"><h2>Задание</h2><button class="light" id="reset" data-i="clear">Очистить</button></div><div id="tabs"></div><select id="topic" aria-label="Теория"></select>
+<div id="editor"><div class="row"><label for="expr" id="lab">Общий член ряда</label><label><span id="var">n от</span> <input id="param" autocomplete="off"></label></div>
+<div class="entry"><textarea id="expr" rows="2" maxlength="240" spellcheck="false" autocapitalize="off" placeholder="Введите формулу"></textarea><div id="preview"></div></div>
+<select id="cat" aria-label="Раздел клавиатуры"><option>Основные символы</option><option>Цифры и операции</option><option>Функции и корни</option></select><div id="pad"></div></div>
+<button class="primary wide" data-i="calc" id="solve">Решить задачу</button><button class="wide light" id="all">Решить весь вариант</button></aside>
+<section id="solution"><div class="row"><h2 id="title">Решение</h2><button class="light" data-i="edit" id="edit">К условию</button></div><div class="paper" id="out"></div><div class="bottom row"><button id="prev">Назад</button><span class="tag hide" id="count"></span><button id="next">Следующая задача</button></div></section></div></main>
+<dialog id="modal"><div class="row"><h2 id="mt"></h2><button id="close" aria-label="Закрыть">✕</button></div><div id="content"></div></dialog><script>
+const PI=Math.PI,fail=m=>{throw Error(m)},frac=(a,b)=>'<span class="frac"><span>'+a+'</span><span>'+b+'</span></span>'
+const ops5={
+ sin:Math.sin,cos:Math.cos,tan:Math.tan,cot:x=>1/Math.tan(x),sec:x=>1/Math.cos(x),csc:x=>1/Math.sin(x),
+ asin:Math.asin,acos:Math.acos,atan:Math.atan,acot:x=>Math.atan2(1,x),asec:x=>Math.acos(1/x),acsc:x=>Math.asin(1/x),
+ sinh:Math.sinh,cosh:Math.cosh,tanh:Math.tanh,coth:x=>1/Math.tanh(x),sech:x=>1/Math.cosh(x),csch:x=>1/Math.sinh(x),
+ asinh:Math.asinh,acosh:Math.acosh,atanh:Math.atanh,acoth:x=>Math.atanh(1/x),asech:x=>Math.acosh(1/x),acsch:x=>Math.asinh(1/x),
+ exp:Math.exp,ln:Math.log,lg:Math.log10,lb:Math.log2,abs:Math.abs,sign:Math.sign,floor:Math.floor,ceil:Math.ceil,round:Math.round,trunc:Math.trunc,
+ sqrt:Math.sqrt,cbrt:Math.cbrt,log:Math.log,root:Math.sqrt,frac:(a,b)=>a/b,pow:realPower,min:Math.min,max:Math.max,hypot:Math.hypot,atan2:Math.atan2,
+ fact:n=>{if(n<0||n>170||!Number.isInteger(n))return NaN;let t=1;for(let i=2;i<=n;i++)t*=i;return t}
+}
+function realPower(a,b){
+ if(a>=0||Number.isInteger(b))return Math.pow(a,b)
+ for(let q=3;q<=99;q+=2){let p=Math.round(q*b);if(Math.abs(q*b-p)<1e-12)return (p%2?-1:1)*Math.pow(-a,b)}
+ return NaN
+}
+function nth5(n,x){return !Number.isInteger(n)||n<1?NaN:x<0&&n%2?-Math.pow(-x,1/n):Math.pow(x,1/n)}
+const aka5={tg:'tan',ctg:'cot',cotan:'cot',cosec:'csc',arctg:'atan',arcctg:'acot',arcsin:'asin',arsin:'asin',arccos:'acos',arcos:'acos',arctan:'atan',arccot:'acot',arcsec:'asec',arccsc:'acsc',arccosec:'acsc',sh:'sinh',ch:'cosh',th:'tanh',cth:'coth',sch:'sech',arsh:'asinh',arch:'acosh',arth:'atanh',arcth:'acoth',arsch:'asech',arcsch:'acsch',arcsinh:'asinh',arccosh:'acosh',arctanh:'atanh',arccoth:'acoth',sgn:'sign',modulus:'abs',корень:'sqrt',кор:'sqrt',кубкор:'cbrt'}
+
+const names5=Object.keys(ops5).concat(Object.keys(aka5)).sort((a,b)=>b.length-a.length)
+function clean5(t){
+ if(typeof t!=='string'||t.length>240)fail('Слишком длинная формула.')
+ let s=t.toLowerCase().replace(/\s/g,'').replace(/х/g,'x').replace(/у/g,'y').replace(/з/g,'z').replace(/π|пи/g,'pi').replace(/ℯ/g,'e').replace(/∛/g,'cbrt').replace(/∜/g,'sqrt4').replace(/√/g,'sqrt').replace(/[·×⋅]/g,'*').replace(/÷/g,'/').replace(/\*\*/g,'^').replace(/[−–—]/g,'-').replace(/≥|=>/g,'>=').replace(/≤|=</g,'<=').replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]+/g,r=>'^'+Array.from(r,c=>'⁰¹²³⁴⁵⁶⁷⁸⁹'.indexOf(c)).join('')).replace(/(root|sqrt|log)\[(\d+)\]/g,'$1$2').replace(/[\[{]/g,'(').replace(/[\]}]/g,')').replace(/([xn)])([23])(?![\d.])/g,'$1^$2')
+ let out='',stack=[],bar=false
+ for(let i=0;i<s.length;i++){
+ let c=s[i]
+ if(c==='(')stack.push(/(?:root|sqrt|log|frac|pow|min|max|hypot|atan2)$/.test(s.slice(0,i)))
+ if(c===')')stack.pop()
+ if(c===','&&!stack[stack.length-1]){
+ if(/\d/.test(s[i-1])&&/\d/.test(s[i+1]))c='.'
+ else if(!stack.length)c=';'
+ }
+ if(c==='|'){c=bar?')':'abs(';bar=!bar}
+ out+=c
+ }
+ return out
+}
+function node5(html,fun,vars='',prec=9){return {html,fun,vars,prec}}
+function atom5(x){return node5(String(x),()=>+x)}
+function par5(t,p){return t.prec<p?'('+t.html+')':t.html}
+function binary5(op,a,b){
+ let h,p,fn
+ if(op==='+'||op==='-'){p=1;h=a.html+(op==='+'?' + ':' − ')+par5(b,op==='+'?1:2);fn=op==='+'?(x,y)=>x+y:(x,y)=>x-y}
+ if(op==='*'){p=2;h=par5(a,2)+(/^\d|^−/.test(b.html)||a.html.endsWith('π')?'·':'')+par5(b,2);fn=(x,y)=>x*y}
+ if(op==='/'){p=9;h=frac(a.html,b.html);fn=(x,y)=>x/y}
+ if(op==='^'){p=4;h=par5(a,5)+'<sup>'+b.html+'</sup>';fn=realPower}
+ return Object.assign(node5(h,(x,y,z)=>fn(a.fun(x,y,z),b.fun(x,y,z)),a.vars+b.vars,p),{op,left:a,right:b})
+}
+function func5(name,args){
+ let [a,b]=args,h,fn=ops5[name],vars=args.map(q=>q.vars).join('')
+ if(!a||args.length>2)fail('Проверьте аргументы функции.')
+ if(name==='frac'||name==='pow'){if(!b)fail('Нужны два аргумента.');return binary5(name==='frac'?'/':'^',a,b)}
+ if(['root','sqrt','cbrt'].includes(name)){
+ if(name==='cbrt'&&b)fail('Для кубического корня нужен один аргумент.')
+ let n=b?a:atom5(name==='cbrt'?3:2),r=b||a
+ if(!n.vars&&(!Number.isInteger(n.fun())||n.fun()<1))fail('Степень корня должна быть положительным целым числом.')
+ h=(n.html==='2'?'':'<sup>'+n.html+'</sup>')+'√<span class="rad">'+r.html+'</span>'
+ return Object.assign(node5(h,(x,y,z)=>nth5(n.fun(x,y,z),r.fun(x,y,z)),vars),{op:'root',left:r,right:n})
+ }
+ if(name==='log'&&b){
+ fn=(t,v)=>t>0&&t!==1?Math.log(v)/Math.log(t):NaN
+ h='log<sub>'+a.html+'</sub>('+b.html+')'
+ }else{
+ if(['min','max','hypot','atan2'].includes(name)!==!!b)fail('Проверьте число аргументов.')
+ h=name==='exp'?'e<sup>'+a.html+'</sup>':name==='abs'?'|'+a.html+'|':name==='fact'?par5(a,5)+'!':name+'('+a.html+(b?', '+b.html:'')+')'
+ }
+ return Object.assign(node5(h,b?(x,y,z)=>fn(a.fun(x,y,z),b.fun(x,y,z)):(x,y,z)=>fn(a.fun(x,y,z)),vars),{op:name,left:a,right:b})
+}
+function expression5(s){
+ let p=0,peek=()=>s[p]||'',eat=c=>peek()===c&&++p
+ function closed(){if(!eat(')'))fail('Не хватает закрывающей скобки.')}
+ function atom(){
+ if(eat('(')){let u=sum();closed();return u}
+ let m=s.slice(p).match(/^(?:\d+\.?\d*|\.\d+)/)
+ if(m){p+=m[0].length;return atom5(m[0])}
+ if(s.startsWith('pi',p)){p+=2;return node5('π',()=>PI)}
+ let word=names5.find(v=>s.startsWith(v,p))
+ if(word){
+ p+=word.length
+ let name=aka5[word]||word,degree=null,power=null
+ if(['sqrt','root','log'].includes(name)){
+ let n=s.slice(p).match(/^(\d+)(?=\()/)
+ if(n){degree=atom5(n[1]);p+=n[1].length}
+ }
+ if(eat('^')){
+ let n=s.slice(p).match(/^-?\d+/)
+ if(n){power=atom5(n[0]);p+=n[0].length}
+ else if(eat('(')){power=sum();closed()}
+ else fail('Укажите степень функции.')
+ if(power.html==='-1'&&ops5['a'+name]){name='a'+name;power=null}
+ }
+ let args=[]
+ if(degree)args.push(degree)
+ if(eat('(')){
+ args.push(sum())
+ if(eat(','))args.push(sum())
+ closed()
+ }else{
+ let a=unary()
+ while(peek()&&'xn'.includes(peek()))a=binary5('*',a,unary())
+ args.push(a)
+ }
+ let a=func5(name,args)
+ return power?binary5('^',a,power):a
+ }
+ if(eat('e'))return node5('e',()=>Math.E)
+ if(peek()&&'xn'.includes(peek())){let v=s[p++];return node5(v,(x,y,z)=>v==='x'?x:y,v)}
+ fail('Неизвестный символ или пропущен аргумент. Для корня используйте sqrt(x).')
+ }
+ function unary(){
+ if(eat('-')){let a=unary();return Object.assign(node5('−'+par5(a,3),(x,y,z)=>-a.fun(x,y,z),a.vars,3),{op:'*',left:atom5(-1),right:a})}
+ if(eat('+'))return unary()
+ let a=atom()
+ while(eat('!')){if(eat('!'))a={op:'double',left:a,vars:a.vars,html:par5(a,5)+'!!',prec:9,fun:()=>NaN};else a=func5('fact',[a])}
+ if(eat('^'))a=binary5('^',a,unary())
+ return a
+ }
+ function product(){
+ let a=unary()
+ while(peek()&&!'),+-'.includes(peek())){
+ let op=eat('/')?'/':(eat('*'),'*')
+ a=binary5(op,a,unary())
+ }
+ return a
+ }
+ function sum(){let a=product();while(peek()==='+'||peek()==='-')a=binary5(s[p++],a,product());return a}
+ let result=sum()
+ if(p!==s.length)fail('Проверьте скобки и разделители.')
+ return result
+}
+
+const tickets={
+0:[0,'root(4,n+2)/(n^2+2n)','1/(n*ln(n+4)^2)','(-1)^(n+1)*(2n-1)/(5n+2)','(-1)^n/((n+1)*sqrt(ln(n)))','(-1)^n*((n+1)/(2n+3))^n*(x-2)^n','x^2*ln(1-2x)'],
+2:[1,'2^n*(2n)!/(2n)!!','cos(n)^2/(n^2*ln(n+1))','(-1)^n*ch(n)/(1+sh(n)^2)','(-1)^n*(root(n,e)-1)','(-1)^n*(x-2)^n/(5^n+n^2)','1/(x^2+6x+5)@-2','e^(x^3+1)-e'],
+4:[2,'3^n/(n!)^2','n*ln((2n+1)/(2n+4))^2','(-1)^(n+1)*ch(n)/(sh(n)^2+1)','(-1)^n*(root(n,3)-1)','(x+3)^n/(2^(n+1)*(n^2+4))','ln(x^2+4x+3)@1','x-sin(3x)/3'],
+5:[3,'((-1)^n+2)/(n^2+4ln(n))','sin(sqrt(n))^2/sqrt(n)','(-1)^n*3^(n^2)/(2n+1)!','(-1)^n/ln(n+1)^3','tg(1/sqrt(2n+1))^2*(x+pi)^n/2^n','ln(16-x^2)@3','cos(x)^2@pi'],
+7:[4,'e^(-sqrt(n))/sqrt(n)','sqrt(n)*(1-cos(1/(n+1)))','(-1)^(n+1)*n/((n^2+1)*ln(n))','(-1)^(n+1)*(n+1)^3/(n^5+3n^3+2)','n*arctg(1/n)^2*(x+3)^(2n)','ln(x^2+5x+4)@2','x*sin(3x)'],
+9:[1,'(n+1)/(n*ln(n+3)^2)','arctg(n)/(n^2+4n)','(-1)^(n+1)/((n+2)*ln(2n+1))','(-1)^(n+1)*((4n+1)/(4n+5))^(-n^2)','(-1)^n*(x+2)^n/((n+1)*ln(n+3)^2)','1/(x^2+4x+3)@-2','x*arctg(2x)'],
+11:[0,'((3n+1)/(4n+5))^(-2n)','sin(1/n)/sqrt(n)','(-1)^(n+1)*(n^2+1)/3^n','(-1)^(n+1)*n^2*sin(1/sqrt(n^3))^5','sin(sqrt(n)/(n+2))*(x+2)^n','ln(x^2-3x+2)@3','(e^(-2x)-1)/x'],
+12:[1,'n!*(2n+1)!/(3n)!','sin(pi*n/(n^2+1))','(-1)^(n+1)*(2n)!!/((n!)^2*4^n)','(-1)^(n+1)/((n+2)*ln(n+3)^2)','(x+2)^(2n)/(2^n*(n^2+4n))','1/(x^2+6x+5)@-2','sin(x)+x*cos(x)'],
+17:[3,'2^n*n!/(3n)!','n*sin(pi/(2n))^2','(-1)^(n+1)*cbrt(n)*tg((n+1)/(2n^2+1))','(-1)^(n+1)*(root(n,3)-1)','((4n+2)/(2n))^(2n)*(x+1)^n','1/(x+3)^2@-2','x*(1-2cos(x)^2)'],
+К:[5,'((5n^2-2)/(5n^2+3))^(n^3)','(2+cos(n))/(n^2+ln(n)^3)','(-1)^n*(root(2n,3)-1)','1/ln(n)^4','(-1)^n*(2n^2+5)/(n^4+4^n)*(x+1)^(2n)','ln(4-x^2)@1','(e^x-1)^2','1/(x^2+8x+20)@-4','1/(x^2+6x+9)@1','1/(x^2+10x+21)@8','ln(x^2+8x+20)@-4','ln(x^2+6x+9)@1','ln(x^2+10x+21)@-2','cos(x)^2@pi']}
+const theory=[
+['Сходящийся числовой ряд','Sₙ = a₁ + … + aₙ. Если lim Sₙ = S ∈ ℝ, то ∑aₙ сходится, S — сумма ряда.','aₙ = Sₙ − Sₙ₋₁ → S − S = 0. Обратное неверно, ∑1/n расходится.','Для остатка Rₙ = S − Sₙ → 0. Изменение конечного числа членов меняет частичные суммы с некоторого номера на постоянную, сохраняя сходимость.','Если Sₙ → S и Tₙ → T, то αSₙ + βTₙ → αS + βT. Отсюда следует линейность суммы.'],
+['Признак Лейбница','Пусть aₙ ≥ aₙ₊₁ ≥ 0 и aₙ → 0. Тогда ∑(−1)ⁿ⁺¹aₙ сходится.','S₂ₙ₊₂ − S₂ₙ = a₂ₙ₊₁ − a₂ₙ₊₂ ≥ 0.','S₂ₙ₊₁ − S₂ₙ₋₁ = −a₂ₙ + a₂ₙ₊₁ ≤ 0.','0 ≤ S₂ₙ ≤ S₂ₙ₊₁ ≤ a₁. Обе последовательности монотонны и ограничены. Их пределы совпадают, так как разность равна a₂ₙ₊₁ → 0.','S₂ₙ ≤ S ≤ S₂ₙ₊₁. Сумма лежит между соседними частичными суммами, поэтому |Rₙ| ≤ aₙ₊₁. Знак ненулевого остатка совпадает со знаком первого отброшенного члена.'],
+['Признак Даламбера','aₙ > 0, L = lim (aₙ₊₁/aₙ).','Если L < 1, выберем L < q < 1. При n ≥ N имеем aₙ₊₁ ≤ qaₙ, откуда aₙ ≤ a<sub>N</sub> qⁿ⁻ᴺ. Сравниваем с геометрическим рядом, получаем сходимость.','Если L > 1, то с некоторого номера aₙ₊₁ > aₙ > 0, необходимое условие нарушено. Ряд расходится.','При L = 1 признак не даёт ответа. Для 1/n и 1/n² предел одинаков.'],
+['Интегральный признак Коши','Пусть f непрерывна, положительна и убывает при x ≥ 1, aₙ = f(n).','f(k+1) ≤ ∫ₖᵏ⁺¹ f(x) dx ≤ f(k).','Суммируя, получаем Sₙ₊₁ − a₁ ≤ ∫₁ⁿ⁺¹ f(x) dx ≤ Sₙ.','Обе последовательности возрастают и ограничены одновременно. Значит, ряд и несобственный интеграл сходятся или расходятся одновременно.','Ряд Дирихле ∑1/nᵖ. При p ≤ 0 член не стремится к нулю. При p > 0, p ≠ 1 интеграл от 1 до B равен (B¹⁻ᵖ − 1)/(1 − p), при p = 1 равен ln B. Конечный предел есть только при p > 1.'],
+['Абсолютная и условная сходимость','Если ∑|uₙ| сходится, то ∑uₙ сходится абсолютно. Если ∑uₙ сходится, а ∑|uₙ| расходится, то сходимость условная.','Пусть ∑|uₙ| сходится. По критерию Коши для любого ε > 0 при достаточно больших n и любом m > n','|uₙ₊₁ + … + uₘ| ≤ |uₙ₊₁| + … + |uₘ| < ε.','По критерию Коши ∑uₙ сходится.'],
+['Радикальный признак Коши','L = lim ⁿ√|uₙ|. Если L < 1, то ряд сходится абсолютно. При L > 1 расходится. При L = 1 требуется другой признак.','При L < q < 1 с некоторого номера |uₙ| ≤ qⁿ. При L > 1 имеем |uₙ| > 1 с некоторого номера.']]
+
+const parse=s=>expression5(clean5(s.replace(/\\(cdot|times)/g,'*').replace(/\\(left|right)/g,'').replace(/\\frac\{([^{}]+)\}\{([^{}]+)\}/g,'(($1)/($2))').replace(/\\/g,'').replace(/^(?:a_?n|u_?n|f\(x\))\s*=/i,'').replace(/√\s*ln/g,'sqrt ln'))), H=s=>parse(s).html.replace(/atan/g,'arctg').replace(/tan/g,'tg').replace(/cosh/g,'ch').replace(/sinh/g,'sh'),
+ F=frac, A=Math.abs, near=(x,y)=>A(x-y)<1e-10, stop=()=>fail('Не удалось обосновать сходимость этой формы. Проверьте скобки и выберите близкий пример.'), 
+ M=s=>'<div class="math">'+s+'</div>', T=s=>'<div class="note">'+s+'</div>', step=s=>'<h3>'+s+'</h3>',ans=s=>'<div class="answer">'+s+'</div>',
+ sum=(s,n=1)=>'<span class="sigma"><small>∞</small>∑<small>n='+n+'</small></span> '+s,
+ num=v=>{if(!isFinite(v))return v<0?'−∞':'∞';if(near(v,Math.exp(-.5)))return '1/√e';if(near(v,Math.log(3)))return 'ln 3';if(near(v,Math.log(3)/2))return '(ln 3)/2';if(v<0)return '−'+num(-v);for(let i=1;i<=200;i++)if(near(v*i,Math.round(v*i)))return Math.round(v*i)+(i>1?'/'+i:'');for(let [x,y] of [[PI,'π'],[PI**2,'π²'],[Math.E,'e']])for(let i=1;i<=12;i++)if(near(v*i/x,Math.round(v*i/x)))return (Math.round(v*i/x)===1?'':Math.round(v*i/x))+y+(i>1?'/'+i:'');if(near(v*v,Math.round(v*v)))return '√'+Math.round(v*v);return Number(v.toPrecision(7))+'…'},
+ plus=v=>v?(v>0?' + ':' − ')+num(A(v)):'',pow=(x,n)=>String(n)==='1'?x:x+'<sup>'+n+'</sup>',shift=c=>'x'+plus(-c),seq=x=>x.vars.includes('n'),X=x=>x.vars.includes('x'), val=x=>x.fun(0,0)
+function axis(l,r,a,b){return '<div class="axis"><div><i class="'+(a?'full':'')+'"></i><i class="'+(b?'full':'')+'"></i></div><footer><span>'+l+'</span><span>'+r+'</span></footer></div>'}
+function interval(l,r,a,b,extra=''){return axis(l,r,a,b)+ans('x ∈ '+(a?'[':'(')+l+'; '+r+(b?']':')')+extra)}
+function linear(t,v='n'){
+ if(!t.vars)return [0,val(t)]
+ if(!t.op&&t.vars===v)return [1,0]
+ let {op:o,left:a,right:b}=t
+ if(!['+','-','*','/'].includes(o))stop()
+ let [u,w]=linear(a,v),[z,y]=linear(b,v)
+ if(o==='+'||o==='-')return [u+(o==='+'?z:-z),w+(o==='+'?y:-y)]
+ if(o==='*'&&!(u*z))return [u*y+w*z,w*y]
+ if(o==='/'&&!z&&y)return [u/y,w/y]
+ stop()
+}
+// Leading term c q^n n^p ln^l(n), with alternating phase and factorial order.
+function g(c=1,p=0,l=0,q=1,d=0,alt=0){if(![c,p,l,q,d].every(Number.isFinite)||!c||q<=0)stop();return {c,p,l,q,d,alt}}
+function mix(a,b,j=1){return g(a.c*b.c**j,a.p+j*b.p,a.l+j*b.l,a.q*b.q**j,a.d+j*b.d,(a.alt+b.alt)%2)}
+function cmp(a,b=g()){return a.d-b.d||Math.log(a.q/b.q)||a.p-b.p||a.l-b.l}
+function growth(t,notes){
+ let {op:o,left:a,right:b}=t
+ if(!seq(t))return g(val(t))
+ if(!o)return g(1,1)
+ if(o==='*'||o==='/')return mix(growth(a,notes),growth(b,notes),o==='/'?-1:1)
+ if(o==='root'&&seq(b)&&!seq(a)&&val(a)>0){if(cmp(growth(b,[]))<=0)stop();return g()}
+ if(o==='^'&&seq(b)){
+ let [k,h]=linear(b)
+ if(!seq(a)){let v=val(a);if(v<0&&(!Number.isInteger(k)||!Number.isInteger(h)))stop();return g(v**h,0,0,A(v)**k,0,v<0?A(k)%2:0)}
+ if(a.op==='/'){
+ let [u,v]=linear(a.left),[w,z]=linear(a.right)
+ if(!u||!w||u/w<=0)stop()
+ let B=u/w,L=k*(v/u-z/w)
+ notes.push(M('('+a.html+')<sup>'+b.html+'</sup> ∼ '+pow('e',num(L))+' · '+pow('('+num(B)+')',b.html)))
+ return g(B**h*Math.exp(L),0,0,B**k)
+ }
+ stop()
+ }
+ if(o==='-'&&!seq(b)&&near(val(b),1)&&(a.op==='root'||a.op==='^'||a.op==='exp')){
+ let r=a.op==='root'?mix(g(),growth(a.right,notes),-1):growth(a.op==='exp'?a.left:a.right,notes)
+ let v=a.op==='exp'?1:Math.log(val(a.left));if(cmp(r)>=0||!v)stop()
+ notes.push(M('eᵗ − 1 ∼ t, &nbsp;t → 0'));return mix(g(v),r)
+ }
+ if(o==='-'&&!seq(a)&&val(a)===1&&b.op==='cos'){
+ let r=growth(b.left,notes);if(cmp(r)>=0)stop()
+ notes.push(M('1 − cos t ∼ t²/2, &nbsp;t → 0'));return mix(g(.5),mix(r,r))
+ }
+ if(o==='+'||o==='-'){
+ let u=growth(a,notes),v=growth(b,notes);if(u.alt||v.alt)stop()
+ let j=o==='+'?1:-1,m=cmp(u,v)
+ if(m>0)return u
+ if(m<0)return mix(g(j),v)
+ return g(u.c+j*v.c,u.p,u.l,u.q,u.d)
+ }
+ if(o==='root'&&seq(b))stop();if(o==='fact'||o==='double'){
+ let [k,h]=linear(a)
+ if(!(Number.isInteger(k)&&k>0&&Number.isInteger(h)))stop()
+ let j=o==='double'?2:1;if(j===2&&(k%2||h%2))stop()
+ let m=k/j,s=h/j
+ notes.push(M(F('('+(k===1?'':k)+'n'+plus(k+h)+')'+(j===2?'!!':'!'),t.html)+' = '+(m<=6?Array.from({length:m},(_,i)=>'('+(k===1?'':num(k))+'n'+plus(h+j*(i+1))+')').join(''):'∏ₖ₌₁…'+m+' ('+k+'n'+plus(h)+'+'+j+'k)')+' ∼ '+pow('('+(k===1?'':k)+'n)',m)))
+ return g(Math.sqrt(2*PI*m)*k**s,s+.5,0,k**m,m)
+ }
+ if(o==='ln'&&a.op==='/'){
+ try{let [u,v]=linear(a.left),[w,z]=linear(a.right);if(u&&u===w){notes.push(M('ln(1+t) ∼ t, &nbsp;t → 0'));return g((v-z)/u,-1)}}catch{}
+ }
+ let u=growth(a,notes)
+ if(o==='^'||o==='root'){
+ let j=o==='^'?val(b):1/val(b)
+ if(u.alt&&!Number.isInteger(j))stop()
+ return g(realPower(u.c,j),u.p*j,u.l*j,u.q**j,u.d*j,u.alt*A(j)%2)
+ }
+ if(o==='abs')return {...u,c:A(u.c),alt:0}
+ if(u.alt)stop()
+ if((o==='ln'||o==='log')&&!b){
+ if(u.c<=0)stop()
+ if(u.q===1&&u.p>0&&!u.d)return g(u.p,0,1)
+ if(u.q>1&&!u.d)return g(Math.log(u.q),1)
+ }
+ if(o==='exp'){let [k,h]=linear(a);return g(Math.exp(h),0,0,Math.exp(k))}
+ if(['sin','tan','atan','sinh'].includes(o)&&cmp(u)<0){notes.push(M(o.replace('atan','arctg').replace('tan','tg')+' t ∼ t, &nbsp;t → 0'));return u}
+ if(o==='atan'&&cmp(u)>0)return g(Math.sign(u.c)*PI/2)
+ if(o==='cos'&&cmp(u)<0)return g()
+ if(['sinh','cosh'].includes(o)){let [k,h]=linear(a);if(k>0)return g(.5*Math.exp(h),0,0,Math.exp(k))}
+ stop()
+}
+const conv=u=>u.d?u.d<0:!near(u.q,1)?u.q<1:u.p< -1-1e-10||near(u.p,-1)&&u.l< -1,
+ model=(u)=>{let f=j=>[u.p*j>0?pow('n',num(u.p*j)):'',u.l*j>0?pow('ln(n)',num(u.l*j)):''].filter(Boolean).join(' · ');return f(-1)?F(f(1)||1,f(-1)):f(1)||'1'}
+function compare(u){
+ let ok=conv(u),s=M('bₙ = '+model(u))+M('lim |uₙ| / bₙ = '+num(A(u.c))+' ∈ (0; ∞)')
+ if(!u.l)s+=T('Обобщённый гармонический ряд, p = '+num(-u.p)+(ok?' > 1':' ≤ 1')+'.')
+ else if(near(u.p,-1)){
+ let p=-u.l
+ s+=M('∫₂<sup>∞</sup> '+F('dx','x · '+pow('(ln x)',num(p)))+' = ∫<sub>ln 2</sub><sup>∞</sup> '+F('dt',pow('t',num(p))))+M('t = ln x, &nbsp; p = '+num(p)+(ok?' > 1':' ≤ 1')+' ⇒ '+(ok?'интеграл сходится':'интеграл расходится'))
+ }else{let h=(1-u.p)/2;s+=M('bₙ / '+F(1,pow('n',num(h)))+' → '+(ok?'0':'∞'))+T('Любая положительная степень n растёт быстрее степени логарифма.')}
+ return s+T('По предельному признаку сравнения ряд модулей '+(ok?'сходится.':'расходится.'))
+}
+const verdict=(ok,alt)=>ans(ok?(alt?'Ряд сходится абсолютно':'Ряд сходится'):'Ряд расходится')
+function special(t){
+ let eq=(i,j)=>t.html===parse(tickets[i][j]).html
+ if(eq(0,1))return step('Предельный признак сравнения')+M('aₙ = '+t.html+', &nbsp; bₙ = '+F('⁴√n','n²')+' = '+F('1',pow('n','7/4')))+M('lim '+F('aₙ','bₙ')+' = lim '+H('root(4,1+2/n)/(1+2/n)')+' = 1 ≠ 0')+T('∑ bₙ сходится как обобщённый гармонический ряд, p = 7/4 > 1.')+verdict(true)
+ if(eq(0,2))return step('Интегральный признак Коши')+M('bₙ = '+H('1/((n+4)*ln(n+4)^2)'))+M('lim '+F('aₙ','bₙ')+' = lim '+F('n+4','n')+' = 1')+M('f(x) = '+H('1/((x+4)*ln(x+4)^2)')+' ↓ 0')+M('∫₁<sup>∞</sup> f(x) dx = ∫<sub>ln 5</sub><sup>∞</sup> '+F('dt','t²')+' = '+F(1,'ln 5')+' < ∞')+M('t = ln(x+4), &nbsp; dt = dx/(x+4)')+T('∑ bₙ сходится. Применяем предельный признак сравнения.')+verdict(true)
+ if(eq(5,1)||eq('К',2)||eq(2,2))return step('Признак сравнения')+M(eq(2,2)?'0 ≤ cos² n ≤ 1, &nbsp; ln(n+1) ≥ ln 2':eq(5,1)?'1 ≤ (−1)ⁿ + 2 ≤ 3':'−1 ≤ cos n ≤ 1')+M('0 ≤ aₙ ≤ '+F(eq(2,2)?1:3,eq(2,2)?'n² ln 2':'n²'))+T('∑ 1/n² сходится, p = 2 > 1.')+verdict(true)
+ if(eq(5,2))return step('Сравнение по группам')+M('πk + π/4 ≤ √n ≤ πk + 3π/4')+M('sin²√n ≥ 1/2, &nbsp; aₙ ≥ '+F(1,'2π(k+1)'))+T('Длина интервала для n равна π²(k + 1/2). При k ≥ 1 в нём не менее k целых чисел.')+M('∑ по группе ≥ '+F('k','2π(k+1)')+' ≥ 1/(4π)')+T('Суммы по непересекающимся группам не стремятся к нулю.')+verdict(false)
+ if(eq(2,3)||eq(4,3))return step('Абсолютная сходимость')+M('1 + sh² n = ch² n')+M('|uₙ| = '+F(1,'ch n')+' = '+F(2,'eⁿ + e⁻ⁿ')+' ≤ 2e⁻ⁿ')+T('Геометрический ряд, q = 1/e < 1.')+verdict(true,true)
+ if(eq(7,1))return step('Интегральный признак Коши')+M('f(x) = '+H('e^(-sqrt(x))/sqrt(x)')+' ↓ 0')+M('t = √x, &nbsp; dx = 2t dt')+M('∫₁<sup>∞</sup> f(x) dx = 2∫₁<sup>∞</sup> e⁻ᵗ dt = 2/e < ∞')+verdict(true)
+ if(eq(9,4))return step('Необходимое условие')+M('|uₙ| = '+H('(1+4/(4n+1))^(n^2)'))+M('ln |uₙ| ∼ n² · '+F(4,'4n+1')+' ∼ n → ∞')+M('|uₙ| → ∞ ≠ 0')+verdict(false)
+ if(eq('К',1))return step('Необходимое условие')+M('ln aₙ = n³ ln(1 − '+F(5,'5n² + 3')+') ∼ −n → −∞')+M('aₙ → 0')+step('Радикальный признак Коши')+M('lim ⁿ√aₙ = lim '+H('(1-5/(5n^2+3))^(n^2)')+' = 1/e < 1')+verdict(true)
+ if(eq(5,3))return step('Признак Даламбера')+M('|uₙ₊₁ / uₙ| = '+F('3<sup>2n+1</sup>','(2n+2)(2n+3)')+' → ∞ > 1')+verdict(false)
+}
+function numeric(t){
+ if(X(t))fail('Для ряда с x выберите задание 4.')
+ if(!seq(t)&&val(t)===0)return M('uₙ = 0')+verdict(true,true);let z=special(t)||elevated(t);if(!z){try{z=bounded(t)}catch{}}if(z)return z
+ let notes=[],u=growth(t,notes),ok=conv(u),alt=u.alt
+ let s=alt?step('1. Абсолютная сходимость')+M('|uₙ| = '+t.html.replace(/\(−1\)<sup>n( \+ 1)?<\/sup>·?/g,'1 · ').replace(/1 · <\/span>/g,'1</span>').replace(/1 · (?=\D)/g,'')):''
+ s+=notes.join('')
+ if(u.d||!near(u.q,1)){
+ let fact=t.html.includes('!'), L=u.d?(u.d>0?'∞':'0'):num(u.q)
+ s+=step(fact?'Признак Даламбера':'Радикальный признак Коши')
+ if(fact)s+=M('|uₙ₊₁ / uₙ| ∼ '+num(u.q)+(u.d?' · '+pow('n',num(u.d)):''))
+ s+=M('lim '+(fact?'|uₙ₊₁ / uₙ|':'ⁿ√|uₙ|')+' = '+L+(ok?' < 1':' > 1'))
+ return s+verdict(ok,alt)
+ }
+ if(cmp(u)>=0)return s+step('Необходимое условие')+M('lim |uₙ| = '+(cmp(u)>0?'∞':num(A(u.c)))+' ≠ 0')+verdict(false)
+ s+=step('Предельный признак сравнения')
+ if(!alt)s+=M('uₙ = '+t.html)
+ s+=M('|uₙ| ∼ '+(near(A(u.c),1)?'':num(A(u.c))+' · ')+model(u))+compare(u)
+ if(!ok&&alt){
+ s+=step('2. Признак Лейбница')+M('lim |uₙ| = 0')
+ if(t.html===parse(tickets[17][3]).html)s+=M('t = (x+1)/(2x²+1), &nbsp; t′ < 0')+M('f′/f = 1/(3x) + t′/(sin t cos t)')+M('≤ 1/(3x) + 1/(x+1) − 4x/(2x²+1) < 0, x ≥ 1')
+ else if(t.html===parse(tickets[7][3]).html)s+=M('x/(x²+1) ↓, &nbsp; 1/ln x ↓ &nbsp; (x ≥ 2)')
+ else if((t.html===parse(tickets[2][4]).html||t.html===parse(tickets[4][4]).html||t.html===parse(tickets[17][4]).html||t.html===parse(tickets['К'][3]).html))s+=T('Показатель степени убывает к нулю, основание больше единицы.')
+ else if(u.p<0)s+=M('f(x) = |u(x)|, &nbsp; '+F('x f′(x)','f(x)')+' → '+num(u.p)+' < 0')
+ else s+=M('f(x) = |u(x)|, &nbsp; '+F('x ln x · f′(x)','f(x)')+' → '+num(u.l)+' < 0')
+ return s+M('|uₙ₊₁| ≤ |uₙ| при n ≥ N')+ans('Ряд сходится условно')
+ }
+ return s+verdict(ok,alt)
+}
+function bounded(t){
+ if(t.op!=='/')return
+ let a=t.left,b=t.right,high=0,base=a
+ if(['+','-'].includes(a.op)){
+ let u=seq(a.left)?a.right:a.left
+ if(seq(u))return
+ high=A(val(u));base=u===a.left?a.right:a.left
+ }
+ if(base.op==='^'&&!seq(base.right)&&Number.isInteger(val(base.right))&&val(base.right)>0)base=base.left
+ if(!['sin','cos','atan'].includes(base.op))return
+ let arg=growth(base.left,[])
+ if(cmp(arg)<=0||base.op==='atan')return
+ let v=growth(b,[]),w=mix(g(),v,-1)
+ if(!conv(w)||w.d||w.q!==1)return
+ return step('Признак сравнения')+M('|'+a.html+'| ≤ '+num(high+1))+M('|uₙ| ≤ '+F(num(high+1),'|'+b.html+'|')+' ∼ '+num((high+1)/A(v.c))+' · '+model(w))+T('Мажорирующий ряд сходится.')+verdict(true,true)
+}
+function elevated(t){
+ let base=t
+ if(t.op==='*'&&t.left.html.startsWith('(−1)<sup>'))base=t.right
+ if(base.op!=='^'||!seq(base.right))return
+ let a=base.left
+ if(a.op!=='/')return
+ let f=growth(a.left,[]),h=growth(a.right,[]),e=growth(base.right,[])
+ if(e.p<=1||e.d||e.q!==1||e.l||f.d||h.d||f.q!==1||h.q!==1||f.alt||h.alt||e.alt||f.l||h.l||f.c/h.c<=0)return
+ let u=mix(f,h,-1),d=e.p,k=e.c*Math.log(u.c),line=''
+ if(u.p){k=Math.sign(u.p)*e.c;line=M('ln |uₙ| ∼ '+num(k*A(u.p))+' · '+pow('n',num(d))+' ln n')}
+ else if(near(u.c,1)){
+ let strip=z=>z.op==='+'||z.op==='-'?[z.left,z.right,z.op==='+'?1:-1]:[z,null,0]
+ let [p,b,i]=strip(a.left),[q,c,j]=strip(a.right)
+ if(p.html!==q.html||!b||!c||seq(b)||seq(c))return
+ k=e.c*(i*val(b)-j*val(c))/h.c;d-=h.p
+ if(!k)return
+ line=M('ln(1+t) ∼ t, &nbsp;t → 0')+M('ln |uₙ| ∼ '+num(k)+' · '+pow('n',num(d)))
+ }else line=M('ln |uₙ| ∼ '+num(k)+' · '+pow('n',num(d)))
+ if(d<=0||k>0)return step('Необходимое условие')+line+M('|uₙ| → '+(d<0?'1':d===0?pow('e',num(k)):'∞')+' ≠ 0')+verdict(false)
+ return step('Сравнение с 1/n²')+line+M('ln(n² |uₙ|) = 2 ln n + ln |uₙ| → −∞')+M('n² |uₙ| → 0')+verdict(true,true)
+}
+function power(t){
+ let base,k,c,notes=[]
+ function split(z){
+ if(!X(z))return z
+ let {op:o,left:a,right:b}=z
+ if(o==='*'||o==='/')return binary5(o,split(a),split(b))
+ if(o!=='^'||base||!seq(b))fail('Введите один множитель вида (x−a)^n или (x−a)^(2n).')
+ let [m,h]=linear(a,'x'),[d,r]=linear(b)
+ if(!m||r||d<=0||!Number.isInteger(d))stop()
+ base=a;k=d;c=-h/m
+ return binary5('^',atom5(m),b)
+ }
+ let coef=split(t)
+ if(!base)fail('В задании 4 нужен множитель с x.')
+ let u=growth(coef,notes)
+ let R=u.d?(u.d<0?Infinity:0):u.q**(-1/k),B=shift(c),l=num(c)+plus(-R),r=num(c)+plus(R)
+ if(A(c)!==PI&&near(R*1e4,Math.round(R*1e4))){l=num(c-R);r=num(c+R)}
+ if(c===0){l=num(-R);r=num(R)}
+ let match=i=>parse(tickets[i][5]).html===t.html
+ let s=step('1. Радиус сходимости')+M('uₙ(x) = cₙ · '+pow('('+B+')',k===1?'n':k+'n'))+notes.join('')
+ if(!isFinite(R))return s+M('lim |cₙ₊₁ / cₙ| = 0')+ans('R = ∞, абсолютная сходимость на ℝ')
+ if(!R)return s+M('lim |cₙ₊₁ / cₙ| = ∞')+ans('R = 0, сходимость только при x = '+num(c))
+ let ratio=match(0)||match('К')
+ if(ratio){
+ s+=T('По признаку Даламбера')
+ if(match(0))s+=M('|cₙ₊₁ / cₙ| = '+H('((n+2)/(2n+5))^(n+1)*((2n+3)/(n+1))^n'))+M('= '+H('(n+2)/(2n+5)*(1+1/(2n^2+7n+5))^n')+' → 1/2')
+ else s+=M('|cₙ₊₁ / cₙ| = '+H('(2(n+1)^2+5)/(2n^2+5)*(n^4+4^n)/((n+1)^4+4^(n+1))'))+M('→ 1 · 1/4 = 1/4')
+ }else{
+ s+=T('По радикальному признаку Коши')
+ if(!u.d)s+=M('|cₙ| ∼ '+(near(A(u.c),1)?'':num(A(u.c))+' · ')+(near(u.q,1)?'':pow('('+num(u.q)+')','n')+' · ')+model(u))
+ s+=M('lim ⁿ√|cₙ| = '+num(u.q))
+ }
+ s+=M((ratio?'lim |uₙ₊₁(x) / uₙ(x)| = ':'lim ⁿ√|uₙ(x)| = ')+(near(u.q,1)?'':num(u.q)+' · ')+pow('|'+B+'|',k)+' < 1')+M('|'+B+'| < '+num(R)+' ⇒ R = '+num(R))+M(l+' < x < '+r+' — абс. сх.')
+ let v={...u,q:1},ok=conv(v),dec=cmp(v)<0
+ function end(x,i){
+ let alternating=(u.alt+(i?0:k))%2,inc=ok||alternating&&dec
+ let line=step((i+2)+'. При x = '+x)+M('uₙ = '+(u.c<0?'−':'')+(alternating?'(−1)ⁿ · ':'')+'|cₙ| · '+pow('('+num(R)+')',k===1?'n':k+'n'))
+ if(match('К'))line+=M('|uₙ| = '+H('(2n^2+5)/(1+n^4/4^n)')+' ∼ 2n²')
+ if(match(0))line+=M('|uₙ| = '+H('(1-1/(2n+3))^n')+' → 1/√e')
+ if(match(17))line+=M('|uₙ| = '+H('(1+1/(2n))^(2n)')+' → e')
+ if(!dec)line+=M('lim |uₙ| = '+(cmp(v)>0?'∞':num(A(v.c)))+' ≠ 0')+T('Не выполнено необходимое условие. Ряд расходится.')
+ else{
+ line+=M('|uₙ| ∼ '+(near(A(v.c),1)?'':num(A(v.c))+' · ')+model(v))
+ if(!i)line+=compare(v)
+ else line+=T('Модули совпадают с левым концом.')
+ if(ok)line+=T('Ряд сходится абсолютно.')
+ else if(alternating)line+=M('lim |uₙ| = 0, &nbsp; |uₙ| ↓ 0')+M('x(ln |u(x)|)′ → '+num(v.p)+(v.p<0?' < 0':'') )+T('По признаку Лейбница ряд сходится условно.')
+ else line+=T('Знак постоянный. Ряд расходится.')
+ }
+ return [line,!!inc]
+ }
+ let [left,a]=end(l,0),[right,b]=end(r,1)
+ return s+left+right+interval(l,r,a,b,'<br><small>За пределами области ряд расходится.</small>')
+}
+function poly(t){
+ if(!X(t))return [val(t)]
+ if(!t.op)return [0,1]
+ let {op:o,left:a,right:b}=t,u=poly(a),v=poly(b)
+ function mul(u,v){if(u.length+v.length>42)stop();let w=Array(u.length+v.length-1).fill(0);u.forEach((f,i)=>v.forEach((h,j)=>w[i+j]+=f*h));return w}
+ if(o==='*')return mul(u,v)
+ if(o==='/'&&v.length===1&&v[0])return u.map(y=>y/v[0])
+ if(o==='+'||o==='-')return Array.from({length:Math.max(u.length,v.length)},(_,i)=>(u[i]||0)+(o==='+'?1:-1)*(v[i]||0))
+ if(o==='^'&&v.length===1&&Number.isInteger(v[0])&&v[0]>=0&&v[0]<=32){let w=[1];for(let j=0;j<v[0];j++)w=mul(w,u);return w}
+ stop()
+}
+function quadratic(t,c,log){
+ let [z,b=0,a=0,...rest]=poly(log?t.left:t.right),D=a*c*c+b*c+z,B=b+2*a*c,N=log?1:val(t.left)
+ if(rest.length||(!a&&!b)||!D||(log&&D<0)||!N)fail('Проверьте центр разложения и квадратный трёхчлен.')
+ let term=v=>A(v)===1?(v>0?' + ':' − '):plus(v)+' · '
+ let s=M('t = '+shift(c))+M('Q(x) = '+num(D)+(B?term(B)+'t':'')+(a?term(a)+'t²':'')),L=num(D),q=num(N/D),r,lo=false,hi=false,coef='',idx='n'
+ let disc=B*B-4*a*D
+ if(log)s+=step('Стандартное разложение')+M('ln(1−u) = −'+sum(F('uⁿ','n')))+M('−1 ≤ u < 1')
+ else s+=step('Геометрический ряд')+M(F(1,'1−u')+' = '+sum('uⁿ',0)+', &nbsp; |u| < 1')
+ let pn=y=>pow('('+num(y)+')','n')
+ if(disc>=0){
+ let d=Math.sqrt(disc),p=(-B+d)/(2*D),h=(-B-d)/(2*D),m=Math.max(A(p),A(h))
+ r=1/m
+ let f=v=>'(1'+(v?term(-v)+'t':'')+')'
+ s+=M('Q(x) = '+L+' · '+[p,h].filter(Boolean).map(f).join(''))
+ if(log){
+ lo=!near(p,-m)&&!near(h,-m);hi=!near(p,m)&&!near(h,m)
+ s+=M('f(x) = ln '+L+' + '+[p,h].filter(Boolean).map(v=>'ln'+f(v)).join(' + '))
+ for(let v of new Set([p,h].filter(Boolean)))s+=M('ln'+f(v)+' = −'+sum(F(pn(v)+'tⁿ','n')))+M('−1 ≤ '+num(v)+' · t < 1')
+ coef=F([p,h].filter(Boolean).map(pn).join(' + '),'n')
+ }else if(!d){
+ s+=M(F(1,'(1−u)²')+' = ('+F(1,'1−u')+')′ = '+sum('(n+1)uⁿ',0))
+ coef=(q==='1'?'':'('+q+')')+'(n+1)'+pn(p)
+ }else{
+ let j=N/D*p/(p-h),k=-N/D*h/(p-h)
+ s+=M('f(x) = '+F(num(j),f(p))+' + '+F('('+num(k)+')',f(h)))
+ coef=[p,h].map((v,i)=>[v,i?k:j]).filter(x=>x[0]).map(([v,w])=>{s+=M(F(num(w),f(v))+' = '+sum('('+num(w)+')'+pn(v)+'tⁿ',0));return '('+num(w)+')'+pn(v)}).join(' + ')
+ }
+ }else if(!B){
+ let v=-a/D;r=Math.sqrt(-1/v);idx='2n';lo=hi=log
+ s+=M('u = '+num(v)+'t²')+M(log?'f(x) = ln '+L+' + ln(1−u)':'f(x) = '+q+' · '+F(1,'1−u'))
+ coef=log?F(pn(v),'n'):'('+q+')'+pn(v)
+ }else{
+ r=Math.sqrt(D/a);lo=hi=log
+ s+=M('R = '+num(r)+', θ = arccos('+num(-B*r/(2*D))+')')+M('Q/D = 1 − 2(t/R) cos θ + (t/R)²')+T('Разложим на сопряжённые множители 1 − (t/R)eⁱᶿ и 1 − (t/R)e⁻ⁱᶿ. Складываем сопряжённые члены.')
+ coef=log?F('2 cos(nθ)','nRⁿ'):F(q+' sin((n+1)θ)','Rⁿ sin θ')
+ if(log)s+=T('На обоих концах ряд сходится по признаку Дирихле.')
+ }
+ let result='f(x) = '+(log?'ln '+L+' − ':'')+sum('['+coef+'] · '+pow('('+shift(c)+')',idx),log?1:0)
+ s+=step('Разложение по степеням '+shift(c))+M(result)+step('Область сходимости')+M('R = '+num(r)+', &nbsp; '+num(-r)+(lo?' ≤ ':' < ')+'t'+(hi?' ≤ ':' < ')+num(r))
+ return s+interval(num(c-r),num(c+r),lo,hi)
+}
+function taylor(t,c){
+ if(seq(t)||!isFinite(c))fail('Введите функцию от x и число x₀.')
+ let s=M('x₀ = '+num(c)),a=t.left,b=t.right,o=t.op
+ const entire=(formula,prep='')=>s+step('Стандартное разложение')+prep+M('f(x) = '+formula)+ans('R = ∞, x ∈ ℝ'),
+ exp=M('eᵗ = '+sum(F('tⁿ','n!'),0)),sin=M('sin t = '+sum(F('(−1)ⁿ t<sup>2n+1</sup>','(2n+1)!'),0)),cos=M('cos t = '+sum(F('(−1)ⁿ t<sup>2n</sup>','(2n)!'),0)),
+ eq=f=>t.html===parse(f).html
+ if(o==='ln'||o==='/'&&!X(a)&&X(b))return s+quadratic(t,c,o==='ln')
+ if(eq('cos(x)^2')&&[0,PI].includes(c))return entire('½ + ½ '+sum(F('(−1)ⁿ '+pow('(2t)','2n'),'(2n)!'),0),M('t = '+shift(c)+', &nbsp; cos² x = (1 + cos 2t)/2')+cos)
+ if(c!==0){
+ if(['sin','cos','exp'].includes(o)||o==='^'&&a.html==='e'){
+ let [k,h]=linear(o==='^'?b:a,'x'),w=num(k*c+h)
+ return entire(sum(F(pow('('+num(k)+')','n')+(o==='sin'||o==='cos'?o+'('+w+' + nπ/2)':pow('e',w)),'n!')+pow('('+shift(c)+')','n'),0),M('t = '+shift(c))+M('f(x) = '+sum(F('f⁽ⁿ⁾(x₀)','n!')+'tⁿ',0)))
+ }
+ fail('Для этого центра поддержаны дроби, логарифмы и линейные аргументы sin, cos, exp.')
+ }
+ if(eq('x^2*ln(1-2x)'))return s+step('Стандартное разложение')+M('ln(1+t) = '+sum(F(pow('(−1)','n+1')+'tⁿ','n')))+M('−1 < t ≤ 1, &nbsp; t = −2x')+M('ln(1−2x) = −'+sum(F('2ⁿxⁿ','n')))+M('f(x) = −'+sum(F('2ⁿ'+pow('x','n+2'),'n')))+M('−1 < −2x ≤ 1')+interval('−1/2','1/2',true,false)
+ if(eq('e^(x^3+1)-e'))return entire('e · '+sum(F(pow('x','3n'),'n!')),exp+M('f(x) = e(e<sup>x³</sup> − 1)'))
+ if(eq('x-sin(3x)/3'))return entire(sum(F(pow('(−1)','n+1')+pow('3','2n')+pow('x','2n+1'),'(2n+1)!')),sin+M('sin(3x)/3 = x − 3²x³/3! + …'))
+ if(eq('sin(x)+x*cos(x)'))return entire(sum(F('(−1)ⁿ(2n+2)'+pow('x','2n+1'),'(2n+1)!'),0),sin+cos+M(F(1,'(2n+1)!')+' + '+F(1,'(2n)!')+' = '+F('2n+2','(2n+1)!')))
+ if(eq('x*(1-2cos(x)^2)'))return entire('−'+sum(F('(−1)ⁿ'+pow('2','2n')+pow('x','2n+1'),'(2n)!'),0),M('1 − 2cos² x = −cos 2x')+cos)
+ if(eq('(e^x-1)^2'))return entire(sum(F('(2ⁿ − 2)xⁿ','n!'),2),M('f(x) = e²ˣ − 2eˣ + 1')+exp+M('1 − 2 + 1 = 0, &nbsp; 2 − 2 = 0'))
+ if(o==='/'&&b.html==='x'&&a.op==='-'&&a.right.html==='1'&&(a.left.op==='exp'||a.left.left?.html==='e')){
+ let [k,h]=linear(a.left.op==='exp'?a.left.left:a.left.right,'x')
+ if(!h)return entire(sum(F(pow('('+num(k)+')','n')+pow('x','n−1'),'n!')),exp+T('В точке x = 0 доопределим функцию по пределу, f(0) = '+num(k)+'.')+M('e<sup>'+num(k)+'x</sup> − 1 = '+sum(F(pow('('+num(k)+'x)','n'),'n!'))))
+ }
+ let mult=''
+ if(o==='*'){let v=a;if(['sin','cos','ln','atan','exp'].includes(a.op)){v=b;t=a}else t=b
+ poly(v);mult='('+v.html+') · ';o=t.op;a=t.left;b=t.right}
+ if(o==='^'&&a.html==='e'){a=b;o='exp'}
+ if(['ln','atan','sin','cos','exp'].includes(o)){
+ let [h,...ar]=poly(a),k=ar.pop(),d=ar.length+1
+ if(ar.some(Boolean)||!k||h!==(o==='ln'?1:0))stop()
+ let y='('+num(k)+pow('x',d)+')',R=A(k)**(-1/d)
+ if(o==='ln'||o==='atan'){
+ let log=o==='ln',formula=log?F(pow('(−1)','n+1')+pow(y,'n'),'n'):F('(−1)ⁿ'+pow(y,'2n+1'),'2n+1')
+ s+=step('Стандартное разложение')+M((log?'ln(1+t) = ':'arctg t = ')+sum(formula.replace(y,'t'),log?1:0))+M('t = '+y)+M('f(x) = '+mult+sum(formula,log?1:0))+M((log?'−1 < ':'−1 ≤ ')+y+' ≤ 1')
+ return s+interval(num(-R),num(R),!log||k*(-1)**d>0,!log||k>0)
+ }
+ return entire(mult+sum(o==='exp'?F(pow(y,'n'),'n!'):F('(−1)ⁿ'+pow(y,o==='sin'?'2n+1':'2n'),o==='sin'?'(2n+1)!':'(2n)!'),0),(o==='sin'?sin:o==='cos'?cos:exp)+M('t = '+y))
+ }
+ fail('Для этой функции пока нет разложения. В примерах есть поддерживаемые формы.')
+}
+const $=id=>document.getElementById(id), E=$('expr'),P=$('param'),V=$('ticket'),O=$('out'),D=$('modal'),Q=$('topic')
+let paths={book:'M12 6Q6 3 2 5V20Q6 18 12 21Q18 18 22 20V5Q18 3 12 6V21',help:'M22 12a10 10 0 1 1-20 0a10 10 0 1 1 20 0M9 9a3 3 0 1 1 4 3q-1 .5-1 2M12 17v.2',link:'M9 15l6-6M10 7l2-2a5 5 0 0 1 7 7l-2 2M14 17l-2 2a5 5 0 0 1-7-7l2-2',clear:'M4 10a8 8 0 1 1 1 7M4 4v6h6',edit:'M4 20l5-1L21 7l-4-4L5 15zM14 6l4 4',calc:'M5 2h14v20H5zM8 6h8v3H8zM9 13h.5M14 13h.5M9 17h.5M14 17h.5'}
+document.querySelectorAll('[data-i]').forEach(b=>b.insertAdjacentHTML('afterbegin','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[b.dataset.i]+'"/></svg>'))
+const ids=Object.keys(tickets),names=['1','2а','2б','3а','3б','4','5а','5б','5в','5г','5д','5е','5ж','5з','5и'],label=i=>i==='К'?'Консультация':i==='own'?'Свой вариант':'Вариант '+i+(i==='0'&&innerWidth>330?' · Подготовка':''),btn=(b,f)=>{let e=document.createElement('button');e.innerHTML=b;e.onclick=f;return e}
+for(let id of [...ids,'own'])V.add(new Option(label(id),id))
+theory.forEach(([s],i)=>Q.add(new Option(s,i)))
+let id='0',j=1,active=E,all=false,cache={},bank=()=>tickets[id]||[0,'','','','','','',''],key=()=>id+':'+j
+function defaults(i,k){
+ let v=(tickets[i]||[])[k]||'', [f,c]=String(v).split('@')
+ return [f,c||(k>5?'0':(['0:4','7:3','11:1','К:4'].includes(i+':'+k)?'2':i==='11'&&k===5?'0':'1'))]
+}
+function dialog(title,html){$('mt').textContent=title;$('content').innerHTML=html;if(!D.open)D.showModal();D.scrollTop=0}
+$('close').onclick=()=>D.close()
+$('help').onclick=()=>dialog('Как вводить ряды','<p>Выберите номер и введите только общий член ряда. Нижний предел задайте в поле «n от». В задании 5 укажите функцию и центр x₀.</p><p><b>2а, 2б</b> · Числовые ряды<br><b>3а, 3б</b> · Знакочередующиеся<br><b>4</b> · Область сходимости<br><b>5</b> · Разложение функции</p><p>Дробь — (n+1)/(n^2+2). Степень — (-1)^(n+1). Корень — root(3,n). Допустимы 2n, n!, (2n)!!, ln, arctg, sh, ch, π.</p><p>Выделите часть ввода и нажмите кнопку функции, чтобы заключить её в скобки. Для длинной формулы прокрутите строку вбок.</p><p>Решатель рассчитан на типы из РК3. Для произвольных выражений метод может быть недоступен. В варианте 0 вопрос теории выбран для тренировки. В №12 отсчёт в задаче 4 начинается с 1.</p>')
+function remember(){cache[key()]=j?[E.value,P.value]:[Q.value,'1']}
+function given(k,f,p){
+ if(!k)return ''
+ let v=H(f);return k<6?sum(v,p):'f(x) = '+v+', &nbsp; x₀ = '+p
+}
+function param(k,p){if(!p.trim())fail('Заполните '+(k>5?'центр x₀.':'нижний предел.'));let t=parse(p),v=val(t);if(t.vars||!isFinite(v)||k<6&&(!Number.isInteger(v)||v<0))fail('Проверьте '+(k>5?'центр x₀.':'нижний предел.'));return v}
+function preview(){
+ let el=$('preview')
+ try{el.innerHTML=given(j,E.value,num(param(j,P.value)))}catch{el.textContent=E.value||'…'}
+}
+function change(){
+ remember();preview();all=false
+ O.innerHTML=T('Нажмите «Решить задачу», чтобы получить решение для нового условия.')
+ $('title').textContent='Задание '+names[j]
+}
+function result(k,values){
+ let [f,p]=values
+ if(!k){let [h,...lines]=theory[+f||0];return step(h)+lines.map(T).join('')}
+ if(!f.trim())fail('Введите '+(k>5?'функцию f(x).':'общий член ряда.'))
+ let v=param(k,p),t=parse(f)
+ if(k<6)for(let n=v;n<=Math.min(v+5,10);n++)if(!Number.isFinite(t.fun(.321,n))&&!t.html.includes('!!')&&!t.html.includes('!')&&n<=3)fail('При n = '+n+' член ряда не определён. Проверьте нижний предел.')
+ return '<div class="given">'+M(given(k,f,num(v)))+'</div>'+(k<5?numeric(t):k===5?power(t):taylor(t,v))
+}
+function run(full=false,jump=true){
+ remember();all=full
+ $('title').textContent=full?label(id):j?'Решение · № '+names[j]:'Теория'
+ let html=''
+ for(let k=0;k<bank().length;k++)if(full||k===j){
+ let values=cache[id+':'+k]||defaults(id,k)
+ if(full&&!values[0]&&k&&id==='own')continue
+ html+='<div class="task">'+(full?'<div class="tag">Задание '+names[k]+'</div>':'')
+ try{html+=result(k,values)}catch(e){html+='<div role="alert" style="color:#a73522">'+(e.message||'Проверьте ввод').replaceAll('&','&amp;').replaceAll('<','&lt;')+'</div>'}
+ html+='</div>'
+ }
+ O.innerHTML=html
+ if(jump&&innerWidth<=780)$('solution').scrollIntoView()
+}
+function select(i,k,go=false){
+ V.value=id=i;j=k;active=E
+ let [f,p]=cache[key()]||defaults(i,k)
+ $('tabs').innerHTML=''
+ bank().forEach((_,n)=>{let b=btn(names[n],()=>select(id,n));if(n===k)b.className='on';$('tabs').append(b)})
+ Q.hidden=!!k;$('editor').hidden=!k;$('reset').hidden=!k
+ if(k){E.value=f;P.value=p;preview()}else Q.value=+f||0
+ $('lab').textContent=k>5?'Функция f(x)':k===5?'Член ряда uₙ(x)':'Общий член ряда'
+ $('var').textContent=k>5?'x₀ =':'n от'
+ $('count').textContent=(j+1)+' из '+bank().length
+ $('prev').disabled=!k;$('next').textContent=k===bank().length-1?'К началу':'Следующая задача'
+ $('all').textContent=id==='own'?'Решить заполненные задания':'Решить весь вариант'
+ run(false,go&&!!f)
+ if(!f&&k){change();scrollTo(0,0)}
+}
+V.onchange=()=>select(V.value,Math.min(j,(tickets[V.value]||Array(8)).length-1))
+Q.onchange=()=>run(false,false)
+$('prev').onclick=()=>select(id,Math.max(0,j-1),true)
+$('next').onclick=()=>{select(id,(j+1)%bank().length,true);if(innerWidth>780||(!E.value&&j))scrollTo(0,0)}
+$('reset').onclick=()=>{E.value='';active=E;change();E.focus()}
+$('solve').onclick=()=>run()
+$('all').onclick=()=>run(true)
+$('edit').onclick=()=>{scrollTo(0,0);if(j)E.focus({preventScroll:true})}
+for(let e of [E,P]){e.onfocus=()=>active=e;e.oninput=change;e.onkeydown=z=>{if(z.key==='Enter'){z.preventDefault();run()}}}
+const sets=['n x + − × ÷ ( ) x² xⁿ √ ⌫ (−1)ⁿ n! ln eˣ π ▸','7 8 9 + − ⌫ 4 5 6 × ÷ ▸ 1 2 3 ( ) ^ 0 . n x ! π','sin cos tg arctg sh ch ln exp √ ∛ ⁿ√ ⌫ e π n x , ▸']
+function pad(){
+ $('pad').innerHTML=''
+ for(let v of sets[$('cat').selectedIndex].split(' ')){
+ let b=btn(v,()=>{
+ let e=active,a=e.selectionStart,z=e.selectionEnd,t=e.value.slice(a,z),r=({'−':'-','×':'*','÷':'/','x²':'^2','xⁿ':'^(|)','√':'sqrt(|)','∛':'cbrt(|)','ⁿ√':'root(n,|)','eˣ':'e^(|)','(−1)ⁿ':'(-1)^n','n!':'!','π':'pi','⌫':''})[v]??(v.length>1?v+'(|)':v)
+ if(v==='n!'&&!a)r='n!';if(v==='▸'){e.setSelectionRange(z+1,z+1);return}
+ if(v==='⌫'&&!t)a=Math.max(0,a-1)
+ let pos=r.includes('|')&&!t?r.indexOf('|'):r.replace('|',t).length
+ e.setRangeText(r.replace('|',t),a,z,'end');e.setSelectionRange(a+pos,a+pos);change()
+ })
+ b.onmousedown=e=>e.preventDefault()
+ if(v.length>1||'√∛π⌫▸'.includes(v))b.className='fn'
+ if(v==='▸')b.setAttribute('aria-label','Переместить курсор вправо')
+ $('pad').append(b)
+ }
+}
+$('cat').onchange=pad;pad()
+$('examples').onclick=()=>{
+ dialog('Примеры','<p>Выберите условие для задания '+names[j]+'.</p>')
+ for(let i of ids){
+ if(j>=tickets[i].length)continue
+ let [f,p]=defaults(i,j),b=btn('<div><div class="tag">'+label(i)+'</div>'+(!j?theory[+f][0]:M(given(j,f,num(param(j,p)))))+'</div>',()=>{D.close();delete cache[i+':'+j];select(i,j)})
+ b.className='wide';b.style.overflow='auto';$('content').append(b)
+ }
+}
+$('share').onclick=async()=>{
+ remember()
+ let data=[id,j,all,all?bank().map((_,k)=>cache[id+':'+k]||defaults(id,k)):[cache[key()]]]
+ let url=location.href.split('#')[0]+'#'+encodeURIComponent(JSON.stringify(data))
+ try{await navigator.clipboard.writeText(url);dialog('Ссылка скопирована','Отправьте ссылку на часы, чтобы открыть это решение.')}catch{dialog('Ссылка на решение','<textarea rows="4" id="url" readonly></textarea>');$('url').value=url;$('url').select()}
+}
+try{
+ let [i,k,full,rows]=JSON.parse(decodeURIComponent(location.hash.slice(1)))
+ if(![...ids,'own'].includes(i)||!Number.isInteger(k)||k<0||k>=(tickets[i]||Array(8)).length)throw Error()
+ rows.slice(0,15).forEach(([f,p],n)=>{if(typeof f==='string'&&typeof p==='string')cache[i+':'+(full?n:k)]=[f,p]})
+ select(i,k);run(full,true)
+}catch{select('0',1)}
+</script></body></html>
