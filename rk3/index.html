@@ -389,9 +389,14 @@ function bounded(t){
  high=A(val(u));base=u===a.left?a.right:a.left
  }
  if(base.op==='^'&&!seq(base.right)&&Number.isInteger(val(base.right))&&val(base.right)>0)base=base.left
+ if(base.op==='^'&&!base.left.vars&&val(base.left)===-1&&seq(base.right)&&a!==base){
+ let [m,h]=linear(base.right)
+ if(!Number.isInteger(m)||!Number.isInteger(h))return
+ }else{
  if(!['sin','cos','atan'].includes(base.op))return
  let arg=growth(base.left,[])
  if(cmp(arg)<=0||base.op==='atan')return
+ }
  let v=growth(b,[]),w=mix(g(),v,-1)
  if(!conv(w)||w.d||w.q!==1)return
  return step('Признак сравнения')+M('|'+a.html+'| ≤ '+num(high+1))+M('|uₙ| ≤ '+F(num(high+1),'|'+b.html+'|')+' ∼ '+num((high+1)/A(v.c))+' · '+model(w))+T('Мажорирующий ряд сходится.')+verdict(true,true)
