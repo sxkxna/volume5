@@ -6,12 +6,13 @@
 @media(max-width:330px){body{font-size:14px}nav,main{width:96%}nav{gap:4px;height:44px}.brand{gap:4px;font-size:16px}.brand svg{width:22px}nav button{padding:6px}h1,.tag.hide{display:none}.head{margin:6px 0}aside,section,.paper,section>.row,dialog{padding:6px;border-radius:10px}section{padding:0}#tabs{grid-template-columns:repeat(4,1fr);gap:3px;margin:5px 0}#tabs button{padding:6px 0}button,select,label,.tag{font-size:13px}.math,#preview{font-size:16px}.answer,h3,h2{font-size:15px}.answer{padding:7px}.row{flex-wrap:wrap}.bottom button{width:100%}.light svg{display:none}.entry{margin:5px 0}textarea{padding:5px;font-size:14px}#param{width:60px}.primary{font-size:14px;min-height:38px;padding:6px}.paper{background-size:16px 16px}.sigma{font-size:1.35em}#preview{padding:4px;min-height:54px}#tabs button.on{color:white}}
 @media print{header,aside,.head,section>.row{display:none}.work{display:block}section{border:0}.paper{padding:0}.task{page-break-before:always}.task:first-child{page-break-before:auto}.math,.answer{break-inside:avoid}}
 @media(max-width:330px){nav{gap:2px}.brand{letter-spacing:0;font-size:14px}.brand svg{width:18px}nav button{padding:5px}.math{overflow-wrap:normal}.frac{margin:0 .04em}.note{overflow-wrap:anywhere}.head select{font-size:12px}.light{font-size:12px}}.math sup+.frac{margin-left:.22em}.roots{font-size:14px;color:#496771;margin:8px 0 16px;line-height:1.75}.roots code{font-size:13px}.samples{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.samples button,#content .wide{padding:10px;overflow:auto;display:block;color:#223f94}.samples button:hover{border-color:#008476}.samples .math,#content .math{font-size:19px}.paper .tag{display:block;color:#28665e;margin-bottom:12px}#preview:empty{display:none}#preview{min-height:0}#all{padding:8px}.entry{margin-bottom:6px}#tabs .done{box-shadow:inset 0 -3px #68c2b5}button:disabled{opacity:.5;cursor:default}@media(max-width:500px){.samples{grid-template-columns:1fr}.roots{font-size:12px}.roots code{font-size:12px}}@media(max-width:330px){.roots{display:none}#all{padding:5px 0}.head{display:none}aside{margin-top:5px}.samples .math{font-size:16px}#tabs{margin-bottom:9px}}
+#modes{padding:9px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;background:#f6fafb;border-top:1px solid #e6edef}#modes .label{grid-column:1/-1;color:#405966;font-size:14px;text-align:center}#modes button{display:block;min-width:0;padding:7px 4px;color:#405966}#modes button.chosen{color:#006d61;background:#e6f7f2;border-color:#008476;box-shadow:inset 0 0 0 1px #008476}#modes .math{font-size:18px;font-weight:400;padding:5px 0 2px;white-space:nowrap}#preview.problem{line-height:1.4;color:#984421;font-family:inherit;font-size:14px}#content code{color:#00685b;overflow-wrap:anywhere}#content p{overflow-wrap:anywhere}#content h3{color:#174a47}#content .row{padding:5px;border-bottom:1px solid #e5edef;gap:6px;flex-wrap:wrap}#content .row .math{font-size:18px}@media(max-width:340px){#modes{padding:4px;grid-template-columns:1fr}#modes .label{font-size:12px}#modes button{padding:3px}#modes .math{font-size:16px}#content{font-size:14px}}
 </style></head><body>
 <header><nav><div class="brand"><svg viewBox="0 0 36 36" fill="#008476"><path d="M1 22l17 9 17-9v5l-17 9-17-9z"/><path opacity=".74" d="M1 14l17 9 17-9v5l-17 9-17-9z"/><path d="M1 10L18 1l17 9-17 9z"/></svg>Ряды</div><button id="examples" aria-label="Примеры" data-i="book"><span>Примеры</span></button><button id="help" aria-label="Справка" data-i="help"><span>Справка</span></button><button id="share" aria-label="Ссылка на решение" data-i="link"><span>Поделиться</span></button></nav></header>
 <main><div class="head"><h1>Числовые и степенные ряды</h1><span>РК 3</span></div>
 <div class="work"><aside><div class="row"><h2>Задание</h2><button class="light" id="reset" data-i="clear">Очистить</button></div><div id="tabs"></div>
 <div id="editor"><div class="row"><label for="expr" id="lab">Общий член ряда</label><label><span id="var">n от</span> <input id="param" autocomplete="off"></label></div>
-<div class="entry"><textarea id="expr" rows="2" maxlength="240" spellcheck="false" autocapitalize="off" placeholder="Введите формулу"></textarea><div id="preview"></div></div>
+<div class="entry"><textarea id="expr" rows="2" maxlength="240" spellcheck="false" autocapitalize="off" placeholder="Введите формулу"></textarea><div id="preview"></div><div id="modes" hidden></div></div>
 <div class="roots">√ <code>sqrt(n)</code> &nbsp; ∛ <code>sqrt3(n)</code> &nbsp; ∜ <code>sqrt4(n)</code></div></div>
 <button class="primary wide" data-i="calc" id="solve">Решить задачу</button><button class="wide light" id="all">Решить все заполненные</button></aside>
 <section id="solution"><div class="row"><h2 id="title">Решение</h2><button class="light" data-i="edit" id="edit">К условию</button></div><div class="paper" id="out"></div><div class="bottom row"><button id="prev">Назад</button><span class="tag hide" id="count"></span><button id="next">Следующая задача</button></div></section></div></main>
@@ -34,16 +35,17 @@ function realPower(a,b){
 function nth5(n,x){return !Number.isInteger(n)||n<1?NaN:x<0&&n%2?-Math.pow(-x,1/n):Math.pow(x,1/n)}
 const aka5={tg:'tan',ctg:'cot',cotan:'cot',cosec:'csc',arctg:'atan',arcctg:'acot',arcsin:'asin',arsin:'asin',arccos:'acos',arcos:'acos',arctan:'atan',arccot:'acot',arcsec:'asec',arccsc:'acsc',arccosec:'acsc',sh:'sinh',ch:'cosh',th:'tanh',cth:'coth',sch:'sech',arsh:'asinh',arch:'acosh',arth:'atanh',arcth:'acoth',arsch:'asech',arcsch:'acsch',arcsinh:'asinh',arccosh:'acosh',arctanh:'atanh',arccoth:'acoth',sgn:'sign',modulus:'abs',корень:'sqrt',кор:'sqrt',кубкор:'cbrt'}
 
+Object.assign(aka5,{atg:'atan',actg:'acot',artg:'atan',arctan:'atan',arctg:'atan',artan:'atan',arccotan:'acot',arccotg:'acot',cotg:'cot',ctan:'cot',arctanh:'atanh',arctgh:'atanh',ash:'asinh',ach:'acosh',ath:'atanh',acth:'acoth',arcosh:'acosh',arsinh:'asinh',artanh:'atanh',arccsch:'acsch',arcsech:'asech',cosech:'csch',arccosech:'acsch',arcth:'acoth',лог:'log',лн:'ln',син:'sin',кос:'cos',тг:'tan',ктг:'cot'})
 const names5=Object.keys(ops5).concat(Object.keys(aka5)).sort((a,b)=>b.length-a.length)
 function clean5(t){
  if(typeof t!=='string'||t.length>240)fail('Слишком длинная формула.')
- let s=t.toLowerCase().replace(/\s/g,'').replace(/х/g,'x').replace(/у/g,'y').replace(/з/g,'z').replace(/π|пи/g,'pi').replace(/ℯ/g,'e').replace(/∛/g,'cbrt').replace(/∜/g,'sqrt4').replace(/√/g,'sqrt').replace(/[·×⋅]/g,'*').replace(/÷/g,'/').replace(/\*\*/g,'^').replace(/[−–—]/g,'-').replace(/≥|=>/g,'>=').replace(/≤|=</g,'<=').replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]+/g,r=>'^'+Array.from(r,c=>'⁰¹²³⁴⁵⁶⁷⁸⁹'.indexOf(c)).join('')).replace(/(root|sqrt|log)\[(\d+)\]/g,'$1$2').replace(/[\[{]/g,'(').replace(/[\]}]/g,')').replace(/([xn)])([23])(?![\d.])/g,'$1^$2')
- s=s.replace(/sqrtn\(/g,'sqrt(n,')
+ let s=t.toLowerCase().replace(/ⁿ√/g,'sqrtn').replace(/([⁰¹²³⁴⁵⁶⁷⁸⁹]+)√/g,(_,n)=>'sqrt'+Array.from(n,c=>'⁰¹²³⁴⁵⁶⁷⁸⁹'.indexOf(c)).join('')).replace(/[⁻⁺⁰¹²³⁴⁵⁶⁷⁸⁹ⁿˣ]+/g,r=>{const z=Array.from(r,c=>'⁻⁺⁰¹²³⁴⁵⁶⁷⁸⁹ⁿˣ'.includes(c)?'-+0123456789nx'['⁻⁺⁰¹²³⁴⁵⁶⁷⁸⁹ⁿˣ'.indexOf(c)]:c).join('');return /^-?\d+$/.test(z)?'^'+z:'^('+z+')'}).replace(/н/g,'n').replace(/[⁄∕:]/g,'/').replace(/∙/g,'*').replace(/\s/g,'').replace(/х/g,'x').replace(/у/g,'y').replace(/з/g,'z').replace(/π|пи/g,'pi').replace(/ℯ/g,'e').replace(/∛/g,'cbrt').replace(/∜/g,'sqrt4').replace(/√/g,'sqrt').replace(/[·×⋅]/g,'*').replace(/÷/g,'/').replace(/\*\*/g,'^').replace(/[−–—]/g,'-').replace(/≥|=>/g,'>=').replace(/≤|=</g,'<=').replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]+/g,r=>'^'+Array.from(r,c=>'⁰¹²³⁴⁵⁶⁷⁸⁹'.indexOf(c)).join('')).replace(/(root|sqrt|log)\[(\d+)\]/g,'$1$2').replace(/[\[{]/g,'(').replace(/[\]}]/g,')')
+ s=s.replace(/(?:sqrt|root)n\(/g,'sqrt(n,').replace(/log_(\d+)\(/g,'log$1(').replace(/log_\(([^()]+)\)\(/g,'log($1,').replace(/(ln|log|sqrt|root)(\d+)\(/g,(_,name,k)=>(name==='ln'?'log':name)+k+'(')
  let out='',stack=[],bar=false
  for(let i=0;i<s.length;i++){
  let c=s[i]
  if(c==='(')stack.push(/(?:root|sqrt|log|frac|pow|min|max|hypot|atan2)$/.test(s.slice(0,i)))
- if(c===')')stack.pop()
+ if(c===')'){if(!stack.length)fail('Лишняя закрывающая скобка.');stack.pop()}
  if(c===','&&!stack[stack.length-1]){
  if(/\d/.test(s[i-1])&&/\d/.test(s[i+1]))c='.'
  else if(!stack.length)c=';'
@@ -51,6 +53,7 @@ function clean5(t){
  if(c==='|'){c=bar?')':'abs(';bar=!bar}
  out+=c
  }
+ if(bar)fail('Закройте модуль второй чертой |.')
  return out
 }
 function node5(html,fun,vars='',prec=9){return {html,fun,vars,prec}}
@@ -59,13 +62,13 @@ function par5(t,p){return t.prec<p?'('+t.html+')':t.html}
 function binary5(op,a,b){
  let h,p,fn
  if(op==='+'||op==='-'){p=1;h=a.html+(op==='+'?' + ':' − ')+par5(b,op==='+'?1:2);fn=op==='+'?(x,y)=>x+y:(x,y)=>x-y}
- if(op==='*'){p=2;h=par5(a,2)+(/^\d|^−/.test(b.html)||a.html.endsWith('π')?'·':'')+par5(b,2);fn=(x,y)=>x*y}
+ if(op==='*'){p=2;h=par5(a,2)+(/^\d|^−/.test(b.html)||a.html.endsWith('π')||a.op==='/'||b.op==='/'||/^[a-z]/.test(b.html)&&/[a-z]$/.test(a.html)?'·':'')+par5(b,2);fn=(x,y)=>x*y}
  if(op==='/'){p=9;h=frac(a.html,b.html);fn=(x,y)=>x/y}
  if(op==='^'){
   p=4
   const raised='<sup>'+b.html+'</sup>'
-  h=['sin','cos','tan','atan','sinh','cosh','ln'].includes(a.op)&&!b.vars&&Number.isInteger(b.fun())&&b.fun()>1
-    ?a.op+raised+'('+a.left.html+')':par5(a,5)+raised
+  h=['sin','cos','tan','atan','sinh','cosh','ln','asin','acos','cot','tanh','lg'].includes(a.op)&&!b.vars&&Number.isInteger(b.fun())&&b.fun()>1
+    ?a.op+raised+'('+a.left.html+')':(a.op==='exp'||a.op==='^'?'('+a.html+')':par5(a,5))+raised
   fn=realPower
  }
  return Object.assign(node5(h,(x,y,z)=>fn(a.fun(x,y,z),b.fun(x,y,z)),a.vars+b.vars,p),{op,left:a,right:b})
@@ -82,6 +85,7 @@ function func5(name,args){
  return Object.assign(node5(h,(x,y,z)=>nth5(n.fun(x,y,z),r.fun(x,y,z)),vars),{op:'root',left:r,right:n})
  }
  if(name==='log'&&b){
+ if(!a.vars&&(!(a.fun()>0)||a.fun()===1))fail('Основание логарифма должно быть положительным и отличаться от 1.')
  fn=(t,v)=>t>0&&t!==1?Math.log(v)/Math.log(t):NaN
  h='log<sub>'+a.html+'</sub>('+b.html+')'
  }else{
@@ -90,7 +94,8 @@ function func5(name,args){
  }
  return Object.assign(node5(h,b?(x,y,z)=>fn(a.fun(x,y,z),b.fun(x,y,z)):(x,y,z)=>fn(a.fun(x,y,z)),vars),{op:name,left:a,right:b})
 }
-function expression5(s){
+function expression5(s,df=false){
+ if(!df)s=s.replace(/([xn)])([23])(?![\d.])/g,'$1^$2')
  let p=0,peek=()=>s[p]||'',eat=c=>peek()===c&&++p
  function closed(){if(!eat(')'))fail('Не хватает закрывающей скобки.')}
  function atom(){
@@ -110,8 +115,9 @@ function expression5(s){
  let n=s.slice(p).match(/^-?\d+/)
  if(n){power=atom5(n[0]);p+=n[0].length}
  else if(eat('(')){power=sum();closed()}
+ else if(peek()==='n'||peek()==='x')power=atom()
  else fail('Укажите степень функции.')
- if(power.html==='-1'&&ops5['a'+name]){name='a'+name;power=null}
+ if(!power.vars&&power.fun()===-1&&ops5['a'+name]){name='a'+name;power=null}
  }
  let args=[]
  if(degree)args.push(degree)
@@ -120,8 +126,8 @@ function expression5(s){
  if(eat(','))args.push(sum())
  closed()
  }else{
- let a=unary()
- while(peek()&&'xn'.includes(peek()))a=binary5('*',a,unary())
+ let a=unary(df)
+ while(peek()&&('xn'.includes(peek())||s.startsWith('pi',p)||peek()==='e'&&!s.startsWith('exp',p)))a=binary5('*',a,unary(df))
  args.push(a)
  }
  let a=func5(name,args)
@@ -131,12 +137,17 @@ function expression5(s){
  if(peek()&&'xn'.includes(peek())){let v=s[p++];return node5(v,(x,y,z)=>v==='x'?x:y,v)}
  fail('Неизвестный символ или пропущен аргумент. Для корня используйте sqrt(x).')
  }
- function unary(){
- if(eat('-')){let a=unary();return Object.assign(node5('−'+par5(a,3),(x,y,z)=>-a.fun(x,y,z),a.vars,3),{op:'*',left:atom5(-1),right:a})}
- if(eat('+'))return unary()
+ function unary(bare=false){
+ if(eat('-')){let a=unary(bare);return Object.assign(node5('−'+par5(a,3),(x,y,z)=>-a.fun(x,y,z),a.vars,3),{op:'*',left:atom5(-1),right:a})}
+ if(eat('+'))return unary(bare)
  let a=atom()
  while(eat('!')){if(eat('!'))a={op:'double',left:a,vars:a.vars,html:par5(a,5)+'!!',prec:9,fun:()=>NaN};else a=func5('fact',[a])}
- if(eat('^'))a=binary5('^',a,unary())
+ if(!bare&&eat('^')){
+ const compact=df&&a.html==='e'&&/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[xn]|pi)/.test(s.slice(p))
+ let b=unary()
+ if(compact)while(peek()&&('xn'.includes(peek())||s.startsWith('pi',p)))b=binary5('*',b,unary())
+ a=binary5('^',a,b)
+ }
  return a
  }
  function product(){
@@ -147,7 +158,7 @@ function expression5(s){
  // Explicit parentheses or * mark the end of the denominator.
  const grouped=peek()==='('
  let b=unary()
- if(op==='/'&&!grouped){
+ if(op==='/'&&!grouped&&!df){
   while(peek()&&!'),+-*/'.includes(peek()))b=binary5('*',b,unary())
  }
  a=binary5(op,a,b)
@@ -171,7 +182,17 @@ const tickets={
 12:[null,'n!*(2n+1)!/(3n)!','sin(pi*n/(n^2+1))','(-1)^(n+1)*(2n)!!/((n!)^2*4^n)','(-1)^(n+1)/((n+2)*ln(n+3)^2)','(x+2)^(2n)/(2^n*(n^2+4n))','1/(x^2+6x+5)@-2','sin(x)+x*cos(x)'],
 17:[null,'2^n*n!/(3n)!','n*sin(pi/(2n))^2','(-1)^(n+1)*sqrt3(n)*tg((n+1)/(2n^2+1))','(-1)^(n+1)*(sqrtn(3)-1)','((4n+2)/(2n))^(2n)*(x+1)^n','1/(x+3)^2@-2','x*(1-2cos(x)^2)'],
 К:[null,'((5n^2-2)/(5n^2+3))^(n^3)','(2+cos(n))/(n^2+ln(n)^3)','(-1)^n*(sqrt(2n,3)-1)','1/ln(n)^4','(-1)^n*(2n^2+5)/(n^4+4^n)*(x+1)^(2n)','ln(4-x^2)@1','(e^x-1)^2','1/(x^2+8x+20)@-4','1/(x^2+6x+9)@1','1/(x^2+10x+21)@8','ln(x^2+8x+20)@-4','ln(x^2+6x+9)@1','ln(x^2+10x+21)@-2','cos(x)^2@pi']}
-const parse=s=>expression5(clean5(s.replace(/\\(cdot|times)/g,'*').replace(/\\(left|right)/g,'').replace(/\\frac\{([^{}]+)\}\{([^{}]+)\}/g,'(($1)/($2))').replace(/\\/g,'').replace(/^(?:a_?n|u_?n|f\(x\))\s*=/i,'').replace(/√\s*ln/g,'sqrt ln'))), H=s=>parse(s).html.replace(/atan/g,'arctg').replace(/tan/g,'tg').replace(/cosh/g,'ch').replace(/sinh/g,'sh'),
+function notation(raw){
+ if(typeof raw!=='string'||raw.length>480)fail('Слишком длинная формула.')
+ let s=raw.trim().replace(/^\$+|\$+$/g,'').replace(/\\(?:left|right|,|;|!)/g,'').replace(/\\(?:dfrac|tfrac)/g,'\\frac').replace(/\\(?:cdot|times)/g,'*').replace(/\\div/g,'/').replace(/\\(?:lvert|rvert)/g,'|').replace(/\\operatorname\{([a-z]+)\}/gi,'$1')
+ for(let i=0;i<10;i++){
+  let prev=s
+  s=s.replace(/\\frac\s*\{([^{}]*)\}\s*\{([^{}]*)\}/g,'(($1)/($2))').replace(/(?:\\?sqrt|root)\[([^\[\]]+)\]\s*\{([^{}]+)\}/g,'sqrt($1,($2))').replace(/\\sqrt\s*\{([^{}]+)\}/g,'sqrt($1)').replace(/\^\{([^{}]+)\}/g,'^($1)').replace(/log_\{([^{}]+)\}/g,'log_($1)')
+  if(prev===s)break
+ }
+ return s
+}
+const parse=(s,df=false)=>expression5(clean5(notation(s).replace(/\\(cdot|times)/g,'*').replace(/\\(left|right)/g,'').replace(/\\frac\{([^{}]+)\}\{([^{}]+)\}/g,'(($1)/($2))').replace(/\\/g,'').replace(/^(?:a_?n|u_?n|f\(x\))\s*=/i,'').replace(/√\s*ln/g,'sqrt ln')),df), H=(s,df=false)=>parse(s,df).html.replace(/atan/g,'arctg').replace(/tan/g,'tg').replace(/cosh/g,'ch').replace(/sinh/g,'sh'),
  F=frac, A=Math.abs, near=(x,y)=>A(x-y)<1e-10, stop=()=>fail('Не удалось обосновать сходимость этой формы. Проверьте скобки и выберите близкий пример.'), 
  M=s=>'<div class="math">'+s+'</div>', T=s=>'<div class="note">'+s+'</div>', step=s=>'<h3>'+s+'</h3>',ans=s=>'<div class="answer">'+s+'</div>',
  sum=(s,n=1)=>'<span class="sigma"><small>∞</small>∑<small>n='+n+'</small></span> '+s,
@@ -236,7 +257,15 @@ function growth(t,notes){
  notes.push(M(F('('+(k===1?'':k)+'n'+plus(k+h)+')'+(j===2?'!!':'!'),t.html)+' = '+(m<=6?Array.from({length:m},(_,i)=>'('+(k===1?'':num(k))+'n'+plus(h+j*(i+1))+')').join(''):'∏ₖ₌₁…'+m+' ('+k+'n'+plus(h)+'+'+j+'k)')+' ∼ '+pow('('+(k===1?'':k)+'n)',m)))
  return g(Math.sqrt(2*PI*m)*k**s,s+.5,0,k**m,m)
  }
- if(o==='ln'&&a.op==='/'){
+ if(o==='lg'||o==='lb'||o==='log'&&b){
+ let base=o==='lg'?10:o==='lb'?2:val(a)
+ if(o==='log'&&seq(a)||!(base>0)||base===1)stop()
+ let arg=b||a
+ notes.push(M(t.html+' = '+F('ln('+arg.html+')','ln '+num(base))))
+ return mix(g(1/Math.log(base)),growth(func5('ln',[arg]),notes))
+ }
+ if(o==='exp'&&!b){let [k,h]=linear(a);return g(Math.exp(h),0,0,Math.exp(k))}
+ if((o==='ln'||o==='log')&&a.op==='/'){
  try{let [u,v]=linear(a.left),[w,z]=linear(a.right);if(u&&u===w){notes.push(M('ln(1+t) ∼ t, &nbsp;t → 0'));return g((v-z)/u,-1)}}catch{}
  }
  let u=growth(a,notes)
@@ -252,8 +281,13 @@ function growth(t,notes){
  if(u.q===1&&u.p>0&&!u.d)return g(u.p,0,1)
  if(u.q>1&&!u.d)return g(Math.log(u.q),1)
  }
- if(o==='exp'){let [k,h]=linear(a);return g(Math.exp(h),0,0,Math.exp(k))}
- if(['sin','tan','atan','sinh'].includes(o)&&cmp(u)<0){notes.push(M(o.replace('atan','arctg').replace('tan','tg')+' t ∼ t, &nbsp;t → 0'));return u}
+ 
+ if(['cot','csc','coth','csch'].includes(o)&&cmp(u)<0){notes.push(M(o+' t ∼ 1/t, &nbsp;t → 0'));return mix(g(),u,-1)}
+ if(['acos','acot'].includes(o)&&cmp(u)<0)return g(PI/2)
+ if(['cosh','sec','sech'].includes(o)&&cmp(u)<0)return g()
+ if(['sin','tan','atan','asin','sinh','tanh','asinh','atanh'].includes(o)&&cmp(u)<0){notes.push(M(o.replace('atan','arctg').replace('tan','tg')+' t ∼ t, &nbsp;t → 0'));return u}
+ if(o==='tanh'&&cmp(u)>0)return g(Math.sign(u.c))
+ if(o==='acot'&&cmp(u)>0&&u.c>0)return mix(g(),u,-1)
  if(o==='atan'&&cmp(u)>0)return g(Math.sign(u.c)*PI/2)
  if(o==='cos'&&cmp(u)<0)return g()
  if(['sinh','cosh'].includes(o)){let [k,h]=linear(a);if(k>0)return g(.5*Math.exp(h),0,0,Math.exp(k))}
@@ -519,6 +553,31 @@ function taylor(t,c){
  const entire=(formula,prep='')=>s+step('Стандартное разложение')+prep+M('f(x) = '+formula)+ans('R = ∞, x ∈ ℝ'),
  exp=M('eᵗ = '+sum(F('tⁿ','n!'),0)),sin=M('sin t = '+sum(F('(−1)ⁿ t<sup>2n+1</sup>','(2n+1)!'),0)),cos=M('cos t = '+sum(F('(−1)ⁿ t<sup>2n</sup>','(2n)!'),0)),
  eq=f=>t.html===parse(f).html
+ if(o==='lg'||o==='lb'||o==='log'&&b){
+  const base=o==='lg'?10:o==='lb'?2:val(a),arg=b||a
+  if(o==='log'&&X(a)||!isFinite(base)||!(base>0)||base===1)fail('Укажите постоянное положительное основание, отличное от 1.')
+  const scaled=func5('ln',[arg])
+  return s+M('f(x) = '+F('g(x)','ln '+num(base))+', &nbsp; g(x) = '+scaled.html)+T('Разделим разложение g(x) на ln '+num(base)+'. Область сходимости сохраняется.')+quadratic(scaled,c,true).replaceAll('f(x)','g(x)')
+ }
+ if(o==='log'&&!b)return s+quadratic(t,c,true)
+ if(c===0&&o==='^'&&!b.vars&&val(b)===2&&['cos','sin'].includes(a.op)){
+  let [k,h]=linear(a.left,'x')
+  if(!h&&k){
+   let arg=num(A(2*k))+'x',sign=a.op==='sin'?'−':'+'
+   return entire('½ '+sign+' ½ '+sum(F('(−1)ⁿ '+pow('('+arg+')','2n'),'(2n)!'),0),M('f(x) = ½ '+sign+' ½ cos('+arg+')')+cos)
+  }
+ }
+ if(!c&&o==='*'&&((a.op==='sin'&&b.op==='cos')||(b.op==='sin'&&a.op==='cos'))&&a.left.html===b.left.html){
+  let [k,h]=linear(a.left,'x')
+  if(!h&&k)return entire('½ '+sum(F('(−1)ⁿ '+pow('('+num(2*k)+'x)','2n+1'),'(2n+1)!'),0),M('f(x) = ½ sin('+num(2*k)+'x)')+sin)
+ }
+ if(!c&&['asin','acos'].includes(o)){
+  let [k,h]=linear(a,'x')
+  if(k&&!h){
+   const r=1/A(k)
+   return s+step('Разложение арксинуса')+M('arcsin t = '+sum(F('(2n)! '+pow('t','2n+1'),pow('4','n')+'(n!)²(2n+1)'),0))+M('|t| ≤ 1, &nbsp;t = '+num(k)+'x')+M('f(x) = '+(o==='acos'?'π/2 − ':'')+sum(F('(2n)! '+pow('('+num(k)+'x)','2n+1'),pow('4','n')+'(n!)²(2n+1)'),0))+T('На обоих концах ряд сходится абсолютно.')+interval(num(-r),num(r),true,true)
+  }
+ }
  if(o==='ln'||o==='/'&&!X(a)&&X(b))return s+quadratic(t,c,o==='ln')
  if(eq('cos(x)^2')&&[0,PI].includes(c))return entire('½ + ½ '+sum(F('(−1)ⁿ '+pow('(2t)','2n'),'(2n)!'),0),M('t = '+shift(c)+', &nbsp; cos² x = (1 + cos 2t)/2')+cos)
  if(c!==0){
@@ -529,11 +588,11 @@ function taylor(t,c){
  fail('Для этого центра поддержаны дроби, логарифмы и линейные аргументы sin, cos, exp.')
  }
  if(eq('x^2*ln(1-2x)'))return s+step('Стандартное разложение')+M('ln(1+t) = '+sum(F(pow('(−1)','n+1')+'tⁿ','n')))+M('−1 < t ≤ 1, &nbsp; t = −2x')+M('ln(1−2x) = −'+sum(F('2ⁿxⁿ','n')))+M('f(x) = −'+sum(F('2ⁿ'+pow('x','n+2'),'n')))+M('−1 < −2x ≤ 1')+interval('−1/2','1/2',true,false)
- if(eq('e^(x^3+1)-e'))return entire('e · '+sum(F(pow('x','3n'),'n!')),exp+M('f(x) = e(e<sup>x³</sup> − 1)'))
+ if(eq('e^(x^3+1)-e')||eq('exp(x^3+1)-e'))return entire('e · '+sum(F(pow('x','3n'),'n!')),exp+M('f(x) = e(e<sup>x³</sup> − 1)'))
  if(eq('x-sin(3x)/3'))return entire(sum(F(pow('(−1)','n+1')+pow('3','2n')+pow('x','2n+1'),'(2n+1)!')),sin+M('sin(3x)/3 = x − 3²x³/3! + …'))
  if(eq('sin(x)+x*cos(x)'))return entire(sum(F('(−1)ⁿ(2n+2)'+pow('x','2n+1'),'(2n+1)!'),0),sin+cos+M(F(1,'(2n+1)!')+' + '+F(1,'(2n)!')+' = '+F('2n+2','(2n+1)!')))
  if(eq('x*(1-2cos(x)^2)'))return entire('−'+sum(F('(−1)ⁿ'+pow('2','2n')+pow('x','2n+1'),'(2n)!'),0),M('1 − 2cos² x = −cos 2x')+cos)
- if(eq('(e^x-1)^2'))return entire(sum(F('(2ⁿ − 2)xⁿ','n!'),2),M('f(x) = e²ˣ − 2eˣ + 1')+exp+M('1 − 2 + 1 = 0, &nbsp; 2 − 2 = 0'))
+ if(eq('(e^x-1)^2')||eq('(exp(x)-1)^2'))return entire(sum(F('(2ⁿ − 2)xⁿ','n!'),2),M('f(x) = e²ˣ − 2eˣ + 1')+exp+M('1 − 2 + 1 = 0, &nbsp; 2 − 2 = 0'))
  if(o==='/'&&b.html==='x'&&a.op==='-'&&a.right.html==='1'&&(a.left.op==='exp'||a.left.left?.html==='e')){
  let [k,h]=linear(a.left.op==='exp'?a.left.left:a.left.right,'x')
  if(!h)return entire(sum(F(pow('('+num(k)+')','n')+pow('x','n−1'),'n!')),exp+T('В точке x = 0 доопределим функцию по пределу, f(0) = '+num(k)+'.')+M('e<sup>'+num(k)+'x</sup> − 1 = '+sum(F(pow('('+num(k)+'x)','n'),'n!'))))
@@ -542,10 +601,14 @@ function taylor(t,c){
  if(o==='*'){let v=a;if(['sin','cos','ln','atan','exp'].includes(a.op)){v=b;t=a}else t=b
  poly(v);mult='('+v.html+') · ';o=t.op;a=t.left;b=t.right}
  if(o==='^'&&a.html==='e'){a=b;o='exp'}
+ if(['sinh','cosh'].includes(o)){
+ let [k,h]=linear(a,'x'),m=o==='sinh'?'2n+1':'2n'
+ if(!h&&k)return entire(mult+sum(F(pow('('+num(k)+'x)',m),'('+m+')!'),0),M((o==='sinh'?'sh t = (eᵗ − e⁻ᵗ)/2':'ch t = (eᵗ + e⁻ᵗ)/2'))+exp+M('t = '+num(k)+'x'))
+ }
  if(['ln','atan','sin','cos','exp'].includes(o)){
  let [h,...ar]=poly(a),k=ar.pop(),d=ar.length+1
  if(ar.some(Boolean)||!k||h!==(o==='ln'?1:0))stop()
- let y='('+num(k)+pow('x',d)+')',R=A(k)**(-1/d)
+ let y='('+(k===1?'':k===-1?'−':num(k))+pow('x',d)+')',R=A(k)**(-1/d)
  if(o==='ln'||o==='atan'){
  let log=o==='ln',formula=log?F(pow('(−1)','n+1')+pow(y,'n'),'n'):F('(−1)ⁿ'+pow(y,'2n+1'),'2n+1')
  s+=step('Стандартное разложение')+M((log?'ln(1+t) = ':'arctg t = ')+sum(formula.replace(y,'t'),log?1:0))+M('t = '+y)+M('f(x) = '+mult+sum(formula,log?1:0))+M((log?'−1 < ':'−1 ≤ ')+y+' ≤ 1')
@@ -567,29 +630,54 @@ function defaults(i,k){
 }
 function dialog(title,html){$('mt').textContent=title;$('content').innerHTML=html;if(!D.open)D.showModal();D.scrollTop=0}
 $('close').onclick=()=>D.close()
-$('help').onclick=()=>dialog('Как вводить ряды','<p>Выберите номер и введите общий член без знака суммы. В каждом задании сохраняется свой ввод до перезагрузки страницы.</p><p><b>2а, 2б</b> · Числовые ряды<br><b>3а, 3б</b> · Знакочередующиеся<br><b>4</b> · Область сходимости<br><b>5а, 5б</b> · Разложение функции</p><p>В pi/3n знаменатель равен 3n. Для умножения после дроби пишите (pi/3)*n. Сумму в знаменателе заключайте в скобки, например 1/(3n+1). Степень — (-1)^(n+1).</p><p>√n — sqrt(n)<br>∛n — sqrt3(n)<br>∜n — sqrt4(n)<br>ⁿ√3 — sqrtn(3)<br>Корень степени 2n из 3 — sqrt(2n,3).</p><p>В (3^n*n)! факториал берётся от всего произведения. В 3^n*n! он относится только к n.</p><p>Допустимы 2n, n!, (2n)!!, ln, arctg, sh, ch, π. Для длинной формулы прокрутите строку вбок.</p>')
-function remember(){cache[j]=[E.value,P.value];$('tabs').children[j-1].classList.toggle('done',!!E.value.trim());$('all').hidden=Object.values(cache).filter(x=>x[0].trim()).length<2}
-function given(k,f,p){
- if(!k)return ''
- let v=H(f);return k<6?sum(v,p):'f(x) = '+v+', &nbsp; x₀ = '+p
+$('help').onclick=()=>{
+ dialog('Как вводить формулы','<p>Для № 2–4 введите общий член без знака суммы. В № 5 укажите функцию и центр x₀. Можно писать без знака умножения.</p><h3>Два способа прочитать запись</h3><p>Если формулы различаются, нажмите на нужную под полем ввода. В режиме «РК3» запись <code>1/2n</code> означает 1/(2n). В режиме «MathDF» она означает (1/2)·n. Скобки дают одинаковый результат в обоих режимах.</p><h3>Примеры ввода</h3><div id="syntax"></div><p>Для синуса дроби заключайте её в скобки, например <code>sin(1/n)</code>. Показатель из нескольких множителей тоже лучше заключить в скобки, например <code>(x+1)^(2n)</code>.</p><p>У функций есть синонимы. Например, <code>asin</code>, <code>arsin</code>, <code>arcsin</code> и <code>sin^-1</code> обозначают арксинус. Для обратной величины используйте <code>1/sin(x)</code>.</p><p>Переменные решателя — n и x. Предпросмотр показывает запись до расчёта. Для некоторых формул пока нет метода решения.</p>')
+ for(const f of ['2sinx','xcos3x','sinxcosx','sin^2(pi/(3n))','(-1)^(n+1)/n','ln^2(n+2)','log3(n)','log(2,n)','sqrt(n)','sqrt3(n)','sqrt(n,3)','sqrt(2n,3)','|x-1|','n**2','exp(-2n)','arctg(1/n)','3^n*n!/(2n)!','(3^n*n)!/(2n)!','(x+2)^(2n)']){
+ $('syntax').insertAdjacentHTML('beforeend','<div class="row"><code>'+f+'</code>'+M(H(f,true))+'</div>')
+ }
 }
-function param(k,p){if(!p.trim())fail('Заполните '+(k>5?'центр x₀.':'нижний предел.'));let t=parse(p),v=val(t);if(t.vars||!isFinite(v)||k<6&&(!Number.isInteger(v)||v<0))fail('Проверьте '+(k>5?'центр x₀.':'нижний предел.'));return v}
+let mode=false
+function remember(){cache[j]=[E.value,P.value,mode];$('tabs').children[j-1].classList.toggle('done',!!E.value.trim());$('all').hidden=Object.values(cache).filter(x=>x[0].trim()).length<2}
+function given(k,f,p,df=false){
+ if(!k)return ''
+ let v=H(f,df);return k<6?sum(v,p):'f(x) = '+v+', &nbsp; x₀ = '+p
+}
+function param(k,p,df=false){if(!p.trim())fail('Заполните '+(k>5?'центр x₀.':'нижний предел.'));let t=parse(p,df),v=val(t);if(t.vars||!isFinite(v)||k<6&&(!Number.isInteger(v)||v<0))fail('Проверьте '+(k>5?'центр x₀.':'нижний предел.'));return v}
 function preview(){
- let el=$('preview');if(!E.value.trim()){el.textContent='';return}
- try{el.innerHTML=given(j,E.value,num(param(j,P.value)))}catch{el.textContent=E.value||'…'}
+ const el=$('preview'),m=$('modes')
+ el.classList.remove('problem');el.textContent='';m.hidden=true;m.textContent=''
+ if(!E.value.trim())return
+ try{
+  const variants=[false,true].map(df=>{
+   try{return [H(E.value,df),num(param(j,P.value,df))]}catch(e){return null}
+  })
+  let idx=Number(mode)
+  if(!variants[idx]&&variants[1-idx]){mode=!mode;idx=1-idx}
+  if(!variants[idx]){parse(E.value,mode);param(j,P.value,mode);return}
+  if(variants.every(Boolean)&&(variants[0][0]!==variants[1][0]||variants[0][1]!==variants[1][1])){
+   m.innerHTML='<span class="label">Выберите запись</span>'
+   variants.forEach(([expr,lim],i)=>{
+    const b=btn((i?'MathDF':'РК3')+M(expr)+(variants[0][1]!==variants[1][1]?M('x₀ = '+lim):''),()=>{mode=!!i;preview();remember();run(false,false)})
+    b.setAttribute('aria-pressed',String(i===idx))
+    if(i===idx)b.className='chosen'
+    m.append(b)
+   })
+   m.hidden=false
+  }else el.innerHTML=given(j,E.value,variants[idx][1],mode)
+ }catch(e){el.textContent=e.message;el.classList.add('problem')}
 }
 function change(){
- remember();preview();all=false;if(!E.value.trim()){empty();return}
+ preview();remember();all=false;if(!E.value.trim()){empty();return}
  O.innerHTML=T('Нажмите «Решить задачу», чтобы получить решение для нового условия.')
  $('title').textContent='Задание '+names[j]
 }
 function result(k,values){
- let [f,p]=values
+ let [f,p,df=false]=values
  
  if(!f.trim())fail('Введите '+(k>5?'функцию f(x).':'общий член ряда.'))
- let v=param(k,p),t=parse(f)
+ let v=param(k,p,df),t=parse(f,df)
  if(k<6)for(let n=v;n<=Math.min(v+5,10);n++)if(!Number.isFinite(t.fun(.321,n))&&!t.html.includes('!!')&&!t.html.includes('!')&&n<=3)fail('При n = '+n+' член ряда не определён. Проверьте нижний предел.')
- return '<div class="given">'+M(given(k,f,num(v)))+'</div>'+(k<5?numeric(t):k===5?power(t):taylor(t,v))
+ return '<div class="given">'+M(given(k,f,num(v),df))+'</div>'+(k<5?numeric(t):k===5?power(t):taylor(t,v))
 }
 function samples(parent,limit=100){
  let seen=new Set(),cols=j<3?[1,2]:j<5?[3,4]:j===5?[5]:[6,7,8,9,10,11,12,13,14]
@@ -620,7 +708,7 @@ function run(full=false,jump=true){
  O.innerHTML=html
  if(!full&&j<5&&E.value.includes('!')){
   try{
-   const t=parse(E.value),a=t.left?.left
+   const t=parse(E.value,mode),a=t.left?.left
    if(t.op==='/'&&t.left.op==='fact'&&a.op==='*'&&t.right.op==='fact'){
     const f=[a.left,a.right].find(x=>x.op==='^'&&!x.left.vars&&x.right.html==='n')
     if(f&&(a.left===f?a.right:a.left).html==='n'&&Number.isSafeInteger(val(f.left))&&val(f.left)>1){
@@ -640,7 +728,7 @@ function run(full=false,jump=true){
 }
 function select(k){
  j=k;all=false
- let [f,p]=cache[j]||['',j>5?'0':'1']
+ mode=cache[j]?.[2]===true;let [f,p]=cache[j]||['',j>5?'0':'1']
  $('tabs').innerHTML=''
  for(let n=1;n<=7;n++){
  let b=btn(names[n],()=>select(n))
@@ -675,8 +763,8 @@ try{
  if(old){let prev=full;k=Math.min(7,Math.max(1,prev));full=rows;rows=full?old:{[k]:old[0]}}
  if(!Number.isInteger(k)||k<1||k>7)throw Error()
  for(let n=1;n<=7;n++)if(Array.isArray(rows[n])){
- let [f,p]=rows[n]
- if(typeof f==='string'&&typeof p==='string')cache[n]=[f.replace(/root\((\d+),/g,'sqrt$1(').replace(/root\(n,/g,'sqrtn(').replace(/root\(/g,'sqrt(').replace(/cbrt\(/g,'sqrt3('),p]
+ let [f,p,df]=rows[n]
+ if(typeof f==='string'&&typeof p==='string')cache[n]=[f.replace(/root\((\d+),/g,'sqrt$1(').replace(/root\(n,/g,'sqrtn(').replace(/root\(/g,'sqrt(').replace(/cbrt\(/g,'sqrt3('),p,df===true]
  }
  select(k);if(full||E.value.trim())run(full,true)
 }catch{select(1)}
