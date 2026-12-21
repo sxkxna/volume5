@@ -272,7 +272,7 @@ function special(t){
 }
 function numeric(t){
  if(X(t))fail('Для ряда с x выберите задание 4.')
- if(!seq(t)&&val(t)===0)return M('uₙ = 0')+verdict(true,true);let z=special(t)||elevated(t);if(!z){try{z=bounded(t)}catch{}}if(z)return z
+ if(!seq(t)&&val(t)===0)return M('uₙ = 0')+verdict(true,true);let z=special(t)||factorialQuotient(t)||elevated(t);if(!z){try{z=bounded(t)}catch{}}if(z)return z
  let notes=[],u=growth(t,notes),ok=conv(u),alt=u.alt
  let s=alt?step('1. Абсолютная сходимость')+M('|uₙ| = '+t.html.replace(/\(−1\)<sup>n( \+ 1)?<\/sup>·?/g,'1 · ').replace(/1 · <\/span>/g,'1</span>').replace(/1 · (?=\D)/g,'')):''
  s+=notes.join('')
@@ -334,6 +334,38 @@ function elevated(t){
  }else line=M('ln |uₙ| ∼ '+num(k)+' · '+pow('n',num(d)))
  if(d<=0||k>0)return step('Необходимое условие')+line+M('|uₙ| → '+(d<0?'1':d===0?pow('e',num(k)):'∞')+' ≠ 0')+verdict(false)
  return step('Сравнение с 1/n²')+line+M('ln(n² |uₙ|) = 2 ln n + ln |uₙ| → −∞')+M('n² |uₙ| → 0')+verdict(true,true)
+}
+// For integer factorial arguments, compare A(n) and B(n) before evaluating either factorial.
+function factorialQuotient(t){
+ if(t.op!=='/'||t.left.op!=='fact'||t.right.op!=='fact')return
+ const a=t.left.left,b=t.right.left
+ function natural(x){
+  if(!x.vars)return Number.isSafeInteger(val(x))&&val(x)>=0
+  if(!x.op)return x.vars==='n'
+  return ['+','*','^'].includes(x.op)&&natural(x.left)&&natural(x.right)
+ }
+ if(!natural(a)||!natural(b))return
+ const u=growth(a,[]),v=growth(b,[]),order=cmp(u,v)
+ if(!order&&u.c===v.c)return
+ if(cmp(u,g(1,1))<=0&&cmp(v,g(1,1))<=0)return
+ let larger=order?order>0:u.c>v.c
+ let s=step(larger?'Необходимое условие сходимости':'Признак сравнения')
+ const prod=a.op==='*'&&[a.left,a.right].find(x=>x.op==='^'&&!x.left.vars&&x.right.html==='n')
+ const single=prod&&(prod===a.left?a.right:a.left).html==='n'
+ let k
+ try{let [m,h]=linear(b);if(!h&&m>0)k=m}catch{}
+ if(single&&k&&val(prod.left)>1&&larger){
+  let base=val(prod.left),start=1
+  while(base**start<=k)start++
+  s+=M(prod.html+' > '+k+' при n ≥ '+start+' ⇒ '+a.html+' > '+b.html)
+  s+=M('aₙ = ('+b.html+' + 1) · … · ('+a.html+') ≥ '+b.html+' + 1')
+ }else{
+  s+=M('Aₙ = '+a.html+', &nbsp; Bₙ = '+b.html)
+  s+=M('lim '+F('Aₙ','Bₙ')+' = '+(order?(larger?'∞':'0'):num(u.c/v.c))+(larger?' > 1':' < 1'))
+  if(larger)s+=M('Aₙ > Bₙ ⇒ aₙ = '+F('Aₙ!','Bₙ!')+' ≥ Aₙ при n ≥ N')
+  else s+=T('Bₙ растёт быстрее n, а предел Aₙ/Bₙ меньше единицы. Поэтому с некоторого номера Bₙ ≥ Aₙ + 2 и Bₙ ≥ n + 1.')+M('0 ≤ aₙ ≤ '+F(1,'Bₙ(Bₙ − 1)')+' ≤ '+F(1,'n²'))+T('Ряд ∑ 1/n² сходится.')
+ }
+ return s+(larger?M('lim aₙ = +∞ ≠ 0'):'')+verdict(!larger)
 }
 function power(t){
  let base,k,c,notes=[]
@@ -495,7 +527,7 @@ function defaults(i,k){
 }
 function dialog(title,html){$('mt').textContent=title;$('content').innerHTML=html;if(!D.open)D.showModal();D.scrollTop=0}
 $('close').onclick=()=>D.close()
-$('help').onclick=()=>dialog('Как вводить ряды','<p>Выберите номер и введите общий член без знака суммы. В каждом задании сохраняется свой ввод до перезагрузки страницы.</p><p><b>2а, 2б</b> · Числовые ряды<br><b>3а, 3б</b> · Знакочередующиеся<br><b>4</b> · Область сходимости<br><b>5а, 5б</b> · Разложение функции</p><p>Дробь — (n+1)/(n^2+2). Степень — (-1)^(n+1).</p><p>√n — sqrt(n)<br>∛n — sqrt3(n)<br>∜n — sqrt4(n)<br>ⁿ√3 — sqrtn(3)<br>Корень степени 2n из 3 — sqrt(2n,3).</p><p>Допустимы 2n, n!, (2n)!!, ln, arctg, sh, ch, π. Для длинной формулы прокрутите строку вбок.</p>')
+$('help').onclick=()=>dialog('Как вводить ряды','<p>Выберите номер и введите общий член без знака суммы. В каждом задании сохраняется свой ввод до перезагрузки страницы.</p><p><b>2а, 2б</b> · Числовые ряды<br><b>3а, 3б</b> · Знакочередующиеся<br><b>4</b> · Область сходимости<br><b>5а, 5б</b> · Разложение функции</p><p>Дробь — (n+1)/(n^2+2). Степень — (-1)^(n+1).</p><p>√n — sqrt(n)<br>∛n — sqrt3(n)<br>∜n — sqrt4(n)<br>ⁿ√3 — sqrtn(3)<br>Корень степени 2n из 3 — sqrt(2n,3).</p><p>В (3^n*n)! факториал берётся от всего произведения. В 3^n*n! он относится только к n.</p><p>Допустимы 2n, n!, (2n)!!, ln, arctg, sh, ch, π. Для длинной формулы прокрутите строку вбок.</p>')
 function remember(){cache[j]=[E.value,P.value];$('tabs').children[j-1].classList.toggle('done',!!E.value.trim());$('all').hidden=Object.values(cache).filter(x=>x[0].trim()).length<2}
 function given(k,f,p){
  if(!k)return ''
@@ -546,6 +578,24 @@ function run(full=false,jump=true){
  html+='</div>'
  }
  O.innerHTML=html
+ if(!full&&j<5&&E.value.includes('!')){
+  try{
+   const t=parse(E.value),a=t.left?.left
+   if(t.op==='/'&&t.left.op==='fact'&&a.op==='*'&&t.right.op==='fact'){
+    const f=[a.left,a.right].find(x=>x.op==='^'&&!x.left.vars&&x.right.html==='n')
+    if(f&&(a.left===f?a.right:a.left).html==='n'&&Number.isSafeInteger(val(f.left))&&val(f.left)>1){
+     let depth=0,raw=clean5(E.value),pos=0
+     for(;pos<raw.length;pos++){let c=raw[pos];if(c==='(')depth++;if(c===')')depth--;if(!depth&&c==='/')break}
+     const alt=val(f.left)+'^n*n!/'+raw.slice(pos+1)
+     if(pos<raw.length&&parse(alt).right.html===t.right.html){
+      O.insertAdjacentHTML('beforeend',T('Сейчас факториал относится ко всему произведению. Если в условии только n!, выберите другую запись.'))
+      const button=btn('Решить '+H(alt),()=>{E.value=alt;preview();run()})
+      button.className='wide';O.append(button)
+     }
+    }
+   }
+  }catch{}
+ }
  if(jump&&innerWidth<=780)$('solution').scrollIntoView()
 }
 function select(k){
