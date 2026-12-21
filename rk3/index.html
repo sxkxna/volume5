@@ -7,7 +7,7 @@
 @media print{header,aside,.head,section>.row{display:none}.work{display:block}section{border:0}.paper{padding:0}.task{page-break-before:always}.task:first-child{page-break-before:auto}.math,.answer{break-inside:avoid}}
 @media(max-width:330px){nav{gap:2px}.brand{letter-spacing:0;font-size:14px}.brand svg{width:18px}nav button{padding:5px}.math{overflow-wrap:normal}.frac{margin:0 .04em}.note{overflow-wrap:anywhere}.head select{font-size:12px}.light{font-size:12px}}.math sup+.frac{margin-left:.22em}.paper .tag{display:block;color:#28665e;margin-bottom:12px}#preview:empty{display:none}#preview{min-height:0}#all{padding:8px}.entry{margin-bottom:6px}#tabs .done{box-shadow:inset 0 -3px #68c2b5}button:disabled{opacity:.5;cursor:default}@media(max-width:500px){}@media(max-width:330px){#all{padding:5px 0}.head{display:none}aside{margin-top:5px}#tabs{margin-bottom:9px}}
 #modes{padding:9px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;background:#f6fafb;border-top:1px solid #e6edef}#modes .label{grid-column:1/-1;color:#405966;font-size:14px;text-align:center}#modes button{display:block;min-width:0;padding:7px 4px;color:#405966}#modes button.chosen{color:#006d61;background:#e6f7f2;border-color:#008476;box-shadow:inset 0 0 0 1px #008476}#modes .math{font-size:18px;font-weight:400;padding:5px 0 2px;white-space:nowrap}#preview.problem{line-height:1.4;color:#984421;font-family:inherit;font-size:14px}#content code{color:#00685b;overflow-wrap:anywhere}#content p{overflow-wrap:anywhere}#content h3{color:#174a47}#content .row{padding:5px;border-bottom:1px solid #e5edef;gap:6px;flex-wrap:wrap}#content .row .math{font-size:18px}@media(max-width:340px){#modes{padding:4px;grid-template-columns:1fr}#modes .label{font-size:12px}#modes button{padding:3px}#modes .math{font-size:16px}#content{font-size:14px}}
-.entry{margin-bottom:16px}.pending .work{display:block}.pending aside{max-width:570px;margin:auto}@media(min-width:781px){main.pending{max-width:570px}}@media(max-width:330px){.entry{margin-bottom:7px}}.limit{display:inline-flex;flex-direction:column;vertical-align:middle;line-height:1;text-align:center}.limit small{font-size:.54em;white-space:nowrap}.math sup .limit small{font-size:.74em}</style></head><body>
+.entry{margin-bottom:16px}.pending .work{display:block}.pending aside{max-width:570px;margin:auto}@media(min-width:781px){main.pending{max-width:570px}}@media(max-width:330px){.entry{margin-bottom:7px}}.limit{display:inline-flex;flex-direction:column;vertical-align:middle;line-height:1;text-align:center}.limit small{font-size:.54em;white-space:nowrap}.math sup .limit small{font-size:.74em}.series-type{display:block;color:#174a47;font-size:1em;line-height:1.35;margin-bottom:5px}</style></head><body>
 <header><nav><div class="brand"><svg viewBox="0 0 36 36" fill="#008476"><path d="M1 22l17 9 17-9v5l-17 9-17-9z"/><path opacity=".74" d="M1 14l17 9 17-9v5l-17 9-17-9z"/><path d="M1 10L18 1l17 9-17 9z"/></svg>Ряды</div><button id="help" aria-label="Справка" data-i="help"><span>Справка</span></button><button id="share" aria-label="Ссылка на решение" data-i="link"><span>Поделиться</span></button></nav></header>
 <main class="pending"><div class="head"><h1>Числовые и степенные ряды</h1><span>РК 3</span></div>
 <div class="work"><aside><div class="row"><h2>Задание</h2><button class="light" id="reset" data-i="clear">Очистить</button></div><div id="tabs"></div>
@@ -707,6 +707,97 @@ function realFactors(c,a,b,D,N,disc,log){
  if(!same)s+=T('Пересечение интервалов')
  return s+interval(num(c-r),num(c+r),left,right)
 }
+// Bound the expression separately for even and odd n. Zero bounds may
+// be limiting values, so use weak inequalities in the labels.
+function seriesBounds(t,start,odd){
+ const inf=Infinity,any=[-inf,inf]
+ if(!t.vars)return [val(t),val(t)]
+ if(!t.op)return [start,inf]
+ const {op,left:a,right:b}=t
+ if(['fact','double','cosh'].includes(op))return [1,inf]
+ if(op==='abs'||op==='exp')return [0,inf]
+ let [l,h]=seriesBounds(a,start,odd),[r,s]=b?seriesBounds(b,start,odd):any
+ function mul(x,y){return !x||!y?0:x*y}
+ if(op==='+')return [l+r,h+s]
+ if(op==='-')return [l-s,h-r]
+ if(op==='*'||op==='/'){
+  if(op==='/'){
+   // (an+b)/(cn²+d) ≤ (a+b/N)/(cN) for n ≥ N > 0.
+   if(start>0&&b.op==='+'&&!b.right.vars&&val(b.right)>=0){
+    let z=b.left,m=1
+    if(z.op==='*'&&!z.left.vars){m=val(z.left);z=z.right}
+    if(m>0&&z.op==='^'&&z.left.html==='n'&&z.right.html==='2'){
+     try{let [a1,a0]=linear(a);if(a1>=0&&a0>=0)return [0,(a1+a0/start)/(m*start)]}catch{}
+    }
+   }
+   if(r<0&&s>0||r===0&&s===0)return any
+   ;[r,s]=[s===0?-inf:1/s,1/r]
+  }
+  let v=[mul(l,r),mul(l,s),mul(h,r),mul(h,s)]
+  return [Math.min(...v),Math.max(...v)]
+ }
+ if(op==='^'){
+  if(!b.vars&&Number.isInteger(r)&&r>0){
+   if(r%2)return [l**r,h**r]
+   return [l<=0&&h>=0?0:Math.min(l**r,h**r),Math.max(l**r,h**r)]
+  }
+  if(l>=0)return [0,inf]
+  try{
+   let [k,c]=linear(b)
+   if(Number.isSafeInteger(k)&&Number.isSafeInteger(c)){
+    let neg=(k*odd+c)%2!==0
+    if(l===-1&&h===-1)return neg?[-1,-1]:[1,1]
+    if(!neg)return [0,inf]
+    if(h<=0)return [-inf,0]
+   }
+  }catch{}
+ }
+ if(op==='root'&&l>=0&&r>0)return r===s?[l**(1/r),h**(1/r)]:[Math.min(1,l),Math.max(1,h)]
+ if((op==='ln'||op==='log'&&!b||op==='lg'||op==='lb')&&l>=0)return [Math.log(l),Math.log(h)].map(x=>x/(op==='lg'?Math.LN10:op==='lb'?Math.LN2:1))
+ if(op==='atan'||op==='sinh'||op==='tanh')return [ops5[op](l),ops5[op](h)]
+ if(op==='cos')return [-1,1]
+ if(op==='sin'||op==='tan'){
+  let bound=op==='sin'?PI:PI/2
+  if(l>=0&&h<=bound)return [0,op==='sin'?1:inf]
+  if(h<=0&&l>=-bound)return [op==='sin'?-1:-inf,0]
+  if(op==='sin')return [-1,1]
+ }
+ return any
+}
+function seriesType(k,t,v){
+ if(k<5&&!Number.isSafeInteger(v+16))return 'Числовой ряд'
+ if(k===5)return 'Степенной ряд'
+ if(k>5)return v===0?'Ряд Маклорена':'Ряд Тейлора при x₀ = '+num(v)
+ function sign(odd){
+  let start=v+(v%2===odd?0:1)
+  // Check a short prefix exactly before bounding the entire tail.
+  for(let i=0;i<4;i++){
+   let [lo,hi]=seriesBounds(t,start,odd)
+   if(lo>=0||hi<=0){
+    let pos=lo>=0,neg=hi<=0
+    for(let n=start-2;n>=v;n-=2){
+     const x=t.fun(0,n)
+     pos=pos&&x>=0;neg=neg&&x<=0
+    }
+    return pos&&neg?0:pos?1:neg?-1:null
+   }
+   start+=2
+  }
+  return null
+ }
+ let even=sign(0),odd=sign(1)
+ if(even===0&&odd===0)return 'Нулевой ряд'
+ if(even!==null&&odd!==null){
+  if(even*odd<0)return 'Знакочередующийся ряд'
+  return even<0||odd<0?'Знакопостоянный ряд (aₙ ≤ 0)':'Знакоположительный ряд (aₙ ≥ 0)'
+ }
+ let pos=false,neg=false,prev=0,same=false
+ for(let n=v;n<v+12;n++){
+  let x=t.fun(0,n)
+  pos=pos||x>0;neg=neg||x<0;same=same||prev*x>0;prev=x
+ }
+ return pos&&neg&&same?'Знакопеременный ряд':'Числовой ряд'
+}
 const $=id=>document.getElementById(id), E=$('expr'),P=$('param'),O=$('out'),D=$('modal')
 let paths={book:'M12 6Q6 3 2 5V20Q6 18 12 21Q18 18 22 20V5Q18 3 12 6V21',help:'M22 12a10 10 0 1 1-20 0a10 10 0 1 1 20 0M9 9a3 3 0 1 1 4 3q-1 .5-1 2M12 17v.2',link:'M9 15l6-6M10 7l2-2a5 5 0 0 1 7 7l-2 2M14 17l-2 2a5 5 0 0 1-7-7l2-2',clear:'M4 10a8 8 0 1 1 1 7M4 4v6h6',edit:'M4 20l5-1L21 7l-4-4L5 15zM14 6l4 4',calc:'M5 2h14v20H5zM8 6h8v3H8zM9 13h.5M14 13h.5M9 17h.5M14 17h.5'}
 document.querySelectorAll('[data-i]').forEach(b=>b.insertAdjacentHTML('afterbegin','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[b.dataset.i]+'"/></svg>'))
@@ -760,7 +851,7 @@ function result(k,values){
  if(!f.trim())fail('Введите '+(k>5?'функцию f(x).':'общий член ряда.'))
  let v=param(k,p,df),t=parse(f,df)
  if(k<6)for(let n=v;n<=Math.min(v+5,10);n++)if(!Number.isFinite(t.fun(.321,n))&&!t.html.includes('!!')&&!t.html.includes('!')&&n<=3)fail('При n = '+n+' член ряда не определён. Проверьте нижний предел.')
- return '<div class="given">'+M(given(k,f,num(v),df))+'</div>'+(k<5?numeric(t,v):k===5?power(t):taylor(t,v))
+ return '<div class="given"><strong class="series-type">'+seriesType(k,t,v)+'</strong>'+M(given(k,f,num(v),df))+'</div>'+(k<5?numeric(t,v):k===5?power(t):taylor(t,v))
 }
 function displayResult(visible){
  $('solution').hidden=!visible
