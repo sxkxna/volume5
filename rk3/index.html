@@ -61,7 +61,13 @@ function binary5(op,a,b){
  if(op==='+'||op==='-'){p=1;h=a.html+(op==='+'?' + ':' − ')+par5(b,op==='+'?1:2);fn=op==='+'?(x,y)=>x+y:(x,y)=>x-y}
  if(op==='*'){p=2;h=par5(a,2)+(/^\d|^−/.test(b.html)||a.html.endsWith('π')?'·':'')+par5(b,2);fn=(x,y)=>x*y}
  if(op==='/'){p=9;h=frac(a.html,b.html);fn=(x,y)=>x/y}
- if(op==='^'){p=4;h=par5(a,5)+'<sup>'+b.html+'</sup>';fn=realPower}
+ if(op==='^'){
+  p=4
+  const raised='<sup>'+b.html+'</sup>'
+  h=['sin','cos','tan','atan','sinh','cosh','ln'].includes(a.op)&&!b.vars&&Number.isInteger(b.fun())&&b.fun()>1
+    ?a.op+raised+'('+a.left.html+')':par5(a,5)+raised
+  fn=realPower
+ }
  return Object.assign(node5(h,(x,y,z)=>fn(a.fun(x,y,z),b.fun(x,y,z)),a.vars+b.vars,p),{op,left:a,right:b})
 }
 function func5(name,args){
@@ -137,7 +143,14 @@ function expression5(s){
  let a=unary()
  while(peek()&&!'),+-'.includes(peek())){
  let op=eat('/')?'/':(eat('*'),'*')
- a=binary5(op,a,unary())
+ // Juxtaposed factors form one denominator in pi/3n and 1/n ln(n).
+ // Explicit parentheses or * mark the end of the denominator.
+ const grouped=peek()==='('
+ let b=unary()
+ if(op==='/'&&!grouped){
+  while(peek()&&!'),+-*/'.includes(peek()))b=binary5('*',b,unary())
+ }
+ a=binary5(op,a,b)
  }
  return a
  }
@@ -162,7 +175,7 @@ const parse=s=>expression5(clean5(s.replace(/\\(cdot|times)/g,'*').replace(/\\(l
  F=frac, A=Math.abs, near=(x,y)=>A(x-y)<1e-10, stop=()=>fail('Не удалось обосновать сходимость этой формы. Проверьте скобки и выберите близкий пример.'), 
  M=s=>'<div class="math">'+s+'</div>', T=s=>'<div class="note">'+s+'</div>', step=s=>'<h3>'+s+'</h3>',ans=s=>'<div class="answer">'+s+'</div>',
  sum=(s,n=1)=>'<span class="sigma"><small>∞</small>∑<small>n='+n+'</small></span> '+s,
- num=v=>{if(!isFinite(v))return v<0?'−∞':'∞';if(near(v,Math.exp(-.5)))return '1/√e';if(near(v,Math.log(3)))return 'ln 3';if(near(v,Math.log(3)/2))return '(ln 3)/2';if(v<0)return '−'+num(-v);for(let i=1;i<=200;i++)if(near(v*i,Math.round(v*i)))return Math.round(v*i)+(i>1?'/'+i:'');for(let [x,y] of [[PI,'π'],[PI**2,'π²'],[Math.E,'e']])for(let i=1;i<=12;i++)if(near(v*i/x,Math.round(v*i/x)))return (Math.round(v*i/x)===1?'':Math.round(v*i/x))+y+(i>1?'/'+i:'');if(near(v*v,Math.round(v*v)))return '√'+Math.round(v*v);return Number(v.toPrecision(7))+'…'},
+ num=v=>{if(!isFinite(v))return v<0?'−∞':'∞';if(near(v,Math.exp(-.5)))return '1/√e';if(near(v,Math.log(3)))return 'ln 3';if(near(v,Math.log(3)/2))return '(ln 3)/2';if(v<0)return '−'+num(-v);for(let i=1;i<=200;i++)if(near(v*i,Math.round(v*i)))return Math.round(v*i)+(i>1?'/'+i:'');for(let [x,y] of [[PI,'π'],[PI**2,'π²'],[PI**3,'π³'],[PI**4,'π⁴'],[Math.E,'e']])for(let i=1;i<=256;i++)if(near(v*i/x,Math.round(v*i/x)))return (Math.round(v*i/x)===1?'':Math.round(v*i/x))+y+(i>1?'/'+i:'');if(near(v*v,Math.round(v*v)))return '√'+Math.round(v*v);return Number(v.toPrecision(7))+'…'},
  plus=v=>v?(v>0?' + ':' − ')+num(A(v)):'',pow=(x,n)=>String(n)==='1'?x:x+'<sup>'+n+'</sup>',shift=c=>'x'+plus(-c),seq=x=>x.vars.includes('n'),X=x=>x.vars.includes('x'), val=x=>x.fun(0,0)
 function axis(l,r,a,b){return '<div class="axis"><div><i class="'+(a?'full':'')+'"></i><i class="'+(b?'full':'')+'"></i></div><footer><span>'+l+'</span><span>'+r+'</span></footer></div>'}
 function interval(l,r,a,b,extra=''){return axis(l,r,a,b)+ans('x ∈ '+(a?'[':'(')+l+'; '+r+(b?']':')')+extra)}
@@ -272,7 +285,7 @@ function special(t){
 }
 function numeric(t){
  if(X(t))fail('Для ряда с x выберите задание 4.')
- if(!seq(t)&&val(t)===0)return M('uₙ = 0')+verdict(true,true);let z=special(t)||factorialQuotient(t)||elevated(t);if(!z){try{z=bounded(t)}catch{}}if(z)return z
+ if(!seq(t)&&val(t)===0)return M('uₙ = 0')+verdict(true,true);let z=special(t)||periodicSine(t)||factorialQuotient(t)||elevated(t);if(!z){try{z=bounded(t)}catch{}}if(z)return z
  let notes=[],u=growth(t,notes),ok=conv(u),alt=u.alt
  let s=alt?step('1. Абсолютная сходимость')+M('|uₙ| = '+t.html.replace(/\(−1\)<sup>n( \+ 1)?<\/sup>·?/g,'1 · ').replace(/1 · <\/span>/g,'1</span>').replace(/1 · (?=\D)/g,'')):''
  s+=notes.join('')
@@ -285,7 +298,7 @@ function numeric(t){
  }
  if(cmp(u)>=0)return s+step('Необходимое условие')+M('lim |uₙ| = '+(cmp(u)>0?'∞':num(A(u.c)))+' ≠ 0')+verdict(false)
  s+=step('Предельный признак сравнения')
- if(!alt)s+=M('uₙ = '+t.html)
+ if(!alt)s+=M('uₙ = '+t.html)+trigSteps(t)
  s+=M('|uₙ| ∼ '+(near(A(u.c),1)?'':num(A(u.c))+' · ')+model(u))+compare(u)
  if(!ok&&alt){
  s+=step('2. Признак Лейбница')+M('lim |uₙ| = 0')
@@ -366,6 +379,33 @@ function factorialQuotient(t){
   else s+=T('Bₙ растёт быстрее n, а предел Aₙ/Bₙ меньше единицы. Поэтому с некоторого номера Bₙ ≥ Aₙ + 2 и Bₙ ≥ n + 1.')+M('0 ≤ aₙ ≤ '+F(1,'Bₙ(Bₙ − 1)')+' ≤ '+F(1,'n²'))+T('Ряд ∑ 1/n² сходится.')
  }
  return s+(larger?M('lim aₙ = +∞ ≠ 0'):'')+verdict(!larger)
+}
+// Display the small-angle substitution for products such as n sin²(π/(kn)).
+function trigSteps(t){
+ if(t.op!=='*')return ''
+ for(const [w,z] of [[t.left,t.right],[t.right,t.left]]){
+  const f=z.op==='^'?z.left:z
+  if(!['sin','tan','atan'].includes(f.op)||!seq(f.left)||cmp(growth(f.left,[]))>=0)continue
+  if(z!==f&&(seq(z.right)||!Number.isInteger(val(z.right))||val(z.right)<1))continue
+  return M('t = '+f.left.html+' → 0')+M('uₙ ∼ '+par5(w,2)+' · '+pow('('+f.left.html+')',z===f?1:z.right.html))
+ }
+ return ''
+}
+// Explicit multiplication (π/k)*n has a periodic sine, not a small angle.
+function periodicSine(t){
+ if(t.op!=='*')return
+ for(const [w,z] of [[t.left,t.right],[t.right,t.left]]){
+  if(w.html!=='n'||z.op!=='^'||z.left.op!=='sin'||z.right.html!=='2')continue
+  const a=z.left.left
+  if(a.op!=='*')continue
+  for(const [n,b] of [[a.left,a.right],[a.right,a.left]]){
+   if(n.html!=='n'||b.op!=='/'||b.left.html!=='π'||b.right.vars)continue
+   const k=val(b.right)
+   if(!Number.isSafeInteger(k)||k<1)continue
+   if(k===1)return M('sin(πn) = 0 ⇒ uₙ = 0')+verdict(true)
+   return step('Необходимое условие сходимости')+M('n = '+k+'m + 1')+M('sin²(πm + π/'+k+') = sin²(π/'+k+') > 0')+M('u<sub>'+k+'m+1</sub> = ('+k+'m+1) sin²(π/'+k+') → ∞')+T('Общий член не стремится к нулю.')+verdict(false)
+  }
+ }
 }
 function power(t){
  let base,k,c,notes=[]
@@ -527,7 +567,7 @@ function defaults(i,k){
 }
 function dialog(title,html){$('mt').textContent=title;$('content').innerHTML=html;if(!D.open)D.showModal();D.scrollTop=0}
 $('close').onclick=()=>D.close()
-$('help').onclick=()=>dialog('Как вводить ряды','<p>Выберите номер и введите общий член без знака суммы. В каждом задании сохраняется свой ввод до перезагрузки страницы.</p><p><b>2а, 2б</b> · Числовые ряды<br><b>3а, 3б</b> · Знакочередующиеся<br><b>4</b> · Область сходимости<br><b>5а, 5б</b> · Разложение функции</p><p>Дробь — (n+1)/(n^2+2). Степень — (-1)^(n+1).</p><p>√n — sqrt(n)<br>∛n — sqrt3(n)<br>∜n — sqrt4(n)<br>ⁿ√3 — sqrtn(3)<br>Корень степени 2n из 3 — sqrt(2n,3).</p><p>В (3^n*n)! факториал берётся от всего произведения. В 3^n*n! он относится только к n.</p><p>Допустимы 2n, n!, (2n)!!, ln, arctg, sh, ch, π. Для длинной формулы прокрутите строку вбок.</p>')
+$('help').onclick=()=>dialog('Как вводить ряды','<p>Выберите номер и введите общий член без знака суммы. В каждом задании сохраняется свой ввод до перезагрузки страницы.</p><p><b>2а, 2б</b> · Числовые ряды<br><b>3а, 3б</b> · Знакочередующиеся<br><b>4</b> · Область сходимости<br><b>5а, 5б</b> · Разложение функции</p><p>В pi/3n знаменатель равен 3n. Для умножения после дроби пишите (pi/3)*n. Сумму в знаменателе заключайте в скобки, например 1/(3n+1). Степень — (-1)^(n+1).</p><p>√n — sqrt(n)<br>∛n — sqrt3(n)<br>∜n — sqrt4(n)<br>ⁿ√3 — sqrtn(3)<br>Корень степени 2n из 3 — sqrt(2n,3).</p><p>В (3^n*n)! факториал берётся от всего произведения. В 3^n*n! он относится только к n.</p><p>Допустимы 2n, n!, (2n)!!, ln, arctg, sh, ch, π. Для длинной формулы прокрутите строку вбок.</p>')
 function remember(){cache[j]=[E.value,P.value];$('tabs').children[j-1].classList.toggle('done',!!E.value.trim());$('all').hidden=Object.values(cache).filter(x=>x[0].trim()).length<2}
 function given(k,f,p){
  if(!k)return ''
