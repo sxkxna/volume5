@@ -1,0 +1,37 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="disabled-adaptations" content="watch"><meta name="theme-color" content="#0a101a"><meta name="robots" content="noindex,nofollow"><title>Памятка · Сопромат</title><link rel="stylesheet" href="../style.css"></head><body id="top">
+<header><div class="shell bar">
+<a class="brand" href="../">
+<svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path fill="#84b7ff" d="M1 14 16 3 31 14Z"/><path fill="#65e2ca" d="M1 18Q16 39 31 18Z"/><path d="M6 17v8m5-8v11m5-11v13m5-13v11m5-11v8" stroke="#0a101a" stroke-width="1.6"/></svg>Сопромат</a><nav>
+<a class="" href="../">Задачи</a>
+<a class="" href="../variants/">Варианты</a>
+<a class="active" href="../guide/">Памятка</a></nav></div>
+</header>
+<main class="shell narrow">
+<a class="crumb" href="../">Все задачи</a><div class="title"><h1>Памятка</h1></div>
+<section id="beam"><h2>Балка</h2><p>Замени равномерную нагрузку силой qL в середине загруженного участка. Возьми моменты относительно опор. Затем верни нагрузку на схему и сделай сечение.</p>
+<h3>При нагрузке вниз</h3>
+<div class="eq">Qᵧ = <wbr>Q₀ − qz</div>
+<div class="eq">Mₓ = <wbr>M₀ + Q₀z − qz²/2</div><p>При нагрузке вверх замени −q на +q. Наклон Mₓ равен Qᵧ. В точке смены знака Qᵧ ищи экстремум Mₓ.</p>
+<a class="studylink" href="../t1/">Задача 1.1</a>
+</section>
+<section id="hinge"><h2>Шарниры</h2><p>Раздели балку по внутренним шарнирам. На двух соседних частях силы взаимодействия равны и противоположны. Начни с части, где две неизвестные вертикальные силы.</p>
+<div class="eq">M(шарнир) = <wbr>0</div><p>Если к одному концу стержня приложена пара, учти её именно на этой части.</p>
+<a class="studylink" href="../t6/">Один шарнир</a>
+<a class="studylink" href="../t7/">Два шарнира</a>
+</section>
+<section id="frame"><h2>Плоская рама</h2><p>Выбери начало координат. Ось z направь вправо, y вверх. Против часовой стрелки момент положителен.</p>
+<div class="eq">ΣF<sub>z</sub> = <wbr>0</div>
+<div class="eq">ΣF<sub>y</sub> = <wbr>0</div>
+<div class="eq">ΣM<sub>O</sub> = <wbr>0</div>
+<div class="eq">M<sub>O</sub>(F) = <wbr>Fᵧ Δz − F<sub>z</sub> Δy</div><p>Вертикальная сила имеет горизонтальное плечо. Горизонтальная сила имеет вертикальное плечо. При разрезе учитывай все ветви по выбранную сторону от сечения.</p>
+<a class="studylink" href="../t8/">Задача 1.8</a>
+<a class="studylink" href="../t10/">Задача 1.10</a>
+</section>
+<section id="space"><h2><span class="long">Пространственная рама</span><span class="short">Рама в 3D</span></h2><p>В заделке найди три силы и три момента. Для каждого сечения составь вектор r от сечения до точки приложения силы.</p>
+<div class="eq">R<sub>D</sub> = <wbr>−ΣF</div>
+<div class="eq">M<sub>D</sub> = <wbr>−Σ(r × F)</div>
+<div class="eq">Mₓ = <wbr>yF<sub>z</sub> − zFᵧ</div>
+<div class="eq">Mᵧ = <wbr>zFₓ − xF<sub>z</sub></div>
+<div class="eq">M<sub>z</sub> = <wbr>xFᵧ − yFₓ</div><p>У каждой ветви своя продольная ось. Проекция момента на эту ось даёт кручение, остальные компоненты дают изгиб.</p>
+<a class="studylink" href="../t12/">Задача 1.12</a>
+</section></main></body></html>
