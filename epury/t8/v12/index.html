@@ -19,16 +19,16 @@
 <div class="eq">P = <wbr>q · 3l = <wbr>3ql</div>
 <div class="eq">a = <wbr><span class="frac"><span>3</span><span>2</span></span>l от C</div>
 </section>
-<section id="r"><h2>0. Реакции опор</h2><p>Момент нагрузки B относительно A</p>
-<div class="eq">M = <wbr>2ql²</div><p>Момент нагрузки CB относительно A</p>
-<div class="eq">M = <wbr><span class="frac"><span>9</span><span>2</span></span>ql²</div>
-<div class="eq">ΣF<sub>z</sub> = <wbr>0</div>
-<div class="eq ans">Z<sub>A</sub> = <wbr>0</div>
-<div class="eq">ΣM<sub>A</sub> = <wbr>0</div>
-<div class="eq">−3Y<sub>C</sub>l<wbr> + <span class="frac"><span>13</span><span>2</span></span>ql² = <wbr>0</div>
-<div class="eq ans">Y<sub>C</sub> = <wbr><span class="frac"><span>13</span><span>6</span></span>ql</div>
+<section id="r"><h2>0. Реакции опор</h2>
 <div class="eq">ΣF<sub>y</sub> = <wbr>0</div>
 <div class="eq">Y<sub>A</sub><wbr> + Y<sub>C</sub><wbr> − 3ql = <wbr>0</div>
+<div class="eq">ΣF<sub>z</sub> = <wbr>0</div>
+<div class="eq">Z<sub>A</sub> = <wbr>0</div>
+<div class="eq">ΣM<sub>A</sub> = <wbr>0</div>
+<div class="eq">−Y<sub>C</sub> · 3l<wbr> + 2ql²<wbr> + 3ql · <span class="frac"><span>3</span><span>2</span></span>l = <wbr>0</div>
+<h3>Из этих уравнений</h3>
+<div class="eq ans">Z<sub>A</sub> = <wbr>0</div>
+<div class="eq ans">Y<sub>C</sub> = <wbr><span class="frac"><span>13</span><span>6</span></span>ql</div>
 <div class="eq">Y<sub>A</sub><wbr> − <span class="frac"><span>5</span><span>6</span></span>ql = <wbr>0</div>
 <div class="eq ans">Y<sub>A</sub> = <wbr><span class="frac"><span>5</span><span>6</span></span>ql</div>
 <h3>Направления реакций</h3><label class="zoom"><input type="checkbox" aria-label="Увеличить рисунок"><span class="zoomtxt"></span><span class="pan">
@@ -39,41 +39,51 @@
 <div class="eq">ΣF<sub>y</sub> = <wbr>0</div>
 <div class="eq">−3ql<wbr> + <span class="frac"><span>5</span><span>6</span></span>ql<wbr> + <span class="frac"><span>13</span><span>6</span></span>ql = <wbr>0</div>
 </section>
-<section id="cut"><h2>Метод сечений</h2><p>Вырезаем часть со стороны начала участка. Начальный момент равен сумме внешних моментов этой части с обратным знаком. Для ригеля берём силы по y, для стойки по z.</p>
-<div class="eq">M(z) = <wbr>M(0) + Q(0)z + q<sub>⊥</sub>z²/2</div>
+<section id="cut"><h2>Метод сечений</h2><p>На ригеле берём проекцию на y, на стойке на z. Моменты считаем относительно сечения. Стрелка показывает отсчёт координаты.</p><div class="cuts">
+<a class="" href="#s1">1 · A → B</a>
+<a class="" href="#s2">2 · C → B</a></div>
 </section>
 <section id="s1"><h2>1. Участок A → B</h2>
 <div class="eq">0 ≤ z<sub>1</sub> ≤ l</div><label class="zoom"><input type="checkbox" aria-label="Увеличить рисунок"><span class="zoomtxt"></span><span class="pan">
-<svg role="img" aria-label="Обозначения участков" class="graph" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 268 214" stroke-linecap="round" stroke-linejoin="round"><path d="M229 86.67L229 125.33" stroke="#ffb67c" stroke-width="1.45"/><path d="M229,125.33 226.85,120.33 231.15,120.33 229,125.33" fill="#ffb67c" stroke="#ffb67c" stroke-width="0.65"/><path d="M216 78.67L216 133.33" stroke="#ffb67c" stroke-width="3"/><path d="M59 119.33L209 119.33" stroke="#91baff" stroke-width="1.45"/><path d="M209,119.33 204,121.48 204,117.18 209,119.33" fill="#91baff" stroke="#91baff" stroke-width="0.65"/><path d="M52 133.33L216 133.33" stroke="#e8f0fc" stroke-width="3"/><circle cx="216" cy="78.67" r="2.4" stroke="#e8f0fc" stroke-width="1.7" fill="#111c2c"/><text x="204" y="93.67" fill="#e8f0fc" font-size="14" text-anchor="middle" font-family="Arial,sans-serif">A</text><circle cx="216" cy="133.33" r="2.4" stroke="#e8f0fc" stroke-width="1.7" fill="#111c2c"/><text x="204" y="148.33" fill="#e8f0fc" font-size="14" text-anchor="middle" font-family="Arial,sans-serif">B</text><circle cx="52" cy="133.33" r="2.4" stroke="#e8f0fc" stroke-width="1.7" fill="#111c2c"/><text x="40" y="148.33" fill="#e8f0fc" font-size="14" text-anchor="middle" font-family="Arial,sans-serif">C</text></svg></span></label><p>Берём часть со стороны A. В неё входят узлы A.</p>
-<h3>Момент в начале</h3>
-<div class="eq">M<sub>x1</sub>(0) = <wbr>0</div>
+<svg role="img" aria-label="Обозначения участков" class="graph" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 268 214" stroke-linecap="round" stroke-linejoin="round"><path d="M229 86.67L229 125.33" stroke="#ffb67c" stroke-width="1.45"/><path d="M229,125.33 226.85,120.33 231.15,120.33 229,125.33" fill="#ffb67c" stroke="#ffb67c" stroke-width="0.65"/><path d="M216 78.67L216 133.33" stroke="#ffb67c" stroke-width="3"/><path d="M59 119.33L209 119.33" stroke="#91baff" stroke-width="1.45"/><path d="M209,119.33 204,121.48 204,117.18 209,119.33" fill="#91baff" stroke="#91baff" stroke-width="0.65"/><path d="M52 133.33L216 133.33" stroke="#e8f0fc" stroke-width="3"/><circle cx="216" cy="78.67" r="2.4" stroke="#e8f0fc" stroke-width="1.7" fill="#111c2c"/><text x="204" y="93.67" fill="#e8f0fc" font-size="14" text-anchor="middle" font-family="Arial,sans-serif">A</text><circle cx="216" cy="133.33" r="2.4" stroke="#e8f0fc" stroke-width="1.7" fill="#111c2c"/><text x="204" y="148.33" fill="#e8f0fc" font-size="14" text-anchor="middle" font-family="Arial,sans-serif">B</text><circle cx="52" cy="133.33" r="2.4" stroke="#e8f0fc" stroke-width="1.7" fill="#111c2c"/><text x="40" y="148.33" fill="#e8f0fc" font-size="14" text-anchor="middle" font-family="Arial,sans-serif">C</text></svg></span></label><p>Оставляем часть со стороны A.</p><p>На срезе Q<sub>z1</sub> направляем влево, Mₓ против часовой стрелки.</p>
 <h3>Поперечная сила</h3>
-<div class="eq">Q(0) = <wbr>0</div>
-<div class="eq">Q(z<sub>1</sub>) = <wbr>0</div>
-<h3>Изгиб</h3>
+<div class="eq">ΣF<sub>z</sub> = <wbr>0</div>
+<div class="eq">−Q<sub>z1</sub> = <wbr>0</div>
+<div class="eq ans">Q<sub>z1</sub> = <wbr>0</div>
+<h3>Момент на срезе</h3>
+<div class="eq">ΣM<sub>x</sub> = <wbr>0</div>
+<div class="eq">M<sub>x1</sub> = <wbr>0</div>
 <div class="eq ans">M<sub>x1</sub> = <wbr>0</div>
-<div class="eq">M<sub>x1</sub>(0) = <wbr>0</div>
-<div class="eq">M<sub>x1</sub>(l) = <wbr>0</div><p>Ординаты в ql².</p><label class="zoom"><input type="checkbox" aria-label="Увеличить рисунок"><span class="zoomtxt"></span><span class="pan">
+<h3>Значения на концах</h3><p>A · z<sub>1</sub> = 0</p>
+<div class="eq">Q<sub>z1</sub> = <wbr>0</div>
+<div class="eq">M<sub>x1</sub> = <wbr>0</div><p>B · z<sub>1</sub> = l</p>
+<div class="eq">Q<sub>z1</sub> = <wbr>0</div>
+<div class="eq">M<sub>x1</sub> = <wbr>0</div>
+<h3>Эпюра Mₓ на участке</h3><p>От A к B, в ql².</p><label class="zoom"><input type="checkbox" aria-label="Увеличить рисунок"><span class="zoomtxt"></span><span class="pan">
 <svg role="img" aria-label="Ординаты на AB" class="graph" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 236 102" stroke-linecap="round" stroke-linejoin="round"><path d="M36 51L200 51" stroke="#94a6bf" stroke-width="1.3"/><text x="33" y="55" fill="#e8f0fc" font-size="13" text-anchor="end" font-family="Arial,sans-serif">0</text><text x="203" y="55" fill="#e8f0fc" font-size="13" text-anchor="start" font-family="Arial,sans-serif">0</text></svg></span></label>
 </section>
 <section id="s2"><h2>2. Участок C → B</h2>
 <div class="eq">0 ≤ z<sub>2</sub> ≤ 3l</div><label class="zoom"><input type="checkbox" aria-label="Увеличить рисунок"><span class="zoomtxt"></span><span class="pan">
-<svg role="img" aria-label="Обозначения участков" class="graph" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 268 214" stroke-linecap="round" stroke-linejoin="round"><path d="M229 86.67L229 125.33" stroke="#91baff" stroke-width="1.45"/><path d="M229,125.33 226.85,120.33 231.15,120.33 229,125.33" fill="#91baff" stroke="#91baff" stroke-width="0.65"/><path d="M216 78.67L216 133.33" stroke="#e8f0fc" stroke-width="3"/><path d="M59 119.33L209 119.33" stroke="#ffb67c" stroke-width="1.45"/><path d="M209,119.33 204,121.48 204,117.18 209,119.33" fill="#ffb67c" stroke="#ffb67c" stroke-width="0.65"/><path d="M52 133.33L216 133.33" stroke="#ffb67c" stroke-width="3"/><circle cx="216" cy="78.67" r="2.4" stroke="#e8f0fc" stroke-width="1.7" fill="#111c2c"/><text x="204" y="93.67" fill="#e8f0fc" font-size="14" text-anchor="middle" font-family="Arial,sans-serif">A</text><circle cx="216" cy="133.33" r="2.4" stroke="#e8f0fc" stroke-width="1.7" fill="#111c2c"/><text x="204" y="148.33" fill="#e8f0fc" font-size="14" text-anchor="middle" font-family="Arial,sans-serif">B</text><circle cx="52" cy="133.33" r="2.4" stroke="#e8f0fc" stroke-width="1.7" fill="#111c2c"/><text x="40" y="148.33" fill="#e8f0fc" font-size="14" text-anchor="middle" font-family="Arial,sans-serif">C</text></svg></span></label><p>Берём часть со стороны C. В неё входят узлы C.</p>
-<h3>Момент в начале</h3>
-<div class="eq">M<sub>x2</sub>(0) = <wbr>0</div>
+<svg role="img" aria-label="Обозначения участков" class="graph" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 268 214" stroke-linecap="round" stroke-linejoin="round"><path d="M229 86.67L229 125.33" stroke="#91baff" stroke-width="1.45"/><path d="M229,125.33 226.85,120.33 231.15,120.33 229,125.33" fill="#91baff" stroke="#91baff" stroke-width="0.65"/><path d="M216 78.67L216 133.33" stroke="#e8f0fc" stroke-width="3"/><path d="M59 119.33L209 119.33" stroke="#ffb67c" stroke-width="1.45"/><path d="M209,119.33 204,121.48 204,117.18 209,119.33" fill="#ffb67c" stroke="#ffb67c" stroke-width="0.65"/><path d="M52 133.33L216 133.33" stroke="#ffb67c" stroke-width="3"/><circle cx="216" cy="78.67" r="2.4" stroke="#e8f0fc" stroke-width="1.7" fill="#111c2c"/><text x="204" y="93.67" fill="#e8f0fc" font-size="14" text-anchor="middle" font-family="Arial,sans-serif">A</text><circle cx="216" cy="133.33" r="2.4" stroke="#e8f0fc" stroke-width="1.7" fill="#111c2c"/><text x="204" y="148.33" fill="#e8f0fc" font-size="14" text-anchor="middle" font-family="Arial,sans-serif">B</text><circle cx="52" cy="133.33" r="2.4" stroke="#e8f0fc" stroke-width="1.7" fill="#111c2c"/><text x="40" y="148.33" fill="#e8f0fc" font-size="14" text-anchor="middle" font-family="Arial,sans-serif">C</text></svg></span></label><p>Оставляем часть со стороны C.</p><p>На срезе Q<sub>y2</sub> направляем вниз, Mₓ против часовой стрелки.</p><p>На длине z<sub>2</sub> нагрузка даёт силу qz<sub>2</sub> с плечом z<sub>2</sub>/2.</p>
 <h3>Поперечная сила</h3>
-<div class="eq">Q(0) = <wbr><span class="frac"><span>13</span><span>6</span></span>ql</div>
-<div class="eq">Q(z<sub>2</sub>) = <wbr><span class="frac"><span>13</span><span>6</span></span>ql<wbr> − qz<sub>2</sub></div>
-<h3>Изгиб</h3>
-<div class="eq">M<sub>x2</sub> = <wbr><span class="frac"><span>13</span><span>6</span></span>qlz<sub>2</sub><wbr> − qz<sub>2</sub> · z<sub>2</sub>/2</div>
+<div class="eq">ΣF<sub>y</sub> = <wbr>0</div>
+<div class="eq"><span class="frac"><span>13</span><span>6</span></span>ql<wbr> − qz<sub>2</sub><wbr> − Q<sub>y2</sub> = <wbr>0</div>
+<div class="eq ans">Q<sub>y2</sub> = <wbr><span class="frac"><span>13</span><span>6</span></span>ql<wbr> − qz<sub>2</sub></div>
+<h3>Момент на срезе</h3>
+<div class="eq">ΣM<sub>x</sub> = <wbr>0</div>
+<div class="eq">−<span class="frac"><span>13</span><span>6</span></span>ql · z<sub>2</sub><wbr> + qz<sub>2</sub> · z<sub>2</sub>/2<wbr> + M<sub>x2</sub> = <wbr>0</div>
 <div class="eq ans">M<sub>x2</sub> = <wbr><span class="frac"><span>13</span><span>6</span></span>qlz<sub>2</sub><wbr> − <span class="frac"><span>1</span><span>2</span></span>qz<sub>2</sub>²</div>
-<div class="eq">M<sub>x2</sub>(0) = <wbr>0</div>
-<div class="eq">M<sub>x2</sub>(3l) = <wbr>2ql²</div>
-<h3>Экстремум</h3>
-<div class="eq">dM/dz<sub>2</sub> = <wbr>0</div>
+<h3>Значения на концах</h3><p>C · z<sub>2</sub> = 0</p>
+<div class="eq">Q<sub>y2</sub> = <wbr><span class="frac"><span>13</span><span>6</span></span>ql</div>
+<div class="eq">M<sub>x2</sub> = <wbr>0</div><p>B · z<sub>2</sub> = 3l</p>
+<div class="eq">Q<sub>y2</sub> = <wbr>−<span class="frac"><span>5</span><span>6</span></span>ql</div>
+<div class="eq">M<sub>x2</sub> = <wbr>2ql²</div>
+<h3>Экстремум момента</h3>
+<div class="eq">Q<sub>y2</sub> = <wbr>0</div>
 <div class="eq"><span class="frac"><span>13</span><span>6</span></span>ql<wbr> − qz<sub>2</sub> = <wbr>0</div>
 <div class="eq">z<sub>2</sub> = <wbr><span class="frac"><span>13</span><span>6</span></span>l</div>
-<div class="eq">M<sub>x2</sub>(<span class="frac"><span>13</span><span>6</span></span>l) = <wbr><span class="frac"><span>169</span><span>72</span></span>ql²</div><p>Ординаты в ql².</p><label class="zoom"><input type="checkbox" aria-label="Увеличить рисунок"><span class="zoomtxt"></span><span class="pan">
+<div class="eq ans">M<sub>x2</sub>(<span class="frac"><span>13</span><span>6</span></span>l) = <wbr><span class="frac"><span>169</span><span>72</span></span>ql²</div>
+<h3>Эпюра Mₓ на участке</h3><p>От C к B, в ql².</p><label class="zoom"><input type="checkbox" aria-label="Увеличить рисунок"><span class="zoomtxt"></span><span class="pan">
 <svg role="img" aria-label="Ординаты на CB" class="graph" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 236 102" stroke-linecap="round" stroke-linejoin="round"><path d="M36 51L200 51" stroke="#94a6bf" stroke-width="1.3"/><path d="M36 51L36 51" stroke="#62dec9" stroke-width="0.7"/><path d="M40.97 51L40.97 48.54" stroke="#62dec9" stroke-width="0.7"/><path d="M45.94 51L45.94 46.18" stroke="#62dec9" stroke-width="0.7"/><path d="M50.91 51L50.91 43.92" stroke="#62dec9" stroke-width="0.7"/><path d="M55.88 51L55.88 41.78" stroke="#62dec9" stroke-width="0.7"/><path d="M60.85 51L60.85 39.73" stroke="#62dec9" stroke-width="0.7"/><path d="M65.82 51L65.82 37.8" stroke="#62dec9" stroke-width="0.7"/><path d="M70.79 51L70.79 35.97" stroke="#62dec9" stroke-width="0.7"/><path d="M75.76 51L75.76 34.24" stroke="#62dec9" stroke-width="0.7"/><path d="M80.73 51L80.73 32.62" stroke="#62dec9" stroke-width="0.7"/><path d="M85.7 51L85.7 31.11" stroke="#62dec9" stroke-width="0.7"/><path d="M90.67 51L90.67 29.7" stroke="#62dec9" stroke-width="0.7"/><path d="M95.64 51L95.64 28.4" stroke="#62dec9" stroke-width="0.7"/><path d="M100.61 51L100.61 27.2" stroke="#62dec9" stroke-width="0.7"/><path d="M105.58 51L105.58 26.11" stroke="#62dec9" stroke-width="0.7"/><path d="M110.55 51L110.55 25.12" stroke="#62dec9" stroke-width="0.7"/><path d="M115.52 51L115.52 24.24" stroke="#62dec9" stroke-width="0.7"/><path d="M120.48 51L120.48 23.47" stroke="#62dec9" stroke-width="0.7"/><path d="M125.45 51L125.45 22.8" stroke="#62dec9" stroke-width="0.7"/><path d="M130.42 51L130.42 22.23" stroke="#62dec9" stroke-width="0.7"/><path d="M135.39 51L135.39 21.78" stroke="#62dec9" stroke-width="0.7"/><path d="M140.36 51L140.36 21.42" stroke="#62dec9" stroke-width="0.7"/><path d="M145.33 51L145.33 21.18" stroke="#62dec9" stroke-width="0.7"/><path d="M150.3 51L150.3 21.04" stroke="#62dec9" stroke-width="0.7"/><path d="M155.27 51L155.27 21" stroke="#62dec9" stroke-width="0.7"/><path d="M160.24 51L160.24 21.07" stroke="#62dec9" stroke-width="0.7"/><path d="M165.21 51L165.21 21.25" stroke="#62dec9" stroke-width="0.7"/><path d="M170.18 51L170.18 21.53" stroke="#62dec9" stroke-width="0.7"/><path d="M175.15 51L175.15 21.92" stroke="#62dec9" stroke-width="0.7"/><path d="M180.12 51L180.12 22.41" stroke="#62dec9" stroke-width="0.7"/><path d="M185.09 51L185.09 23.01" stroke="#62dec9" stroke-width="0.7"/><path d="M190.06 51L190.06 23.71" stroke="#62dec9" stroke-width="0.7"/><path d="M195.03 51L195.03 24.52" stroke="#62dec9" stroke-width="0.7"/><path d="M200 51L200 25.44" stroke="#62dec9" stroke-width="0.7"/><path d="M36,51 39.81,49.1 43.63,47.26 47.44,45.48 51.26,43.77 55.07,42.12 58.88,40.53 62.7,39 66.51,37.53 70.33,36.13 74.14,34.79 77.95,33.51 81.77,32.29 85.58,31.14 89.4,30.05 93.21,29.02 97.02,28.05 100.84,27.15 104.65,26.3 108.47,25.52 112.28,24.8 116.09,24.15 119.91,23.55 123.72,23.02 127.53,22.55 131.35,22.14 135.16,21.8 138.98,21.51 142.79,21.29 146.6,21.13 150.42,21.03 154.23,21 158.05,21.03 161.86,21.12 165.67,21.27 169.49,21.48 173.3,21.76 177.12,22.1 180.93,22.5 184.74,22.96 188.56,23.49 192.37,24.08 196.19,24.73 200,25.44" fill="none" stroke="#62dec9" stroke-width="2"/><text x="33" y="55" fill="#e8f0fc" font-size="13" text-anchor="end" font-family="Arial,sans-serif">0</text><text x="203" y="29.44" fill="#e8f0fc" font-size="13" text-anchor="start" font-family="Arial,sans-serif">2</text><circle cx="154.44" cy="21" r="2" stroke="#ffb67c" stroke-width="1.7" fill="#ffb67c"/><text x="154.44" y="15" fill="#ffb67c" font-size="13" text-anchor="middle" font-family="Arial,sans-serif">169/72</text></svg></span></label>
 </section>
 <section id="plots"><h2>Эпюра Mₓ</h2><label class="zoom"><input type="checkbox" aria-label="Увеличить рисунок"><span class="zoomtxt"></span><span class="pan">
